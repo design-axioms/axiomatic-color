@@ -40,6 +40,11 @@ const SLIDER_STYLES = `
     margin: 0;
   }
 
+  input[type="range"]:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     width: 1rem;
@@ -123,6 +128,8 @@ export class ColorSlider extends BaseHTMLElement {
     "step",
     "muted",
     "landmarks",
+    "aria-label",
+    "aria-valuetext",
   ];
 
   #input: HTMLInputElement;
@@ -177,6 +184,16 @@ export class ColorSlider extends BaseHTMLElement {
     this.#input.max = this.getAttribute("max") ?? defaults.max;
     this.#input.step = this.getAttribute("step") ?? defaults.step;
     this.#input.value = this.getAttribute("value") ?? (type === "hue" ? "0" : "0.1");
+
+    const label = this.getAttribute("aria-label") ?? (type === "chroma" ? "Chroma" : "Hue");
+    this.#input.setAttribute("aria-label", label);
+
+    const valueText = this.getAttribute("aria-valuetext");
+    if (valueText === null) {
+      this.#input.removeAttribute("aria-valuetext");
+    } else {
+      this.#input.setAttribute("aria-valuetext", valueText);
+    }
   }
 
   #updateStyles(): void {
