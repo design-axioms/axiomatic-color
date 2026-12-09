@@ -8,6 +8,7 @@
 export { DEFAULT_CONFIG } from "./defaults.ts";
 export { deriveHcScale } from "./deriveHcScale.ts";
 export { formatOklchHex, generateCSS, generateHTML, parseKeyColor } from "./generator/index.ts";
+export type { GeneratorOptions } from "./generator/index.ts";
 export { solve } from "./solver/index.ts";
 
 export type {

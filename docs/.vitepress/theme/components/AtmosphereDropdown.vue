@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref, watch } from "vue";
+import { computed, onMounted, reactive, ref, useId, watch } from "vue";
 import { useBrandColor, useAccentColor } from "../composables/useKeyColor";
 import { useDarkMode } from "../composables/useDarkMode";
 import { useReactiveTheme } from "../composables/useReactiveTheme";
@@ -28,7 +28,6 @@ onMounted(async () => {
   formatFn.value = coreMod.formatOklchHex;
   parseFn.value = coreMod.parseKeyColor;
   displayableFn.value = culoriMod.displayable;
-  coreMod.registerColorSlider();
 
   const parsedBrand = coreMod.parseKeyColor(DEFAULT_BRAND);
   if (parsedBrand) {
@@ -149,74 +148,29 @@ function isModified(row: "brand" | "accent") {
   return Math.abs(h - def.hue) > 1 || Math.abs(c - def.chroma) > 0.005;
 }
 
+const semanticHueListId = useId();
+
 // Hue landmarks: semantic colors only (not brand/accent)
 const semanticLandmarks = computed(() => {
   const entries = SEMANTIC_KEYS.map((name) => [name, keyColors.value[name]] as const).filter(
     ([, kc]) => kc,
   );
-  return JSON.stringify(
-    entries.map(([name, kc]) => ({
-      value: kc.hue,
-      color: `oklch(0.6 ${kc.chroma} ${kc.hue})`,
-      name,
-    })),
-  );
-});
-
-// Chroma landmarks: anchor chroma (clamped to gamut, hidden if out of range)
-const brandChromaLandmarks = computed(() => {
-  const anchor = brandAnchorChroma.value;
-  const max = brandMaxChroma.value;
-  if (anchor >= max) return "[]";
-  return JSON.stringify([
-    {
-      value: anchor,
-      color: `oklch(0.6 ${anchor} ${brand.hue.value})`,
-      name: "anchor",
-    },
-  ]);
-});
-const accentChromaLandmarks = computed(() => {
-  const anchor = accentAnchorChroma.value;
-  const max = accentMaxChroma.value;
-  if (anchor >= max) return "[]";
-  return JSON.stringify([
-    {
-      value: anchor,
-      color: `oklch(0.6 ${anchor} ${accent.hue.value})`,
-      name: "anchor",
-    },
-  ]);
+  return entries.map(([name, kc]) => ({
+    value: kc.hue,
+    color: `oklch(0.6 ${kc.chroma} ${kc.hue})`,
+    name,
+  }));
 });
 
 // Slider event handlers — call setHue/setChroma directly (no watches)
 function onHueInput(row: "brand" | "accent", e: Event) {
-  const detail = (e as CustomEvent).detail;
-  if (!detail) return;
   const channel = row === "brand" ? brand : accent;
-  channel.setHue(detail.value);
+  channel.setHue(parseFloat((e.target as HTMLInputElement).value));
 }
 
 function onChromaInput(row: "brand" | "accent", e: Event) {
-  const detail = (e as CustomEvent).detail;
-  if (!detail) return;
   const channel = row === "brand" ? brand : accent;
-  channel.setChroma(detail.value);
-}
-
-function onLandmarkClick(row: "brand" | "accent", e: Event) {
-  const detail = (e as CustomEvent).detail;
-  if (!detail) return;
-  const kc = keyColors.value[detail.name];
-  if (!kc) return;
-  // Use original hex to avoid lossy round-trip
-  theme.value?.setKeyColor(row, kc.hex);
-}
-
-function onChromaLandmarkClick(row: "brand" | "accent", _e: Event) {
-  const anchor = row === "brand" ? brandAnchorChroma : accentAnchorChroma;
-  const channel = row === "brand" ? brand : accent;
-  channel.setChroma(anchor.value);
+  channel.setChroma(parseFloat((e.target as HTMLInputElement).value));
 }
 
 // Split circle indicator
@@ -276,30 +230,63 @@ const indicatorStyle = computed(() => {
         <div class="panel-body">
           <div class="slider-pair">
             <div class="slider-row">
-              <color-slider
-                type="hue"
-                aria-label="Brand hue"
-                :value="String(brand.hue.value)"
-                :hue="String(brand.hue.value)"
-                :chroma="String(brand.chroma.value)"
-                :landmarks="semanticLandmarks"
-                @input="onHueInput('brand', $event)"
-                @landmark-click="onLandmarkClick('brand', $event)"
-              />
+              <span class="slider-wrap">
+                <input
+                  class="axm-color-slider"
+                  type="range"
+                  data-channel="hue"
+                  aria-label="Brand hue"
+                  min="0"
+                  max="360"
+                  step="1"
+                  :value="brand.hue.value"
+                  :list="semanticHueListId"
+                  :style="{
+                    '--hue': String(brand.hue.value),
+                    '--chroma': String(brand.chroma.value),
+                  }"
+                  @input="onHueInput('brand', $event)"
+                />
+                <span
+                  v-for="item in semanticLandmarks"
+                  :key="item.name"
+                  class="slider-landmark"
+                  aria-hidden="true"
+                  :style="{
+                    left: `calc(0.5rem + ${item.value / 360} * (100% - 1rem))`,
+                    background: item.color,
+                  }"
+                />
+              </span>
               <span class="slider-value">{{ Math.round(brand.hue.value) }}°</span>
             </div>
             <div class="slider-row">
-              <color-slider
-                type="chroma"
-                aria-label="Brand chroma"
-                :value="String(brand.chroma.value)"
-                :max="String(brandMaxChroma)"
-                :hue="String(brand.hue.value)"
-                :chroma="String(brand.chroma.value)"
-                :landmarks="brandChromaLandmarks"
-                @input="onChromaInput('brand', $event)"
-                @landmark-click="onChromaLandmarkClick('brand', $event)"
-              />
+              <span class="slider-wrap">
+                <input
+                  class="axm-color-slider"
+                  type="range"
+                  data-channel="chroma"
+                  aria-label="Brand chroma"
+                  min="0"
+                  :max="brandMaxChroma"
+                  step="0.005"
+                  :value="brand.chroma.value"
+                  :style="{
+                    '--hue': String(brand.hue.value),
+                    '--chroma': String(brand.chroma.value),
+                  }"
+                  @input="onChromaInput('brand', $event)"
+                />
+                <span
+                  v-if="brandAnchorChroma < brandMaxChroma"
+                  class="slider-landmark"
+                  aria-hidden="true"
+                  :style="{
+                    left: `calc(0.5rem + ${brandAnchorChroma / brandMaxChroma} * (100% - 1rem))`,
+                    background: `oklch(0.6 ${brandAnchorChroma} ${brand.hue.value})`,
+                  }"
+                />
+              </span>
               <span class="slider-value">{{ brand.chroma.value.toFixed(2) }}</span>
             </div>
           </div>
@@ -367,30 +354,63 @@ const indicatorStyle = computed(() => {
         <div class="panel-body">
           <div class="slider-pair">
             <div class="slider-row">
-              <color-slider
-                type="hue"
-                aria-label="Accent hue"
-                :value="String(accent.hue.value)"
-                :hue="String(accent.hue.value)"
-                :chroma="String(accent.chroma.value)"
-                :landmarks="semanticLandmarks"
-                @input="onHueInput('accent', $event)"
-                @landmark-click="onLandmarkClick('accent', $event)"
-              />
+              <span class="slider-wrap">
+                <input
+                  class="axm-color-slider"
+                  type="range"
+                  data-channel="hue"
+                  aria-label="Accent hue"
+                  min="0"
+                  max="360"
+                  step="1"
+                  :value="accent.hue.value"
+                  :list="semanticHueListId"
+                  :style="{
+                    '--hue': String(accent.hue.value),
+                    '--chroma': String(accent.chroma.value),
+                  }"
+                  @input="onHueInput('accent', $event)"
+                />
+                <span
+                  v-for="item in semanticLandmarks"
+                  :key="item.name"
+                  class="slider-landmark"
+                  aria-hidden="true"
+                  :style="{
+                    left: `calc(0.5rem + ${item.value / 360} * (100% - 1rem))`,
+                    background: item.color,
+                  }"
+                />
+              </span>
               <span class="slider-value">{{ Math.round(accent.hue.value) }}°</span>
             </div>
             <div class="slider-row">
-              <color-slider
-                type="chroma"
-                aria-label="Accent chroma"
-                :value="String(accent.chroma.value)"
-                :max="String(accentMaxChroma)"
-                :hue="String(accent.hue.value)"
-                :chroma="String(accent.chroma.value)"
-                :landmarks="accentChromaLandmarks"
-                @input="onChromaInput('accent', $event)"
-                @landmark-click="onChromaLandmarkClick('accent', $event)"
-              />
+              <span class="slider-wrap">
+                <input
+                  class="axm-color-slider"
+                  type="range"
+                  data-channel="chroma"
+                  aria-label="Accent chroma"
+                  min="0"
+                  :max="accentMaxChroma"
+                  step="0.005"
+                  :value="accent.chroma.value"
+                  :style="{
+                    '--hue': String(accent.hue.value),
+                    '--chroma': String(accent.chroma.value),
+                  }"
+                  @input="onChromaInput('accent', $event)"
+                />
+                <span
+                  v-if="accentAnchorChroma < accentMaxChroma"
+                  class="slider-landmark"
+                  aria-hidden="true"
+                  :style="{
+                    left: `calc(0.5rem + ${accentAnchorChroma / accentMaxChroma} * (100% - 1rem))`,
+                    background: `oklch(0.6 ${accentAnchorChroma} ${accent.hue.value})`,
+                  }"
+                />
+              </span>
               <span class="slider-value">{{ accent.chroma.value.toFixed(2) }}</span>
             </div>
           </div>
@@ -432,6 +452,14 @@ const indicatorStyle = computed(() => {
         <HcToggle />
         <DarkToggle :model-value="isDark" @update:model-value="isDark = $event" />
       </div>
+      <datalist :id="semanticHueListId">
+        <option
+          v-for="item in semanticLandmarks"
+          :key="item.name"
+          :value="Math.round(item.value)"
+          :label="item.name"
+        />
+      </datalist>
     </div>
   </div>
 </template>
@@ -570,10 +598,29 @@ const indicatorStyle = computed(() => {
   min-width: 10rem;
 }
 
-.slider-row color-slider {
+.slider-wrap {
+  position: relative;
   display: flex;
+  align-items: center;
   flex: 1;
   min-width: 0;
+}
+
+.slider-row .axm-color-slider {
+  flex: 1;
+  min-width: 0;
+}
+
+.slider-landmark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid white;
+  box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.2);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .slider-value {

@@ -27,26 +27,32 @@
           </p>
         </div>
         <div class="atmosphere-controls">
-          <label class="control">
+          <label class="control" for="hue-slider">
             <span class="control-label text-subtle">Hue</span>
-            <color-slider
+            <input
               id="hue-slider"
-              type="hue"
+              class="axm-color-slider"
+              type="range"
+              data-channel="hue"
+              min="0"
+              max="360"
+              step="1"
               value="288"
-              hue="288"
-              chroma="0.17"
-            ></color-slider>
+            />
             <output id="hue-val" class="control-value text-subtlest">288</output>
           </label>
-          <label class="control">
+          <label class="control" for="chroma-slider">
             <span class="control-label text-subtle">Chroma</span>
-            <color-slider
+            <input
               id="chroma-slider"
-              type="chroma"
+              class="axm-color-slider"
+              type="range"
+              data-channel="chroma"
+              min="0"
+              max="0.4"
+              step="0.005"
               value="0.17"
-              hue="288"
-              chroma="0.17"
-            ></color-slider>
+            />
             <output id="chroma-val" class="control-value text-subtlest">0.17</output>
           </label>
         </div>

@@ -490,18 +490,91 @@ describe("solver", () => {
   it("maps surface role to Canvas/CanvasText under forced-colors", () => {
     const css = generateCSS(output, DEFAULT_CONFIG.options);
     // .surface-page is role: "surface" → Canvas + CanvasText
-    const block = css.match(/@media \(forced-colors: active\) \{[\s\S]*?\n\}/)?.[0];
-    expect(block).toBeDefined();
+    const fcStart = css.indexOf("@media (forced-colors: active)");
+    expect(fcStart).toBeGreaterThan(0);
+    const block = css.slice(fcStart);
     expect(block).toMatch(/\.surface-page \{[\s\S]*?--axm-surface: Canvas;/);
     expect(block).toMatch(/\.surface-page \{[\s\S]*?--axm-text-high: CanvasText;/);
   });
 
   it("maps interactive role to ButtonFace/ButtonText/ButtonBorder", () => {
     const css = generateCSS(output, DEFAULT_CONFIG.options);
-    const block = css.match(/@media \(forced-colors: active\) \{[\s\S]*?\n\}/)?.[0];
+    const block = css.slice(css.indexOf("@media (forced-colors: active)"));
     expect(block).toMatch(/\.surface-action \{[\s\S]*?--axm-surface: ButtonFace;/);
     expect(block).toMatch(/\.surface-action \{[\s\S]*?--axm-text-high: ButtonText;/);
     expect(block).toMatch(/\.surface-action \{[\s\S]*?--axm-border-interactive: ButtonBorder;/);
+  });
+
+  it("replaces inset box-shadow distinction with a real 1px border under forced-colors", () => {
+    const css = generateCSS(output, DEFAULT_CONFIG.options);
+    const block = css.slice(css.indexOf("@media (forced-colors: active)"));
+    expect(block).toMatch(
+      /\.surface-workspace \{[\s\S]*?box-shadow: none;[\s\S]*?border: 1px solid var\(--axm-border-decorative, CanvasText\);/,
+    );
+    expect(block).toMatch(
+      /\.surface-action \{[\s\S]*?box-shadow: none;[\s\S]*?border: 1px solid var\(--axm-border-interactive, ButtonBorder\);/,
+    );
+    // Outermost page does not need distinction
+    const pageRule = block.match(/\.surface-page \{[^}]+\}/)?.[0];
+    expect(pageRule).toBeDefined();
+    expect(pageRule).not.toMatch(/border: 1px solid/);
+
+    // Explicit opt-out or mechanism: "border" does not emit redundant replacement
+    const optedOut = generateCSS(output, {
+      ...DEFAULT_CONFIG.options,
+      distinction: { overrides: { workspace: false } },
+    });
+    const optedOutBlock = optedOut.slice(optedOut.indexOf("@media (forced-colors: active)"));
+    const workspaceRule = optedOutBlock.match(/\.surface-workspace \{[^}]+\}/)?.[0];
+    expect(workspaceRule).not.toMatch(/border: 1px solid/);
+  });
+
+  it('maps [aria-disabled="true"] to GrayText under forced-colors', () => {
+    const css = generateCSS(output, DEFAULT_CONFIG.options);
+    const block = css.slice(css.indexOf("@media (forced-colors: active)"));
+    expect(block).toMatch(
+      /\[aria-disabled="true"\] \{\s*color: GrayText;\s*border-color: GrayText;\s*\}/,
+    );
+  });
+
+  it("does not bake transition: background onto surface classes", () => {
+    const css = generateCSS(output, DEFAULT_CONFIG.options);
+    expect(css).not.toMatch(/transition:\s*background/);
+  });
+
+  it("uses uniform (0,1,0) :where() selectors for state variants so regimes always win", () => {
+    const css = generateCSS(output, DEFAULT_CONFIG.options);
+    expect(css).toContain(".surface-card:where(:hover)");
+    expect(css).toContain(".surface-card:where(:active)");
+    expect(css).not.toMatch(/\.surface-card:hover\b/);
+    expect(css).not.toMatch(/\.surface-card:active\b/);
+  });
+
+  it("supports opt-in ordered @layer emission", () => {
+    const css = generateCSS(output, {
+      ...DEFAULT_CONFIG.options,
+      highContrastSimulationClass: "hc-simulate",
+      forcedColorsSimulationClass: "fc-simulate",
+      layer: true,
+    });
+    expect(css).toMatch(
+      /^@layer axm\.tokens, axm\.surfaces, axm\.states, axm\.utilities, axm\.sim, axm\.regimes;/,
+    );
+    expect(css).toContain("@layer axm.tokens {");
+    expect(css).toContain("@layer axm.surfaces {");
+    expect(css).toContain("@layer axm.states {");
+    expect(css).toContain("@layer axm.utilities {");
+    expect(css).toContain("@layer axm.sim {");
+    expect(css).toContain("@layer axm.regimes {");
+
+    const custom = generateCSS(output, { ...DEFAULT_CONFIG.options, layer: "design.color" });
+    expect(custom).toMatch(
+      /^@layer design\.color\.tokens, design\.color\.surfaces, design\.color\.states, design\.color\.utilities, design\.color\.sim, design\.color\.regimes;/,
+    );
+
+    expect(() => generateCSS(output, { ...DEFAULT_CONFIG.options, layer: "bad layer!" })).toThrow(
+      /Invalid layer/,
+    );
   });
 
   it("emits LinkText and GrayText tokens in every forced-colors block", () => {
@@ -558,16 +631,25 @@ describe("solver", () => {
     expect(page!.lightnessHighContrast!).toBeLessThan(page!.lightness);
   });
 
-  it("emits class-triggered HC simulation when the option is set", () => {
+  it("emits class-triggered HC simulation with :host-context() split into its own rule", () => {
     const css = generateCSS(output, {
       ...DEFAULT_CONFIG.options,
       highContrastSimulationClass: "hc-simulate",
     });
-    // Descendant, same-element, and :host-context selectors are all emitted
-    // in one combined selector so they can share a body.
-    expect(css).toMatch(/\.hc-simulate \.surface-page/);
-    expect(css).toMatch(/\.hc-simulate\.surface-page/);
-    expect(css).toMatch(/:host-context\(\.hc-simulate\) \.surface-page/);
+    // Light-DOM selectors use :where() for (0,1,0) specificity and are NEVER
+    // comma-grouped with :host-context() (which invalidates the whole rule in
+    // Firefox and Safari).
+    expect(css).toContain(":where(.hc-simulate) .surface-page, .surface-page:where(.hc-simulate)");
+    expect(css).toContain(":host-context(.hc-simulate) .surface-page");
+    for (const line of css.split("\n")) {
+      if (line.includes(":host-context(")) {
+        expect(line).not.toContain(":where(.hc-simulate)");
+      }
+    }
+    // Simulation rules precede real OS media queries so OS preferences win.
+    expect(css.indexOf(":where(.hc-simulate)")).toBeLessThan(
+      css.indexOf("@media (prefers-contrast:"),
+    );
   });
 
   it("omits simulation block when highContrastSimulationClass is unset", () => {
@@ -576,22 +658,28 @@ describe("solver", () => {
     expect(css).not.toMatch(/:host-context/);
   });
 
-  it("emits class-triggered forced-colors simulation when the option is set", () => {
+  it("emits class-triggered forced-colors simulation with :host-context() split into its own rule", () => {
     const css = generateCSS(output, {
       ...DEFAULT_CONFIG.options,
       forcedColorsSimulationClass: "fc-simulate",
     });
-    // Same three-way selector shape as HC simulation.
-    expect(css).toMatch(/\.fc-simulate \.surface-page/);
-    expect(css).toMatch(/\.fc-simulate\.surface-page/);
-    expect(css).toMatch(/:host-context\(\.fc-simulate\) \.surface-page/);
-    // Body matches the media-query block's mapping.
-    const block = css.match(/\.fc-simulate \.surface-page[\s\S]*?\n\}/)?.[0];
+    expect(css).toContain(":where(.fc-simulate) .surface-page, .surface-page:where(.fc-simulate)");
+    expect(css).toContain(":host-context(.fc-simulate) .surface-page");
+    for (const line of css.split("\n")) {
+      if (line.includes(":host-context(")) {
+        expect(line).not.toContain(":where(.fc-simulate)");
+      }
+    }
+    const block = css.match(/:where\(\.fc-simulate\) \.surface-page[\s\S]*?\n\}/)?.[0];
     expect(block).toBeDefined();
     expect(block).toContain("--axm-surface: Canvas");
     expect(block).toContain("--axm-text-high: CanvasText");
     expect(block).toContain("--axm-text-link: LinkText");
     expect(block).toContain("--axm-text-disabled: GrayText");
+    expect(css).toContain(':where(.fc-simulate) [aria-disabled="true"]');
+    expect(css.indexOf(":where(.fc-simulate)")).toBeLessThan(
+      css.indexOf("@media (forced-colors: active)"),
+    );
   });
 
   it("omits forced-colors simulation when forcedColorsSimulationClass is unset", () => {
@@ -825,20 +913,29 @@ describe("solver (rich config)", () => {
     );
   });
 
-  it("alert role emits Canvas then Mark cascade fallback", () => {
+  it("alert role emits Canvas/CanvasText baseline and @supports Mark/MarkText enhancement", () => {
     const css = generateCSS(output, RICH_CONFIG.options);
-    // Isolate the forced-colors block first — there are two .surface-success
-    // rules in the CSS (normal + forced-colors).
-    const forcedBlock = css.match(/@media \(forced-colors: active\) \{[\s\S]*?\n\}/)?.[0];
+    const forcedBlock = css.slice(css.indexOf("@media (forced-colors: active)"));
     expect(forcedBlock).toBeDefined();
-    const successBlock = forcedBlock!.match(/\.surface-success \{[^}]+\}/)?.[0];
-    expect(successBlock).toBeDefined();
-    // Both CanvasText (baseline) and Mark (enhancement) should appear
-    // as text-high values, in that order.
-    const canvasIdx = successBlock!.indexOf("--axm-text-high: CanvasText");
-    const markIdx = successBlock!.indexOf("--axm-text-high: Mark");
-    expect(canvasIdx).toBeGreaterThanOrEqual(0);
-    expect(markIdx).toBeGreaterThan(canvasIdx);
+    const supportsIdx = forcedBlock.indexOf("@supports (color: Mark) and (color: MarkText)");
+    expect(supportsIdx).toBeGreaterThan(0);
+
+    // Baseline rule before @supports uses Canvas background and CanvasText foreground
+    const baselinePart = forcedBlock.slice(0, supportsIdx);
+    const successBaseline = baselinePart.match(/\.surface-success \{[^}]+\}/)?.[0];
+    expect(successBaseline).toBeDefined();
+    expect(successBaseline).toContain("--axm-surface: Canvas;");
+    expect(successBaseline).toContain("--axm-text-high: CanvasText;");
+    // Never emit Mark as foreground on Canvas or duplicate custom-property declarations
+    expect(successBaseline).not.toContain("--axm-text-high: Mark;");
+
+    // @supports block pairs Mark background with MarkText foreground and borders
+    const supportsPart = forcedBlock.slice(supportsIdx);
+    const successMark = supportsPart.match(/\.surface-success \{[^}]+\}/)?.[0];
+    expect(successMark).toBeDefined();
+    expect(successMark).toContain("--axm-surface: Mark;");
+    expect(successMark).toContain("--axm-text-high: MarkText;");
+    expect(successMark).toContain("--axm-border-decorative: MarkText;");
   });
 
   it("fits all rich-config border values without undershoot or overshoot", () => {

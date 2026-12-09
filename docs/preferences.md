@@ -14,7 +14,7 @@ Every surface has a semantic **role** — `surface`, `interactive`, `alert`, or 
 
 - Under `prefers-color-scheme`, roles don't change. `light-dark()` picks the mode-appropriate branch of each surface's solved colors.
 - Under `prefers-contrast: more`, the solver re-solves each surface against tighter APCA targets (an optional separate high-contrast lightness scale can tighten further).
-- Under `forced-colors: active`, the role maps to the OS palette. `surface` cedes to `Canvas`/`CanvasText`, `interactive` to `ButtonFace`/`ButtonText`/`ButtonBorder`, `alert` to `CanvasText` with a `Mark` fallback, `link` to `LinkText`. Atmosphere and hue are suppressed.
+- Under `forced-colors: active`, the role maps to the OS palette. `surface` cedes to `Canvas`/`CanvasText`, `interactive` to `ButtonFace`/`ButtonText`/`ButtonBorder`, `alert` to `Canvas`/`CanvasText` upgrading to `Mark`/`MarkText` via `@supports`, `link` to `LinkText`. Surfaces relying on inset distinction receive a real `1px` border, `[aria-disabled="true"]` maps to `GrayText`, and atmosphere/hue are suppressed.
 
 You never author a forced-colors variant of a surface. You tag it `interactive` once, and the generator produces the mapping for every regime.
 

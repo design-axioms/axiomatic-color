@@ -43,13 +43,17 @@
       "design-axioms:source": "./src/runtime.ts",
       "types": "./dist/runtime.d.ts",
       "default": "./dist/runtime.js"
+    },
+    "./slider.css": {
+      "design-axioms:source": "./src/slider.css",
+      "default": "./dist/slider.css"
     }
   },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
-    "build": "tsc --build",
+    "build": "tsc --build && node -e \"import('node:fs').then((fs) => fs.copyFileSync('src/slider.css', 'dist/slider.css'))\"",
     "clean": "rm -rf dist *.tsbuildinfo",
     "prepublishOnly": "pnpm build"
   },

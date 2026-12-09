@@ -26,11 +26,30 @@ export function getSystemStyleSheet(): Promise<CSSStyleSheet> {
 }
 
 /**
+ * Determine whether an element's effective `color-scheme` resolves to dark.
+ *
+ * - Explicit `"dark"` without `"light"` → dark.
+ * - Explicit `"light"` without `"dark"` → light.
+ * - Both `"light"` and `"dark"` (or `"normal"` / empty) → consult
+ *   `matchMedia("(prefers-color-scheme: dark)")`.
+ */
+export function resolveRootIsDark(computedScheme: string, prefersDark: boolean): boolean {
+  const tokens = computedScheme.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hasLight = tokens.includes("light");
+  const hasDark = tokens.includes("dark");
+  if (hasDark && !hasLight) return true;
+  if (hasLight && !hasDark) return false;
+  return prefersDark;
+}
+
+/**
  * ThemeBuilder — runtime polarity flip for inverted surfaces.
  *
  * Generated CSS sets `color-scheme: dark` on inverted surfaces,
  * which is correct when the root is light. ThemeBuilder watches
- * root mode changes and flips inverted elements to the opposite scheme.
+ * root mode changes (and OS `prefers-color-scheme` when the root uses
+ * `color-scheme: light dark`) and flips inverted elements to the
+ * opposite scheme.
  */
 
 interface ThemeBuilderOptions {
@@ -43,11 +62,15 @@ export function createThemeBuilder(options?: ThemeBuilderOptions): {
 } {
   const root = options?.root ?? document.documentElement;
   const selector = options?.invertedSelector ?? ".surface-spotlight";
+  const darkQuery =
+    typeof window !== "undefined" && typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-color-scheme: dark)")
+      : null;
 
   function update(): void {
     const style = (root as HTMLElement).style.colorScheme;
     const computed = style || getComputedStyle(root).colorScheme;
-    const rootIsDark = computed.includes("dark");
+    const rootIsDark = resolveRootIsDark(computed, darkQuery?.matches ?? false);
 
     const elements = root.querySelectorAll(selector);
     for (const el of elements) {
@@ -81,10 +104,15 @@ export function createThemeBuilder(options?: ThemeBuilderOptions): {
   const childObserver = new MutationObserver(update);
   childObserver.observe(root, { childList: true, subtree: true });
 
+  // Watch OS color-scheme changes when root resolves via `light dark`
+  const onMediaChange = () => update();
+  darkQuery?.addEventListener("change", onMediaChange);
+
   return {
     destroy() {
       styleObserver.disconnect();
       childObserver.disconnect();
+      darkQuery?.removeEventListener("change", onMediaChange);
     },
   };
 }

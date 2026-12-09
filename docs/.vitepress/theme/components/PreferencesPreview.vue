@@ -159,6 +159,7 @@ onUnmounted(() => {
 }
 
 .pp-toggle {
+  position: relative;
   font: inherit;
   font-size: 0.8rem;
   font-weight: 500;
@@ -174,17 +175,16 @@ onUnmounted(() => {
     border-color 0.15s ease;
 }
 
-/* The native radio carries keyboard focus + state; the label is the
-   visual. Hide the input but keep it in the accessibility tree. */
+/* Stretch the native radio across the full pill hit area (rather than
+   clipping to 1x1px) so touch-to-explore AT lands directly on the radio. */
 .pp-toggle-input {
+  appearance: none;
   position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  inset: 0;
+  margin: 0;
   border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 .pp-toggle:hover {
@@ -200,6 +200,15 @@ onUnmounted(() => {
   background: var(--vp-c-text-1);
   color: var(--vp-c-bg);
   border-color: var(--vp-c-text-1);
+}
+
+@media (forced-colors: active) {
+  .pp-toggle.active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
 }
 
 .pp-specimen {

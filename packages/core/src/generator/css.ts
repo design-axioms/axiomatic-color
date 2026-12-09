@@ -10,6 +10,9 @@
  * - Surface classes reset local context (§7, §10)
  * - Atmosphere (hue/chroma) inherits independently of lightness (§9)
  * - Taper as single calc() expression (§5)
+ * - Uniform (0,1,0) specificity via `:where()` + strict emission order
+ *   (and optional `@layer` sub-layers) so OS preference regimes always
+ *   outrank base surfaces, interactive states, and demo simulations.
  */
 
 import type {
@@ -24,7 +27,7 @@ import { converter, formatHex, parse } from "culori";
 
 const toOklch = converter("oklch");
 
-interface GeneratorOptions {
+export interface GeneratorOptions {
   prefix?: string;
   selector?: string;
   keyColors?: Record<string, string>;
@@ -51,13 +54,44 @@ interface GeneratorOptions {
    * (`inset` mechanism, `decorative` token, no overrides).
    */
   distinction?: DistinctionConfig;
+  /**
+   * When set, wrap generated rules in ordered CSS cascade layers:
+   * `<name>.tokens, <name>.surfaces, <name>.states, <name>.utilities, <name>.sim, <name>.regimes`.
+   * Pass `true` to use `prefix` (default `"axm"`), or a custom CSS layer
+   * prefix string. Leave unset/false for unlayered output (safe alongside
+   * unlayered resets such as Normalize or VitePress).
+   */
+  layer?: boolean | string;
+}
+
+const LAYER_PREFIX_PATTERN = /^[a-zA-Z_-][a-zA-Z0-9_-]*(\.[a-zA-Z_-][a-zA-Z0-9_-]*)*$/;
+
+function resolveLayerPrefix(layer: boolean | string | undefined, prefix: string): string | null {
+  if (!layer) return null;
+  const resolved = layer === true ? prefix : layer;
+  if (!LAYER_PREFIX_PATTERN.test(resolved)) {
+    throw new Error(
+      `Invalid layer: ${JSON.stringify(layer)}. ` +
+        `Must be a valid CSS cascade layer name matching ${LAYER_PREFIX_PATTERN}.`,
+    );
+  }
+  return resolved;
+}
+
+function wrapInLayer(layerPrefix: string | null, sublayer: string, body: string): string {
+  if (!layerPrefix) return body;
+  const indented = body
+    .split("\n")
+    .map((line) => (line.length > 0 ? `  ${line}` : ""))
+    .join("\n");
+  return `@layer ${layerPrefix}.${sublayer} {\n${indented}\n}`;
 }
 
 /**
  * Resolve the distinction declaration for a surface, given config and
  * the surface's slug. Returns the CSS declaration to inject (e.g.
- * "box-shadow: inset 0 0 0 1px var(--axm-border-decorative)") or null
- * to emit nothing.
+ * "box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor)")
+ * or null to emit nothing.
  */
 function resolveDistinction(
   slug: string,
@@ -89,42 +123,80 @@ function resolveDistinction(
 }
 
 /**
+ * Under real OS `forced-colors: active`, browsers strip `box-shadow` to
+ * `none`. Surfaces that rely on the default `"inset"` distinction mechanism
+ * therefore lose their Tier 1 boundary unless replaced with a real `border`.
+ */
+function resolveForcedColorsDistinction(
+  slug: string,
+  needs: boolean,
+  role: SurfaceRole | undefined,
+  config: DistinctionConfig | undefined,
+  prefix: string,
+): string[] {
+  const override = config?.overrides?.[slug];
+  const mechanism: DistinctionMechanism = config?.mechanism ?? "inset";
+  const token: DistinctionToken = config?.token ?? "decorative";
+
+  if (override === false || typeof override === "string") return [];
+  if (override !== true && !needs) return [];
+  if (mechanism !== "inset") return [];
+
+  const borderToken = role === "interactive" && !config?.token ? "interactive" : token;
+  const fallback = role === "interactive" ? "ButtonBorder" : "CanvasText";
+  return [
+    "box-shadow: none;",
+    `border: 1px solid var(--${prefix}-border-${borderToken}, ${fallback});`,
+  ];
+}
+
+/**
  * Generate the complete CSS for a solved color system.
  */
 export function generateCSS(output: SolverOutput, options: GeneratorOptions = {}): string {
   const prefix = options.prefix ?? "axm";
   const selector = options.selector ?? ":root";
+  const layerPrefix = resolveLayerPrefix(options.layer, prefix);
 
   const sections: string[] = [];
 
-  const keyColors = options.keyColors;
-
-  // Root: color-scheme + registered properties + key color primitives
-  sections.push(generateRoot(selector, prefix, keyColors));
-
-  // Engine: computation layer
-  sections.push(generateEngine(prefix));
-
-  // Surface classes
-  sections.push(generateSurfaces(output, prefix, options.distinction));
-
-  // Text utilities
-  sections.push(generateTextUtilities(prefix));
-
-  // Border utilities
-  sections.push(generateBorderUtilities(prefix));
-
-  // Hue utilities — atmosphere modifiers from key colors
-  if (keyColors) {
-    sections.push(generateHueUtilities(prefix, keyColors));
+  if (layerPrefix) {
+    sections.push(
+      `@layer ${layerPrefix}.tokens, ${layerPrefix}.surfaces, ${layerPrefix}.states, ${layerPrefix}.utilities, ${layerPrefix}.sim, ${layerPrefix}.regimes;`,
+    );
   }
 
-  // High-contrast overrides — re-solve with tighter targets/scale.
-  // Must come BEFORE forced-colors so forced-colors wins the cascade
-  // for users who have both (per MDN: `prefers-contrast: custom` matches
-  // forced-colors users).
-  const hcSection = generateHighContrast(output, prefix, options.distinction);
-  if (hcSection) sections.push(hcSection);
+  const keyColors = options.keyColors;
+
+  // Registered properties (global at-rules, not scoped by @layer)
+  sections.push(generateProperties(prefix));
+
+  // Root: color-scheme + default atmosphere + key color primitives
+  sections.push(wrapInLayer(layerPrefix, "tokens", generateRoot(selector, prefix, keyColors)));
+
+  // Engine: computation layer comments
+  sections.push(generateEngine(prefix));
+
+  // Base surface classes
+  sections.push(
+    wrapInLayer(layerPrefix, "surfaces", generateSurfaces(output, prefix, options.distinction)),
+  );
+
+  // Surface interactive states (uniform (0,1,0) specificity via :where())
+  const statesSection = generateSurfaceStates(output, prefix);
+  if (statesSection) {
+    sections.push(wrapInLayer(layerPrefix, "states", statesSection));
+  }
+
+  // Utilities: text, border, hue
+  sections.push(wrapInLayer(layerPrefix, "utilities", generateTextUtilities(prefix)));
+  sections.push(wrapInLayer(layerPrefix, "utilities", generateBorderUtilities(prefix)));
+  if (keyColors) {
+    sections.push(wrapInLayer(layerPrefix, "utilities", generateHueUtilities(prefix, keyColors)));
+  }
+
+  // Class-triggered demo/preview simulations — emitted BEFORE real OS
+  // media-query regimes so real user preferences always win.
   if (options.highContrastSimulationClass) {
     const simSection = generateHighContrastSimulation(
       output,
@@ -132,21 +204,47 @@ export function generateCSS(output: SolverOutput, options: GeneratorOptions = {}
       options.highContrastSimulationClass,
       options.distinction,
     );
-    if (simSection) sections.push(simSection);
+    if (simSection) sections.push(wrapInLayer(layerPrefix, "sim", simSection));
   }
 
-  // Forced-colors overrides — cede colors to OS palette per surface role
-  sections.push(generateForcedColors(output, prefix));
   if (options.forcedColorsSimulationClass) {
     const fcSim = generateForcedColorsSimulation(
       output,
       prefix,
       options.forcedColorsSimulationClass,
+      options.distinction,
     );
-    if (fcSim) sections.push(fcSim);
+    if (fcSim) sections.push(wrapInLayer(layerPrefix, "sim", fcSim));
   }
 
+  // High-contrast overrides — re-solve with tighter targets/scale.
+  // Must come BEFORE forced-colors so forced-colors wins the cascade
+  // for users who have both (per MDN: `prefers-contrast: custom` matches
+  // forced-colors users).
+  const hcSection = generateHighContrast(output, prefix, options.distinction);
+  if (hcSection) sections.push(wrapInLayer(layerPrefix, "regimes", hcSection));
+
+  // Forced-colors overrides — cede colors to OS palette per surface role.
+  sections.push(
+    wrapInLayer(layerPrefix, "regimes", generateForcedColors(output, prefix, options.distinction)),
+  );
+
   return sections.join("\n\n");
+}
+
+function generateProperties(prefix: string): string {
+  return `/* Hue/chroma properties — inheriting */
+@property --${prefix}-hue {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --${prefix}-chroma {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}`;
 }
 
 function generateRoot(
@@ -160,19 +258,6 @@ ${selector} {
   color-scheme: light;
   --${prefix}-hue: 0;
   --${prefix}-chroma: 0;${keyColorLines}
-}
-
-/* Hue/chroma properties — inheriting */
-@property --${prefix}-hue {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-@property --${prefix}-chroma {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
 }`;
 }
 
@@ -190,7 +275,6 @@ function generateSurfaces(
 ): string {
   const lines: string[] = ["/* Surface classes */"];
 
-  // Collect all unique surface slugs
   const slugs = new Set<string>();
   for (const s of output.light.surfaces) slugs.add(s.slug);
   for (const s of output.dark.surfaces) slugs.add(s.slug);
@@ -202,8 +286,24 @@ function generateSurfaces(
     if (!light || !dark) continue;
 
     lines.push(generateSurfaceClass(slug, light, dark, prefix, distinction));
+  }
 
-    // State variants
+  return lines.join("\n\n");
+}
+
+function generateSurfaceStates(output: SolverOutput, prefix: string): string | null {
+  const lines: string[] = ["/* Surface states */"];
+
+  const slugs = new Set<string>();
+  for (const s of output.light.surfaces) slugs.add(s.slug);
+  for (const s of output.dark.surfaces) slugs.add(s.slug);
+
+  for (const slug of slugs) {
+    const light = output.light.surfaces.find((s) => s.slug === slug);
+    const dark = output.dark.surfaces.find((s) => s.slug === slug);
+
+    if (!light || !dark) continue;
+
     if (light.states && dark.states) {
       for (const stateName of Object.keys(light.states)) {
         const lightState = light.states[stateName];
@@ -217,7 +317,7 @@ function generateSurfaces(
     }
   }
 
-  return lines.join("\n\n");
+  return lines.length > 1 ? lines.join("\n\n") : null;
 }
 
 /**
@@ -285,8 +385,7 @@ function generateSurfaceClass(
   --${prefix}-border-critical: ${lightDarkColor(lb.borderValues.critical, db.borderValues.critical, prefix)};`
       : ""
   }
-  background: var(--${prefix}-surface);
-  transition: background 0.3s ease;${distinctionLine}${colorScheme}
+  background: var(--${prefix}-surface);${distinctionLine}${colorScheme}
 }`;
 }
 
@@ -297,13 +396,16 @@ function generateStateClass(
   darkL: number,
   prefix: string,
 ): string {
-  // Use pseudo-class for hover/active, explicit class for others
+  // Wrap pseudo-class / state modifier in :where() so state variants keep
+  // uniform (0,1,0) specificity — they still override base .surface-* by
+  // source order, while never outranking @media (prefers-contrast) or
+  // @media (forced-colors: active).
   const selector =
     state === "hover"
-      ? `.surface-${slug}:hover`
+      ? `.surface-${slug}:where(:hover)`
       : state === "active"
-        ? `.surface-${slug}:active`
-        : `.surface-${slug}.${state}`;
+        ? `.surface-${slug}:where(:active)`
+        : `.surface-${slug}:where(.${state})`;
 
   return `${selector} {
   --${prefix}-surface: ${lightDarkColor(lightL, darkL, prefix)};
@@ -332,45 +434,44 @@ function generateBorderUtilities(prefix: string): string {
 }
 
 /**
- * System color mapping per surface role under `forced-colors: active`.
+ * Baseline system color mapping per surface role under `forced-colors: active`.
  *
  * When forced-colors is on, the OS supplies a restricted palette
  * (CSS system color keywords). We cede our solved oklch() values and
  * map each surface to the appropriate system keyword based on its role.
  *
- * `alert` uses a cascade fallback: declare Canvas/CanvasText first, then
- * override with Mark/MarkText — browsers that support Mark use it,
- * older ones keep the Canvas baseline.
+ * `alert` uses `Canvas` / `CanvasText` as its baseline, then upgrades to
+ * `Mark` (background) + `MarkText` (foreground/border) inside a dedicated
+ * `@supports (color: Mark) and (color: MarkText)` block so older browsers
+ * never hit invalid-at-computed-value-time custom property failures.
  */
 function forcedColorsForRole(role: SurfaceRole | undefined): {
   bg: string;
-  fg: readonly string[];
+  fg: string;
   border?: string;
 } {
   switch (role) {
     case "interactive":
       return {
         bg: "ButtonFace",
-        fg: ["ButtonText"],
+        fg: "ButtonText",
         border: "ButtonBorder",
       };
     case "alert":
-      // Baseline + enhancement. Browsers that support Mark will apply
-      // the second declaration; older ones keep the Canvas baseline.
       return {
         bg: "Canvas",
-        fg: ["CanvasText", "Mark"],
+        fg: "CanvasText",
       };
     case "link":
       return {
         bg: "Canvas",
-        fg: ["LinkText"],
+        fg: "LinkText",
       };
     case "surface":
     default:
       return {
         bg: "Canvas",
-        fg: ["CanvasText"],
+        fg: "CanvasText",
       };
   }
 }
@@ -495,9 +596,11 @@ function validateSimClass(name: string, option: string): void {
 /**
  * Emit a class-triggered HC variant for demo/preview simulation.
  *
- * Produces selectors like `.hc-simulate .surface-page { ... }` so a docs
- * demo can add a class to the root and visualize HC mode. Uses the same
- * values and branch-swap as the media-query block.
+ * Uses `:where(.hc-simulate)` so the light-DOM rule keeps uniform (0,1,0)
+ * specificity and never outranks real OS `@media (forced-colors: active)`.
+ * Chromium's `:host-context()` is emitted in a separate rule block inside
+ * `@media (forced-colors: none)` so Firefox and Safari never discard the
+ * light-DOM simulation rule when encountering `:host-context()`.
  */
 function generateHighContrastSimulation(
   output: SolverOutput,
@@ -516,6 +619,7 @@ function generateHighContrastSimulation(
   if (slugs.size === 0) return null;
 
   const lines: string[] = [`/* High contrast simulation — class-triggered for demo preview */`];
+  const hostContextLines: string[] = [];
 
   for (const slug of slugs) {
     const light = output.light.surfaces.find((s) => s.slug === slug);
@@ -538,27 +642,22 @@ function generateHighContrastSimulation(
     const lbBorders = lb.borderValuesHighContrast;
     const dbBorders = db.borderValuesHighContrast;
 
-    const body: string[] = [];
-    body.push(`  --${prefix}-surface: ${lightDarkColor(lbL, dbL, prefix)};`);
-    body.push(`  --${prefix}-text-high: ${lightDarkColor(lbText.high, dbText.high, prefix)};`);
-    body.push(
-      `  --${prefix}-text-strong: ${lightDarkColor(lbText.strong, dbText.strong, prefix)};`,
-    );
-    body.push(
-      `  --${prefix}-text-subtle: ${lightDarkColor(lbText.subtle, dbText.subtle, prefix)};`,
-    );
-    body.push(
-      `  --${prefix}-text-subtlest: ${lightDarkColor(lbText.subtlest, dbText.subtlest, prefix)};`,
-    );
+    const declarations: string[] = [
+      `--${prefix}-surface: ${lightDarkColor(lbL, dbL, prefix)};`,
+      `--${prefix}-text-high: ${lightDarkColor(lbText.high, dbText.high, prefix)};`,
+      `--${prefix}-text-strong: ${lightDarkColor(lbText.strong, dbText.strong, prefix)};`,
+      `--${prefix}-text-subtle: ${lightDarkColor(lbText.subtle, dbText.subtle, prefix)};`,
+      `--${prefix}-text-subtlest: ${lightDarkColor(lbText.subtlest, dbText.subtlest, prefix)};`,
+    ];
     if (lbBorders && dbBorders) {
-      body.push(
-        `  --${prefix}-border-decorative: ${lightDarkColor(lbBorders.decorative, dbBorders.decorative, prefix)};`,
+      declarations.push(
+        `--${prefix}-border-decorative: ${lightDarkColor(lbBorders.decorative, dbBorders.decorative, prefix)};`,
       );
-      body.push(
-        `  --${prefix}-border-interactive: ${lightDarkColor(lbBorders.interactive, dbBorders.interactive, prefix)};`,
+      declarations.push(
+        `--${prefix}-border-interactive: ${lightDarkColor(lbBorders.interactive, dbBorders.interactive, prefix)};`,
       );
-      body.push(
-        `  --${prefix}-border-critical: ${lightDarkColor(lbBorders.critical, dbBorders.critical, prefix)};`,
+      declarations.push(
+        `--${prefix}-border-critical: ${lightDarkColor(lbBorders.critical, dbBorders.critical, prefix)};`,
       );
     }
 
@@ -568,17 +667,22 @@ function generateHighContrastSimulation(
       light.needsDistinctionHighContrast === true || dark.needsDistinctionHighContrast === true;
     if (needsHc && !needsBase) {
       const decl = resolveDistinction(slug, true, distinction, prefix);
-      if (decl) body.push(`  ${decl};`);
+      if (decl) declarations.push(`${decl};`);
     }
 
-    // Match three ways so the class can sit on <html>, on the same
-    // element as the surface, or (via :host-context) on an ancestor of
-    // a shadow-root host.
-    lines.push(
-      `.${simClass} .surface-${slug}, .${simClass}.surface-${slug}, :host-context(.${simClass}) .surface-${slug} {`,
-    );
-    lines.push(...body);
-    lines.push(`}`);
+    lines.push(`:where(.${simClass}) .surface-${slug}, .surface-${slug}:where(.${simClass}) {`);
+    for (const d of declarations) lines.push(`  ${d}`);
+    lines.push("}");
+
+    hostContextLines.push(`  :host-context(.${simClass}) .surface-${slug} {`);
+    for (const d of declarations) hostContextLines.push(`    ${d}`);
+    hostContextLines.push("  }");
+  }
+
+  if (hostContextLines.length > 0) {
+    lines.push("@media (forced-colors: none) {");
+    lines.push(...hostContextLines);
+    lines.push("}");
   }
 
   return lines.join("\n");
@@ -586,40 +690,83 @@ function generateHighContrastSimulation(
 
 /**
  * Build the forced-colors declaration body for a surface, given its
- * role. Shared between the media-query block and the simulation class.
- * `indent` is the leading whitespace for each declaration line.
+ * role and distinction state. Shared between the media-query block and
+ * the simulation class.
  */
-function forcedColorsBody(role: SurfaceRole | undefined, prefix: string, indent: string): string[] {
+function forcedColorsBody(
+  slug: string,
+  role: SurfaceRole | undefined,
+  needsDistinction: boolean,
+  distinction: DistinctionConfig | undefined,
+  prefix: string,
+  indent: string,
+): string[] {
   const mapping = forcedColorsForRole(role);
   const body: string[] = [];
   body.push(`${indent}--${prefix}-surface: ${mapping.bg};`);
 
-  // Text tokens all map to the role's primary fg. For alert-role the
-  // fg array has two entries (e.g. [CanvasText, Mark]) — the second
-  // overrides the first via cascade, so browsers that support Mark
-  // use it and others keep the Canvas baseline.
-  for (const fg of mapping.fg) {
-    body.push(`${indent}--${prefix}-text-high: ${fg};`);
-    body.push(`${indent}--${prefix}-text-strong: ${fg};`);
-    body.push(`${indent}--${prefix}-text-subtle: ${fg};`);
-    body.push(`${indent}--${prefix}-text-subtlest: ${fg};`);
-  }
+  body.push(`${indent}--${prefix}-text-high: ${mapping.fg};`);
+  body.push(`${indent}--${prefix}-text-strong: ${mapping.fg};`);
+  body.push(`${indent}--${prefix}-text-subtle: ${mapping.fg};`);
+  body.push(`${indent}--${prefix}-text-subtlest: ${mapping.fg};`);
 
   // Role-independent: links always get LinkText, disabled always GrayText.
   body.push(`${indent}--${prefix}-text-link: LinkText;`);
   body.push(`${indent}--${prefix}-text-disabled: GrayText;`);
 
-  // Border tokens: decorative + critical use the same text color so
-  // they contrast against Canvas; interactive uses ButtonBorder when
-  // applicable, else CanvasText.
+  // Border tokens: decorative + critical use CanvasText so they contrast
+  // against Canvas; interactive uses ButtonBorder when applicable.
   const borderPrimary = mapping.border ?? "CanvasText";
   body.push(`${indent}--${prefix}-border-decorative: CanvasText;`);
   body.push(`${indent}--${prefix}-border-interactive: ${borderPrimary};`);
   body.push(`${indent}--${prefix}-border-critical: CanvasText;`);
+
+  // Replace box-shadow inset distinction with a real 1px border, because
+  // real UA forced-colors strips box-shadow to none.
+  const fcDistinction = resolveForcedColorsDistinction(
+    slug,
+    needsDistinction,
+    role,
+    distinction,
+    prefix,
+  );
+  for (const decl of fcDistinction) {
+    body.push(`${indent}${decl}`);
+  }
+
   return body;
 }
 
-function generateForcedColors(output: SolverOutput, prefix: string): string {
+function alertMarkBody(prefix: string, indent: string): string[] {
+  return [
+    `${indent}--${prefix}-surface: Mark;`,
+    `${indent}--${prefix}-text-high: MarkText;`,
+    `${indent}--${prefix}-text-strong: MarkText;`,
+    `${indent}--${prefix}-text-subtle: MarkText;`,
+    `${indent}--${prefix}-text-subtlest: MarkText;`,
+    `${indent}--${prefix}-border-decorative: MarkText;`,
+    `${indent}--${prefix}-border-interactive: MarkText;`,
+    `${indent}--${prefix}-border-critical: MarkText;`,
+  ];
+}
+
+function surfaceNeedsDistinction(
+  light: SolvedSurface | undefined,
+  dark: SolvedSurface | undefined,
+): boolean {
+  return (
+    light?.needsDistinction === true ||
+    dark?.needsDistinction === true ||
+    light?.needsDistinctionHighContrast === true ||
+    dark?.needsDistinctionHighContrast === true
+  );
+}
+
+function generateForcedColors(
+  output: SolverOutput,
+  prefix: string,
+  distinction?: DistinctionConfig,
+): string {
   const lines: string[] = [
     "/* Forced colors — cede to OS palette per surface role */",
     "@media (forced-colors: active) {",
@@ -631,13 +778,43 @@ function generateForcedColors(output: SolverOutput, prefix: string): string {
   for (const s of output.light.surfaces) slugs.add(s.slug);
   for (const s of output.dark.surfaces) slugs.add(s.slug);
 
+  const alertSlugs: string[] = [];
+
   for (const slug of slugs) {
-    const surface = output.light.surfaces.find((s) => s.slug === slug);
-    if (!surface) continue;
+    const light = output.light.surfaces.find((s) => s.slug === slug);
+    const dark = output.dark.surfaces.find((s) => s.slug === slug);
+    if (!light) continue;
+    if (light.role === "alert") alertSlugs.push(slug);
     lines.push(`  .surface-${slug} {`);
-    lines.push(...forcedColorsBody(surface.role, prefix, "    "));
+    lines.push(
+      ...forcedColorsBody(
+        slug,
+        light.role,
+        surfaceNeedsDistinction(light, dark),
+        distinction,
+        prefix,
+        "    ",
+      ),
+    );
     lines.push("  }");
   }
+
+  if (alertSlugs.length > 0) {
+    lines.push("  @supports (color: Mark) and (color: MarkText) {");
+    for (const slug of alertSlugs) {
+      lines.push(`    .surface-${slug} {`);
+      lines.push(...alertMarkBody(prefix, "      "));
+      lines.push("    }");
+    }
+    lines.push("  }");
+  }
+
+  // Native [disabled] receives GrayText from the UA stylesheet;
+  // [aria-disabled="true"] does not, so map it explicitly here.
+  lines.push('  [aria-disabled="true"] {');
+  lines.push("    color: GrayText;");
+  lines.push("    border-color: GrayText;");
+  lines.push("  }");
 
   lines.push("}");
   return lines.join("\n");
@@ -645,15 +822,15 @@ function generateForcedColors(output: SolverOutput, prefix: string): string {
 
 /**
  * Emit a class-triggered forced-colors variant for demo/preview
- * simulation. Produces selectors like `.fc-simulate .surface-page`
- * so a docs demo can apply the class and visualize forced-colors
- * mode without changing OS settings. Uses the same role → palette
- * mapping as the media-query block.
+ * simulation. Uses `:where(.fc-simulate)` for uniform (0,1,0) specificity
+ * and splits `:host-context()` into a separate rule block so Firefox and
+ * Safari do not discard the light-DOM rules.
  */
 function generateForcedColorsSimulation(
   output: SolverOutput,
   prefix: string,
   simClass: string,
+  distinction?: DistinctionConfig,
 ): string | null {
   validateSimClass(simClass, "forcedColorsSimulationClass");
   const slugs = new Set<string>();
@@ -662,18 +839,63 @@ function generateForcedColorsSimulation(
   if (slugs.size === 0) return null;
 
   const lines: string[] = ["/* Forced colors simulation — class-triggered for demo preview */"];
+  const hostContextLines: string[] = [];
+  const alertSlugs: string[] = [];
+
   for (const slug of slugs) {
-    const surface = output.light.surfaces.find((s) => s.slug === slug);
-    if (!surface) continue;
-    // Match three ways so the class can sit on <html>, on the same
-    // element as the surface, or (via :host-context) on an ancestor of
-    // a shadow-root host.
-    lines.push(
-      `.${simClass} .surface-${slug}, .${simClass}.surface-${slug}, :host-context(.${simClass}) .surface-${slug} {`,
+    const light = output.light.surfaces.find((s) => s.slug === slug);
+    const dark = output.dark.surfaces.find((s) => s.slug === slug);
+    if (!light) continue;
+    if (light.role === "alert") alertSlugs.push(slug);
+    const needs = surfaceNeedsDistinction(light, dark);
+
+    lines.push(`:where(.${simClass}) .surface-${slug}, .surface-${slug}:where(.${simClass}) {`);
+    lines.push(...forcedColorsBody(slug, light.role, needs, distinction, prefix, "  "));
+    lines.push("}");
+
+    hostContextLines.push(`  :host-context(.${simClass}) .surface-${slug} {`);
+    hostContextLines.push(
+      ...forcedColorsBody(slug, light.role, needs, distinction, prefix, "    "),
     );
-    lines.push(...forcedColorsBody(surface.role, prefix, "  "));
-    lines.push(`}`);
+    hostContextLines.push("  }");
   }
+
+  if (alertSlugs.length > 0) {
+    lines.push("@supports (color: Mark) and (color: MarkText) {");
+    for (const slug of alertSlugs) {
+      lines.push(`  :where(.${simClass}) .surface-${slug}, .surface-${slug}:where(.${simClass}) {`);
+      lines.push(...alertMarkBody(prefix, "    "));
+      lines.push("  }");
+    }
+    lines.push("}");
+
+    hostContextLines.push("  @supports (color: Mark) and (color: MarkText) {");
+    for (const slug of alertSlugs) {
+      hostContextLines.push(`    :host-context(.${simClass}) .surface-${slug} {`);
+      hostContextLines.push(...alertMarkBody(prefix, "      "));
+      hostContextLines.push("    }");
+    }
+    hostContextLines.push("  }");
+  }
+
+  lines.push(
+    `:where(.${simClass}) [aria-disabled="true"], [aria-disabled="true"]:where(.${simClass}) {`,
+  );
+  lines.push("  color: GrayText;");
+  lines.push("  border-color: GrayText;");
+  lines.push("}");
+
+  hostContextLines.push(`  :host-context(.${simClass}) [aria-disabled="true"] {`);
+  hostContextLines.push("    color: GrayText;");
+  hostContextLines.push("    border-color: GrayText;");
+  hostContextLines.push("  }");
+
+  if (hostContextLines.length > 0) {
+    lines.push("@media (forced-colors: none) {");
+    lines.push(...hostContextLines);
+    lines.push("}");
+  }
+
   return lines.join("\n");
 }
 

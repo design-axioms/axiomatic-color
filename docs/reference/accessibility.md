@@ -27,21 +27,22 @@ Most surfaces are `surface`. Tag `action` and similar as `interactive`. Tag stat
 
 `@media (forced-colors: active)` cedes each surface to the OS palette based on its role.
 
-| Role          | Surface      | Text                  | Border         |
-| ------------- | ------------ | --------------------- | -------------- |
-| `surface`     | `Canvas`     | `CanvasText`          | `CanvasText`   |
-| `interactive` | `ButtonFace` | `ButtonText`          | `ButtonBorder` |
-| `alert`       | `Canvas`     | `CanvasText` → `Mark` | `CanvasText`   |
-| `link`        | `Canvas`     | `LinkText`            | `CanvasText`   |
+| Role          | Surface           | Text                      | Border                    |
+| ------------- | ----------------- | ------------------------- | ------------------------- |
+| `surface`     | `Canvas`          | `CanvasText`              | `CanvasText`              |
+| `interactive` | `ButtonFace`      | `ButtonText`              | `ButtonBorder`            |
+| `alert`       | `Canvas` → `Mark` | `CanvasText` → `MarkText` | `CanvasText` → `MarkText` |
+| `link`        | `Canvas`          | `LinkText`                | `CanvasText`              |
 
 Across every role:
 
 - `.text-link` → `LinkText`
 - `.text-disabled` → `GrayText`
+- `[aria-disabled="true"]` → `GrayText` (text and border color, matching native `[disabled]`)
 
-### Alert cascade fallback
+### Alert feature-query enhancement
 
-`alert`-role surfaces emit two declarations for each text token: `CanvasText` first, then `Mark`. Browsers that support `Mark` apply it; older ones keep the `CanvasText` baseline. Both are legible; only one is ideal.
+`alert`-role surfaces emit a `Canvas` / `CanvasText` baseline and upgrade inside `@supports (color: Mark) and (color: MarkText)` to `Mark` background with `MarkText` foreground and border tokens. Using `@supports` ensures browsers without `Mark`/`MarkText` stay on the `Canvas`/`CanvasText` baseline instead of invalidating unregistered custom properties at computed-value time.
 
 ### Text utilities
 
@@ -109,19 +110,20 @@ Inverted surfaces swap `light-dark()` branches at emission time so children inhe
 
 ## Emission ordering
 
-The generator emits blocks in this order:
+The generator emits blocks in this order, using `:where()` on state modifiers and simulation selectors so every block stays at uniform `(0,1,0)` specificity (and supporting opt-in ordered `@layer` sub-layers via `layer: true`):
 
-1. Root declarations
-2. Surface classes (default mode)
-3. Text utilities
-4. Border utilities
-5. Hue utilities
-6. `@media (prefers-contrast: more), (prefers-contrast: custom)` — HC overrides
+1. `@property` registrations and root declarations
+2. Base surface classes (default mode)
+3. Surface state variants (`.surface-*:where(:hover)`, `.surface-*:where(:active)`)
+4. Text utilities
+5. Border utilities
+6. Hue utilities
 7. `.hc-simulate` class (if `highContrastSimulationClass` option set)
-8. `@media (forced-colors: active)` — forced-colors overrides
-9. `.fc-simulate` class (if `forcedColorsSimulationClass` option set)
+8. `.fc-simulate` class (if `forcedColorsSimulationClass` option set)
+9. `@media (prefers-contrast: more), (prefers-contrast: custom)` — HC overrides
+10. `@media (forced-colors: active)` — forced-colors overrides
 
-HC comes before forced-colors so that users with both active (forced-colors also matches `prefers-contrast: custom` per MDN) get the forced-colors palette, not just tighter HC contrast.
+Simulations precede OS media queries so real OS preferences always win over demo previews, and HC precedes forced-colors so users who match both (`prefers-contrast: custom` and `forced-colors: active`) receive the OS forced-colors palette.
 
 ## Simulation classes
 
@@ -134,7 +136,7 @@ generateCSS(output, {
 });
 ```
 
-Each emits a class-triggered copy of the corresponding media-query block. Apply the class to any ancestor (including `<html>`, the surface itself, or — via `:host-context` — a shadow-root host's ancestor) to trigger the overrides. Leave unset in production CSS; rely on the media queries alone.
+Each emits a class-triggered copy of the corresponding media-query block using `:where(.<simClass>)` for light-DOM elements and a **separate** `:host-context(.<simClass>)` rule block guarded by `@media (forced-colors: none)` for Chromium shadow roots (splitting `:host-context()` out ensures Firefox and Safari never discard the light-DOM simulation rules). Leave unset in production CSS; rely on the media queries alone.
 
 ## Surface distinction
 
@@ -161,7 +163,7 @@ distinction: {
 }
 ```
 
-The default mechanism is an inset box-shadow because it doesn't affect layout. If you prefer a real border (affecting box size), set `mechanism: "border"`.
+The default mechanism is an inset box-shadow because it doesn't affect layout. Under `@media (forced-colors: active)` (where browsers strip `box-shadow`), surfaces relying on `"inset"` automatically switch to `box-shadow: none` and a real `1px` system-color border so Tier 1 surface distinction holds. If you prefer a real border in all modes, set `mechanism: "border"`.
 
 ### Diagnostics
 
@@ -177,5 +179,5 @@ The default scale serves as the low-contrast case. There's no separate `prefers-
 
 ## Out of scope
 
-- **`prefers-reduced-motion`** — the system uses CSS transitions on surface backgrounds only; respecting reduced motion is the consumer's responsibility.
+- **`prefers-reduced-motion`** — generated surface classes do not bake in CSS transitions; apps that animate mode changes should opt in behind `@media (prefers-reduced-motion: no-preference)`.
 - **Font size / zoom** — font size affects APCA thresholds in practice (smaller text needs higher contrast). The default targets are calibrated for ~14–16px body copy. Apps with smaller text should raise their targets.
