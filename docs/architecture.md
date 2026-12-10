@@ -57,9 +57,28 @@ The solver applies the following safety margins before validation so that target
 
 Chroma fades near lightness extremes via a single `calc()` expression:
 
-$$C_{\text{effective}} = C \times (1 - |2L - 1|)$$
+<math display="block">
+  <msub><mi>C</mi><mtext>effective</mtext></msub>
+  <mo>=</mo>
+  <mi>C</mi>
+  <mo>×</mo>
+  <mrow>
+    <mo>(</mo>
+    <mn>1</mn>
+    <mo>−</mo>
+    <mrow>
+      <mo>|</mo>
+      <mn>2</mn>
+      <mi>L</mi>
+      <mo>−</mo>
+      <mn>1</mn>
+      <mo>|</mo>
+    </mrow>
+    <mo>)</mo>
+  </mrow>
+</math>
 
-At L = 0.5, the taper preserves full chroma. At L = 0 or L = 1, it reduces chroma smoothly to zero. This mitigates extreme-lightness gamut clipping at the CSS level (it is a lightness-envelope taper, not a per-hue sRGB gamut proof at mid-tones). The `min(C, ...)` wrapper from the spec is algebraically redundant because the taper factor is always in $[0, 1]$.
+At L = 0.5, the taper preserves full chroma. At L = 0 or L = 1, it reduces chroma smoothly to zero. This mitigates extreme-lightness gamut clipping at the CSS level (it is a lightness-envelope taper, not a per-hue sRGB gamut proof at mid-tones). The `min(C, ...)` wrapper from the spec is algebraically redundant because the taper factor is always in [0, 1].
 
 ## 6. Surface composition: three-tier contract
 

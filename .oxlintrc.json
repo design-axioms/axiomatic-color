@@ -47,6 +47,7 @@
     "**/.vitepress/dist/**",
     "demo.html",
     "demo.css",
+    "docs/public/demo-app.html",
     "*.timestamp-*.mjs"
   ]
 }

@@ -17,9 +17,9 @@
     "prepare": "[ -n \"$CI\" ] || [ ! -e .git ] || lefthook install",
     "clean": "pnpm --filter \"./packages/*\" clean",
     "cli": "node --conditions=design-axioms:source packages/cli/src/index.ts",
-    "demo:dev": "vite --config demo/vite.config.ts",
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
+    "docs:demo": "node -e \"import('node:fs').then((fs) => fs.mkdirSync('docs/public', { recursive: true }))\" && pnpm cli demo -o docs/public/demo-app.html",
+    "docs:dev": "pnpm docs:demo && vitepress dev docs",
+    "docs:build": "pnpm docs:demo && vitepress build docs",
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
@@ -30,7 +30,6 @@
     "@vitest/coverage-v8": "^4.1.2",
     "culori": "^4.0.1",
     "lefthook": "^2.1.6",
-    "markdown-it-mathjax3": "^4.3.2",
     "oxfmt": "^0.46.0",
     "oxlint": "^1.61.0",
     "release-plan": "^0.20.1",

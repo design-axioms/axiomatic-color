@@ -67,8 +67,25 @@ Try the color controls in the nav bar. Every <Token name=".hue-brand" /> surface
 
 ## The Formula
 
-$$
-C_{\text{effective}} = C \times (1 - |2L - 1|)
-$$
+<math display="block">
+  <msub><mi>C</mi><mtext>effective</mtext></msub>
+  <mo>=</mo>
+  <mi>C</mi>
+  <mo>×</mo>
+  <mrow>
+    <mo>(</mo>
+    <mn>1</mn>
+    <mo>−</mo>
+    <mrow>
+      <mo>|</mo>
+      <mn>2</mn>
+      <mi>L</mi>
+      <mo>−</mo>
+      <mn>1</mn>
+      <mo>|</mo>
+    </mrow>
+    <mo>)</mo>
+  </mrow>
+</math>
 
 Surfaces near the midpoint get vivid color. Surfaces near the extremes stay nearly neutral.
