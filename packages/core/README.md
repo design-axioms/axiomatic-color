@@ -25,7 +25,8 @@ const css = generateCSS(output, {
 ### Entry points
 
 - `@design-axioms/color` — solver, validator, CSS/HTML generators, APCA math primitives, and default config
-- `@design-axioms/color/browser` — browser exports (`ThemeBuilder`, constructible stylesheets, custom elements)
+- `@design-axioms/color/slider.css` — light-DOM CSS for native `<input type="range" class="axm-color-slider">` hue/chroma sliders
+- `@design-axioms/color/browser` — browser exports (`ThemeBuilder`, constructible stylesheets)
 - `@design-axioms/color/runtime` — lightweight browser runtime helpers
 
 ## Documentation

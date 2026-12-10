@@ -13,8 +13,8 @@ The system guarantees that text, borders, and interactive elements on solved sur
 The system uses CSS `light-dark()` as its mode-switching mechanism.
 
 - Light and dark are solved independently as complete solutions.
-- `color-scheme` on `:root` selects the active mode, and `transition` on surface properties animates the change.
-- The model has no intermediate mode states, so mode transitions do not require chroma tunneling.
+- `color-scheme` on `:root` selects the active mode. Generated surface rules do not bake in background transitions (which would create unverified intermediate contrast frames); apps that want animated mode switches can opt in behind `@media (prefers-reduced-motion: no-preference)`.
+- The model has no intermediate mode states, so mode switching does not require chroma tunneling.
 - Each `light-dark()` call wraps two complete `oklch()` colors rather than bare numeric channels.
 
 ## 2. Solver responsibilities
@@ -59,7 +59,7 @@ Chroma fades near lightness extremes via a single `calc()` expression:
 
 $$C_{\text{effective}} = C \times (1 - |2L - 1|)$$
 
-At L = 0.5, the taper preserves full chroma. At L = 0 or L = 1, it reduces chroma to zero. This prevents out-of-gamut colors at the CSS level. The `min(C, ...)` wrapper from the spec is algebraically redundant because the taper factor is always in $[0, 1]$.
+At L = 0.5, the taper preserves full chroma. At L = 0 or L = 1, it reduces chroma smoothly to zero. This mitigates extreme-lightness gamut clipping at the CSS level (it is a lightness-envelope taper, not a per-hue sRGB gamut proof at mid-tones). The `min(C, ...)` wrapper from the spec is algebraically redundant because the taper factor is always in $[0, 1]$.
 
 ## 6. Surface composition: three-tier contract
 
@@ -105,7 +105,7 @@ The system composes along two orthogonal axes.
 
 Surfaces are achromatic by default. The atmosphere properties `--axm-hue` and `--axm-chroma` are registered as inheriting with an initial value of 0, so they cascade through the DOM until a <Token name=".hue-*" /> utility sets them. Surface classes do not emit atmosphere values — they inherit from their ancestor.
 
-Atmosphere flows through surface boundaries to text and border utilities. A <Token name=".hue-brand" /> class on a card tints that card and everything inside it, including child surfaces, unless a descendant sets its own atmosphere.
+Atmosphere flows through surface boundaries when set on or above a `.surface-*` element. A <Token name=".hue-brand" /> class on a surface (or ancestor) tints that surface and any nested `.surface-*` elements inside it unless a descendant overrides atmosphere. Because `.text-*` and `.border-*` read already-resolved custom properties from their nearest `.surface-*` ancestor, adding `.hue-*` alone to a text leaf without a `.surface-*` class does not rebind the parent surface's resolved text tokens.
 
 Key colors in the config generate both primitive variables, such as `--axm-key-brand-hue` and `--axm-key-brand-chroma`, and utility classes such as <Token name=".hue-brand" />. The taper in §5 ensures that atmosphere degrades gracefully at lightness extremes.
 
@@ -113,28 +113,26 @@ Key colors in the config generate both primitive variables, such as `--axm-key-b
 
 The CSS architecture uses three orthogonal operators to produce any color:
 
-| Operator            | CSS class    | Modifies                                                         | Preserves  |
-| ------------------- | ------------ | ---------------------------------------------------------------- | ---------- |
-| Surface             | `.surface-*` | Lightness context (background, text values, borders, atmosphere) | — (resets) |
-| Mood (atmosphere)   | `.hue-*`     | Atmosphere (hue, chroma)                                         | Lightness  |
-| Voice (text grades) | `.text-*`    | Contrast intent (grade)                                          | Atmosphere |
+| Operator   | CSS class    | Modifies                                             | Preserves  |
+| ---------- | ------------ | ---------------------------------------------------- | ---------- |
+| Surface    | `.surface-*` | Lightness context (background, text tokens, borders) | Atmosphere |
+| Atmosphere | `.hue-*`     | Atmosphere (hue, chroma)                             | Lightness  |
+| Text grade | `.text-*`    | Contrast intent (grade)                              | Atmosphere |
 
-The operator names describe the architectural role: Surface sets context, Mood tints it, Voice reads from it. The consumer-facing names (atmosphere, text grades) appear in the class APIs and documentation. Both refer to the same mechanism.
-
-Because Mood and Voice modify disjoint components, they compose without N×M combinatorial explosion.
+Surface establishes the lightness context, Atmosphere tints it, and Text grade reads from it. Because Atmosphere and Text grade modify disjoint components, they compose without N×M combinatorial explosion.
 
 The inheritance model works as follows:
 
-- Surface classes write local tokens for background, text values, border values, and atmosphere.
+- Surface classes write local tokens for background, text values, and border values, inheriting atmosphere (`--axm-hue`, `--axm-chroma`).
 - Text and border utilities consume the nearest ancestor surface tokens.
-- A child surface class resets the context rather than composing additively with its parent.
+- A child surface class resets the lightness context rather than composing additively with its parent.
 - Hue utilities override atmosphere without touching lightness.
+- State variants (`.surface-*:where(:hover)`, `.surface-*:where(:active)`) and simulation classes (`:where(.hc-simulate) .surface-*`) use `:where()` so all rules share uniform `(0,1,0)` specificity; strict emission order (and optional ordered `@layer` sub-layers via `layer: true`) ensures real OS preference regimes always win.
 
 `light-dark()` integrates as follows:
 
 - Each surface class writes `light-dark(oklch(...), oklch(...))` for every token.
 - A mode switch changes `color-scheme` on `:root`.
-- Animation uses CSS `transition` on the properties that change.
 
 The system registers the following properties:
 
@@ -153,9 +151,11 @@ Consumers don't re-author surfaces for accessibility; existing configurations re
 
 ### Forced colors
 
-The generator emits a `@media (forced-colors: active)` block that remaps each `.surface-*` class to a CSS system color keyword based on role. `surface` uses `Canvas` and `CanvasText`; `interactive` uses `ButtonFace`, `ButtonText`, and `ButtonBorder`; `alert` uses `Canvas` and `CanvasText` with a `Mark` / `MarkText` override that browsers with `Mark` support apply via cascade; `link` uses `LinkText`.
+The generator emits a `@media (forced-colors: active)` block that remaps each `.surface-*` class to CSS system color keywords based on role. `surface` uses `Canvas` and `CanvasText`; `interactive` uses `ButtonFace`, `ButtonText`, and `ButtonBorder`; `alert` uses `Canvas` and `CanvasText` as its baseline, upgrading inside `@supports (color: Mark) and (color: MarkText)` to `Mark` background with `MarkText` foreground and borders; `link` uses `LinkText`.
 
-`.text-link` maps to `LinkText` and `.text-disabled` maps to `GrayText` across every role.
+Because browsers strip `box-shadow` under real OS forced colors, surfaces flagged with `needsDistinction` that use the default `"inset"` mechanism receive `box-shadow: none` and a real `1px` system-color border under `@media (forced-colors: active)`.
+
+`.text-link` maps to `LinkText`, `.text-disabled` maps to `GrayText`, and `[aria-disabled="true"]` maps `color` and `border-color` to `GrayText` across every role (matching native `[disabled]`).
 
 The overridden tokens are the same ones the default mode writes — `--axm-surface`, `--axm-text-*`, `--axm-border-*` — so existing utilities keep working without changes.
 
@@ -203,10 +203,8 @@ This approach targets Baseline 2023, including Chrome 73+, Firefox 101+, and Saf
 
 Per-component styles, such as host layout and icon sizing, use separate small `CSSStyleSheet` instances that are also shared across instances of the same component type.
 
-## 14. Runtime: custom elements
+## 14. Light-DOM slider CSS
 
-The package exports web components for UI primitives used by both the docs site and standalone consumers.
+`@design-axioms/color/slider.css` styles native light-DOM `<input type="range" class="axm-color-slider">` controls with OKLCH hue or chroma gradient tracks and a colored thumb driven by `--hue` and `--chroma` (falling back to `--axm-hue` and `--axm-chroma`). Because the control stays in the light DOM, native `<label for="...">`, form participation, standard `input`/`change` events, progressive enhancement without JavaScript, and native OS rendering under `@media (forced-colors: active)` all work automatically.
 
-`<color-slider>` is a styled range input with an `oklch` gradient track and a colored thumb. It is registered via `registerColorSlider()`. It accepts the attributes `type`, `value`, `hue`, `chroma`, `min`, `max`, and `step`, where `type` selects hue or chroma mode. It uses shadow DOM with a shared `CSSStyleSheet`, and it fires a `CustomEvent` whose `detail.value` carries the current input value.
-
-The custom elements work in Vue templates and in vanilla HTML. Vue must configure `isCustomElement` in the template compiler so that it does not treat these tags as unknown Vue components.
+The legacy `<color-slider>` shadow-DOM custom element (`ColorSlider` / `registerColorSlider`) is deprecated in favor of `.axm-color-slider`.

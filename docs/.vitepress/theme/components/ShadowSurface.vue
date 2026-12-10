@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, watch } from "vue";
+import { ref, computed, watch, onMounted, onUnmounted } from "vue";
 import { useShadowRoot } from "../composables/useShadowRoot";
 import { useDarkMode } from "../composables/useDarkMode";
 import { useThemeBuilder } from "../composables/useThemeBuilder";
@@ -55,21 +55,40 @@ ready.then(() => {
 // .surface-spotlight override color-scheme without fighting inline styles.
 watch([shadow, theme, () => props.html], renderContent);
 
+function syncOuterClasses() {
+  if (!shadow.value || typeof document === "undefined") return;
+  const outer = shadow.value.querySelector(".shadow-surface-outer") as HTMLElement | null;
+  if (!outer) return;
+  outer.style.colorScheme = isDark.value ? "dark" : "light";
+  // Mirror simulation classes inside the shadow root so Firefox and Safari
+  // (which do not support :host-context()) receive HC/FC simulation toggles.
+  outer.classList.toggle("hc-simulate", document.documentElement.classList.contains("hc-simulate"));
+  outer.classList.toggle("fc-simulate", document.documentElement.classList.contains("fc-simulate"));
+}
+
 function renderContent() {
   if (!shadow.value || !theme.value) return;
   const surface = props.surface ?? "surface-page";
   shadow.value.innerHTML = `<div class="shadow-surface-outer"><div class="shadow-surface-root ${surface}">${props.html}</div></div>`;
-  updateColorScheme();
+  syncOuterClasses();
 }
 
-function updateColorScheme() {
-  if (!shadow.value) return;
-  const outer = shadow.value.querySelector(".shadow-surface-outer") as HTMLElement | null;
-  if (!outer) return;
-  outer.style.colorScheme = isDark.value ? "dark" : "light";
-}
+watch(isDark, syncOuterClasses);
 
-watch(isDark, updateColorScheme);
+let rootClassObserver: MutationObserver | null = null;
+onMounted(() => {
+  if (typeof MutationObserver === "undefined") return;
+  rootClassObserver = new MutationObserver(syncOuterClasses);
+  rootClassObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+});
+
+onUnmounted(() => {
+  rootClassObserver?.disconnect();
+  rootClassObserver = null;
+});
 </script>
 
 <template>

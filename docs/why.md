@@ -16,7 +16,7 @@ A traditional color system gives you swatches. They look complete. But try to co
 
 Axiomatic Color starts from semantic intent instead of a fixed palette. You declare surfaces, text grades, and atmosphere. The solver generates CSS custom properties that handle contrast and mode switching together.
 
-The output uses [`oklch()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch) wrapped in `light-dark()` for mode switching. It works in browsers that support those functions and does not require runtime JavaScript or a build step at consumption time.
+The output uses [`oklch()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch) wrapped in `light-dark()` for mode switching. It works in browsers that support those functions with no build step at consumption time and no runtime JavaScript for page-polarity surfaces (apps that dynamically toggle inverted-polarity surfaces like `.surface-spotlight` between light and dark mode pair it with the small `createThemeBuilder()` helper).
 
 ## The contract
 

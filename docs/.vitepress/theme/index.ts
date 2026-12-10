@@ -6,6 +6,7 @@ import "@fontsource/geist-mono/400.css";
 import "@fontsource/geist-mono/500.css";
 import "@fontsource/geist-mono/600.css";
 import DefaultTheme from "vitepress/theme";
+import "@design-axioms/color/slider.css";
 import "./custom.css";
 import Layout from "./Layout.vue";
 import SurfaceTile from "./components/SurfaceTile.vue";
@@ -39,11 +40,5 @@ export default {
     app.component("LiveExample", LiveExample);
     app.component("ValidityGrid", ValidityGrid);
     app.component("PaletteGrid", PaletteGrid);
-
-    if (typeof window !== "undefined") {
-      import("@design-axioms/color").then(({ registerColorSlider }) => {
-        registerColorSlider();
-      });
-    }
   },
 };

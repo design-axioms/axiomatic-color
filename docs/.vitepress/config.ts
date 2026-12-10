@@ -8,18 +8,18 @@ export default defineConfig({
   markdown: {
     math: true,
   },
-  vue: {
-    template: {
-      compilerOptions: {
-        isCustomElement: (tag) => tag === "color-slider",
-      },
-    },
-  },
   vite: {
     resolve: {
-      alias: {
-        "@design-axioms/color": resolve(__dirname, "../../packages/core/src/browser-entry.ts"),
-      },
+      alias: [
+        {
+          find: "@design-axioms/color/slider.css",
+          replacement: resolve(__dirname, "../../packages/core/src/slider.css"),
+        },
+        {
+          find: /^@design-axioms\/color$/,
+          replacement: resolve(__dirname, "../../packages/core/src/browser-entry.ts"),
+        },
+      ],
     },
   },
   themeConfig: {

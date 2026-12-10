@@ -11,9 +11,9 @@ Axiomatic Color eliminates the conflict between aesthetics and accessibility by 
 ## Features
 
 - **Contrast guarantees** — text grades and border tiers solved against APCA targets with hue-aware safety margins
-- **`light-dark()` native** — pure CSS mode switching, no runtime JS
+- **`light-dark()` native** — pure CSS mode switching for page-polarity surfaces (optional `createThemeBuilder()` helper flips inverted-polarity surfaces dynamically)
 - **Semantic surfaces** — a card is always a card, regardless of DOM nesting
-- **Safe bicone taper** — chroma fades near lightness extremes via `calc()`, preventing out-of-gamut colors
+- **Safe bicone taper** — chroma fades smoothly to zero at lightness extremes via `calc()`, mitigating extreme-lightness gamut clipping
 - **Self-auditing** — diagnostics flag unmet targets per surface per mode
 
 ## Quick Start

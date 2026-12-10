@@ -1,14 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`solver (rich config) > CSS output matches golden master for rich config 1`] = `
-"/* Root — color-scheme drives light-dark() */
-:root {
-  color-scheme: light;
-  --axm-hue: 0;
-  --axm-chroma: 0;
-}
-
-/* Hue/chroma properties — inheriting */
+"/* Hue/chroma properties — inheriting */
 @property --axm-hue {
   syntax: "<number>";
   inherits: true;
@@ -19,6 +12,13 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
+}
+
+/* Root — color-scheme drives light-dark() */
+:root {
+  color-scheme: light;
+  --axm-hue: 0;
+  --axm-chroma: 0;
 }
 
 /* Engine — computation layer */
@@ -38,7 +38,6 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
   --axm-border-interactive: light-dark(oklch(0.8030 calc(var(--axm-chroma) * (1 - abs(2 * 0.8030 - 1))) var(--axm-hue)), oklch(0.5642 calc(var(--axm-chroma) * (1 - abs(2 * 0.5642 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.4585 calc(var(--axm-chroma) * (1 - abs(2 * 0.4585 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
 }
 
 .surface-workspace {
@@ -51,7 +50,6 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
   --axm-border-interactive: light-dark(oklch(0.7778 calc(var(--axm-chroma) * (1 - abs(2 * 0.7778 - 1))) var(--axm-hue)), oklch(0.5676 calc(var(--axm-chroma) * (1 - abs(2 * 0.5676 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.4220 calc(var(--axm-chroma) * (1 - abs(2 * 0.4220 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
 }
 
@@ -65,16 +63,7 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
   --axm-border-interactive: light-dark(oklch(0.7364 calc(var(--axm-chroma) * (1 - abs(2 * 0.7364 - 1))) var(--axm-hue)), oklch(0.5744 calc(var(--axm-chroma) * (1 - abs(2 * 0.5744 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.3503 calc(var(--axm-chroma) * (1 - abs(2 * 0.3503 - 1))) var(--axm-hue)), oklch(0.8746 calc(var(--axm-chroma) * (1 - abs(2 * 0.8746 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
-}
-
-.surface-card:hover {
-  --axm-surface: light-dark(oklch(0.8800 calc(var(--axm-chroma) * (1 - abs(2 * 0.8800 - 1))) var(--axm-hue)), oklch(0.3000 calc(var(--axm-chroma) * (1 - abs(2 * 0.3000 - 1))) var(--axm-hue)));
-}
-
-.surface-card:active {
-  --axm-surface: light-dark(oklch(0.8200 calc(var(--axm-chroma) * (1 - abs(2 * 0.8200 - 1))) var(--axm-hue)), oklch(0.3800 calc(var(--axm-chroma) * (1 - abs(2 * 0.3800 - 1))) var(--axm-hue)));
 }
 
 .surface-input {
@@ -87,7 +76,6 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
   --axm-border-interactive: light-dark(oklch(0.6911 calc(var(--axm-chroma) * (1 - abs(2 * 0.6911 - 1))) var(--axm-hue)), oklch(0.5982 calc(var(--axm-chroma) * (1 - abs(2 * 0.5982 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.2414 calc(var(--axm-chroma) * (1 - abs(2 * 0.2414 - 1))) var(--axm-hue)), oklch(0.8900 calc(var(--axm-chroma) * (1 - abs(2 * 0.8900 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
 }
 
@@ -101,16 +89,7 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
   --axm-border-interactive: light-dark(oklch(0.6015 calc(var(--axm-chroma) * (1 - abs(2 * 0.6015 - 1))) var(--axm-hue)), oklch(0.6551 calc(var(--axm-chroma) * (1 - abs(2 * 0.6551 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.0000 calc(var(--axm-chroma) * (1 - abs(2 * 0.0000 - 1))) var(--axm-hue)), oklch(0.9326 calc(var(--axm-chroma) * (1 - abs(2 * 0.9326 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
-}
-
-.surface-action-soft:hover {
-  --axm-surface: light-dark(oklch(0.7500 calc(var(--axm-chroma) * (1 - abs(2 * 0.7500 - 1))) var(--axm-hue)), oklch(0.4800 calc(var(--axm-chroma) * (1 - abs(2 * 0.4800 - 1))) var(--axm-hue)));
-}
-
-.surface-action-soft:active {
-  --axm-surface: light-dark(oklch(0.6500 calc(var(--axm-chroma) * (1 - abs(2 * 0.6500 - 1))) var(--axm-hue)), oklch(0.5800 calc(var(--axm-chroma) * (1 - abs(2 * 0.5800 - 1))) var(--axm-hue)));
 }
 
 .surface-success {
@@ -123,7 +102,6 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
   --axm-border-interactive: light-dark(oklch(0.7203 calc(var(--axm-chroma) * (1 - abs(2 * 0.7203 - 1))) var(--axm-hue)), oklch(0.5948 calc(var(--axm-chroma) * (1 - abs(2 * 0.5948 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.3230 calc(var(--axm-chroma) * (1 - abs(2 * 0.3230 - 1))) var(--axm-hue)), oklch(0.8869 calc(var(--axm-chroma) * (1 - abs(2 * 0.8869 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
 }
 
@@ -137,7 +115,6 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
   --axm-border-interactive: light-dark(oklch(0.7203 calc(var(--axm-chroma) * (1 - abs(2 * 0.7203 - 1))) var(--axm-hue)), oklch(0.5982 calc(var(--axm-chroma) * (1 - abs(2 * 0.5982 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.3191 calc(var(--axm-chroma) * (1 - abs(2 * 0.3191 - 1))) var(--axm-hue)), oklch(0.8900 calc(var(--axm-chroma) * (1 - abs(2 * 0.8900 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
 }
 
@@ -151,7 +128,6 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
   --axm-border-interactive: light-dark(oklch(0.7170 calc(var(--axm-chroma) * (1 - abs(2 * 0.7170 - 1))) var(--axm-hue)), oklch(0.6016 calc(var(--axm-chroma) * (1 - abs(2 * 0.6016 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.3111 calc(var(--axm-chroma) * (1 - abs(2 * 0.3111 - 1))) var(--axm-hue)), oklch(0.8930 calc(var(--axm-chroma) * (1 - abs(2 * 0.8930 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
 }
 
@@ -165,8 +141,25 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
   --axm-border-interactive: light-dark(oklch(0.7170 calc(var(--axm-chroma) * (1 - abs(2 * 0.7170 - 1))) var(--axm-hue)), oklch(0.5642 calc(var(--axm-chroma) * (1 - abs(2 * 0.5642 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.3111 calc(var(--axm-chroma) * (1 - abs(2 * 0.3111 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   color-scheme: dark;
+}
+
+/* Surface states */
+
+.surface-card:where(:hover) {
+  --axm-surface: light-dark(oklch(0.8800 calc(var(--axm-chroma) * (1 - abs(2 * 0.8800 - 1))) var(--axm-hue)), oklch(0.3000 calc(var(--axm-chroma) * (1 - abs(2 * 0.3000 - 1))) var(--axm-hue)));
+}
+
+.surface-card:where(:active) {
+  --axm-surface: light-dark(oklch(0.8200 calc(var(--axm-chroma) * (1 - abs(2 * 0.8200 - 1))) var(--axm-hue)), oklch(0.3800 calc(var(--axm-chroma) * (1 - abs(2 * 0.3800 - 1))) var(--axm-hue)));
+}
+
+.surface-action-soft:where(:hover) {
+  --axm-surface: light-dark(oklch(0.7500 calc(var(--axm-chroma) * (1 - abs(2 * 0.7500 - 1))) var(--axm-hue)), oklch(0.4800 calc(var(--axm-chroma) * (1 - abs(2 * 0.4800 - 1))) var(--axm-hue)));
+}
+
+.surface-action-soft:where(:active) {
+  --axm-surface: light-dark(oklch(0.6500 calc(var(--axm-chroma) * (1 - abs(2 * 0.6500 - 1))) var(--axm-hue)), oklch(0.5800 calc(var(--axm-chroma) * (1 - abs(2 * 0.5800 - 1))) var(--axm-hue)));
 }
 
 /* Text utilities — consume nearest surface context */
@@ -301,6 +294,8 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-decorative, CanvasText);
   }
   .surface-card {
     --axm-surface: Canvas;
@@ -313,6 +308,8 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-decorative, CanvasText);
   }
   .surface-input {
     --axm-surface: Canvas;
@@ -325,6 +322,8 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-decorative, CanvasText);
   }
   .surface-action-soft {
     --axm-surface: Canvas;
@@ -337,6 +336,8 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-decorative, CanvasText);
   }
   .surface-success {
     --axm-surface: Canvas;
@@ -344,15 +345,13 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-text-strong: CanvasText;
     --axm-text-subtle: CanvasText;
     --axm-text-subtlest: CanvasText;
-    --axm-text-high: Mark;
-    --axm-text-strong: Mark;
-    --axm-text-subtle: Mark;
-    --axm-text-subtlest: Mark;
     --axm-text-link: LinkText;
     --axm-text-disabled: GrayText;
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-decorative, CanvasText);
   }
   .surface-warning {
     --axm-surface: Canvas;
@@ -360,15 +359,13 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-text-strong: CanvasText;
     --axm-text-subtle: CanvasText;
     --axm-text-subtlest: CanvasText;
-    --axm-text-high: Mark;
-    --axm-text-strong: Mark;
-    --axm-text-subtle: Mark;
-    --axm-text-subtlest: Mark;
     --axm-text-link: LinkText;
     --axm-text-disabled: GrayText;
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-decorative, CanvasText);
   }
   .surface-error {
     --axm-surface: Canvas;
@@ -376,15 +373,13 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-text-strong: CanvasText;
     --axm-text-subtle: CanvasText;
     --axm-text-subtlest: CanvasText;
-    --axm-text-high: Mark;
-    --axm-text-strong: Mark;
-    --axm-text-subtle: Mark;
-    --axm-text-subtlest: Mark;
     --axm-text-link: LinkText;
     --axm-text-disabled: GrayText;
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-decorative, CanvasText);
   }
   .surface-spotlight {
     --axm-surface: Canvas;
@@ -398,18 +393,47 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
   }
+  @supports (color: Mark) and (color: MarkText) {
+    .surface-success {
+      --axm-surface: Mark;
+      --axm-text-high: MarkText;
+      --axm-text-strong: MarkText;
+      --axm-text-subtle: MarkText;
+      --axm-text-subtlest: MarkText;
+      --axm-border-decorative: MarkText;
+      --axm-border-interactive: MarkText;
+      --axm-border-critical: MarkText;
+    }
+    .surface-warning {
+      --axm-surface: Mark;
+      --axm-text-high: MarkText;
+      --axm-text-strong: MarkText;
+      --axm-text-subtle: MarkText;
+      --axm-text-subtlest: MarkText;
+      --axm-border-decorative: MarkText;
+      --axm-border-interactive: MarkText;
+      --axm-border-critical: MarkText;
+    }
+    .surface-error {
+      --axm-surface: Mark;
+      --axm-text-high: MarkText;
+      --axm-text-strong: MarkText;
+      --axm-text-subtle: MarkText;
+      --axm-text-subtlest: MarkText;
+      --axm-border-decorative: MarkText;
+      --axm-border-interactive: MarkText;
+      --axm-border-critical: MarkText;
+    }
+  }
+  [aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
+  }
 }"
 `;
 
 exports[`solver > CSS output matches golden master 1`] = `
-"/* Root — color-scheme drives light-dark() */
-:root {
-  color-scheme: light;
-  --axm-hue: 0;
-  --axm-chroma: 0;
-}
-
-/* Hue/chroma properties — inheriting */
+"/* Hue/chroma properties — inheriting */
 @property --axm-hue {
   syntax: "<number>";
   inherits: true;
@@ -420,6 +444,13 @@ exports[`solver > CSS output matches golden master 1`] = `
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
+}
+
+/* Root — color-scheme drives light-dark() */
+:root {
+  color-scheme: light;
+  --axm-hue: 0;
+  --axm-chroma: 0;
 }
 
 /* Engine — computation layer */
@@ -439,7 +470,6 @@ exports[`solver > CSS output matches golden master 1`] = `
   --axm-border-interactive: light-dark(oklch(0.8030 calc(var(--axm-chroma) * (1 - abs(2 * 0.8030 - 1))) var(--axm-hue)), oklch(0.5642 calc(var(--axm-chroma) * (1 - abs(2 * 0.5642 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.4585 calc(var(--axm-chroma) * (1 - abs(2 * 0.4585 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
 }
 
 .surface-workspace {
@@ -452,7 +482,6 @@ exports[`solver > CSS output matches golden master 1`] = `
   --axm-border-interactive: light-dark(oklch(0.7778 calc(var(--axm-chroma) * (1 - abs(2 * 0.7778 - 1))) var(--axm-hue)), oklch(0.5710 calc(var(--axm-chroma) * (1 - abs(2 * 0.5710 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.4220 calc(var(--axm-chroma) * (1 - abs(2 * 0.4220 - 1))) var(--axm-hue)), oklch(0.8715 calc(var(--axm-chroma) * (1 - abs(2 * 0.8715 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
 }
 
@@ -466,16 +495,7 @@ exports[`solver > CSS output matches golden master 1`] = `
   --axm-border-interactive: light-dark(oklch(0.7170 calc(var(--axm-chroma) * (1 - abs(2 * 0.7170 - 1))) var(--axm-hue)), oklch(0.5847 calc(var(--axm-chroma) * (1 - abs(2 * 0.5847 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.3111 calc(var(--axm-chroma) * (1 - abs(2 * 0.3111 - 1))) var(--axm-hue)), oklch(0.8808 calc(var(--axm-chroma) * (1 - abs(2 * 0.8808 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
-}
-
-.surface-card:hover {
-  --axm-surface: light-dark(oklch(0.8500 calc(var(--axm-chroma) * (1 - abs(2 * 0.8500 - 1))) var(--axm-hue)), oklch(0.3200 calc(var(--axm-chroma) * (1 - abs(2 * 0.3200 - 1))) var(--axm-hue)));
-}
-
-.surface-card:active {
-  --axm-surface: light-dark(oklch(0.7800 calc(var(--axm-chroma) * (1 - abs(2 * 0.7800 - 1))) var(--axm-hue)), oklch(0.4000 calc(var(--axm-chroma) * (1 - abs(2 * 0.4000 - 1))) var(--axm-hue)));
 }
 
 .surface-action {
@@ -488,16 +508,7 @@ exports[`solver > CSS output matches golden master 1`] = `
   --axm-border-interactive: light-dark(oklch(0.6943 calc(var(--axm-chroma) * (1 - abs(2 * 0.6943 - 1))) var(--axm-hue)), oklch(0.6084 calc(var(--axm-chroma) * (1 - abs(2 * 0.6084 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.2540 calc(var(--axm-chroma) * (1 - abs(2 * 0.2540 - 1))) var(--axm-hue)), oklch(0.8961 calc(var(--axm-chroma) * (1 - abs(2 * 0.8961 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
-}
-
-.surface-action:hover {
-  --axm-surface: light-dark(oklch(0.8500 calc(var(--axm-chroma) * (1 - abs(2 * 0.8500 - 1))) var(--axm-hue)), oklch(0.3200 calc(var(--axm-chroma) * (1 - abs(2 * 0.3200 - 1))) var(--axm-hue)));
-}
-
-.surface-action:active {
-  --axm-surface: light-dark(oklch(0.7800 calc(var(--axm-chroma) * (1 - abs(2 * 0.7800 - 1))) var(--axm-hue)), oklch(0.4000 calc(var(--axm-chroma) * (1 - abs(2 * 0.4000 - 1))) var(--axm-hue)));
 }
 
 .surface-spotlight {
@@ -510,7 +521,6 @@ exports[`solver > CSS output matches golden master 1`] = `
   --axm-border-interactive: light-dark(oklch(0.7170 calc(var(--axm-chroma) * (1 - abs(2 * 0.7170 - 1))) var(--axm-hue)), oklch(0.5642 calc(var(--axm-chroma) * (1 - abs(2 * 0.5642 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.3111 calc(var(--axm-chroma) * (1 - abs(2 * 0.3111 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   color-scheme: dark;
 }
 
@@ -524,7 +534,6 @@ exports[`solver > CSS output matches golden master 1`] = `
   --axm-border-interactive: light-dark(oklch(0.6911 calc(var(--axm-chroma) * (1 - abs(2 * 0.6911 - 1))) var(--axm-hue)), oklch(0.5642 calc(var(--axm-chroma) * (1 - abs(2 * 0.5642 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.2414 calc(var(--axm-chroma) * (1 - abs(2 * 0.2414 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
   color-scheme: dark;
 }
@@ -539,9 +548,26 @@ exports[`solver > CSS output matches golden master 1`] = `
   --axm-border-interactive: light-dark(oklch(0.6681 calc(var(--axm-chroma) * (1 - abs(2 * 0.6681 - 1))) var(--axm-hue)), oklch(0.5915 calc(var(--axm-chroma) * (1 - abs(2 * 0.5915 - 1))) var(--axm-hue)));
   --axm-border-critical: light-dark(oklch(0.0000 calc(var(--axm-chroma) * (1 - abs(2 * 0.0000 - 1))) var(--axm-hue)), oklch(0.8838 calc(var(--axm-chroma) * (1 - abs(2 * 0.8838 - 1))) var(--axm-hue)));
   background: var(--axm-surface);
-  transition: background 0.3s ease;
   box-shadow: inset 0 0 0 1px var(--axm-border-decorative, currentColor);
   color-scheme: dark;
+}
+
+/* Surface states */
+
+.surface-card:where(:hover) {
+  --axm-surface: light-dark(oklch(0.8500 calc(var(--axm-chroma) * (1 - abs(2 * 0.8500 - 1))) var(--axm-hue)), oklch(0.3200 calc(var(--axm-chroma) * (1 - abs(2 * 0.3200 - 1))) var(--axm-hue)));
+}
+
+.surface-card:where(:active) {
+  --axm-surface: light-dark(oklch(0.7800 calc(var(--axm-chroma) * (1 - abs(2 * 0.7800 - 1))) var(--axm-hue)), oklch(0.4000 calc(var(--axm-chroma) * (1 - abs(2 * 0.4000 - 1))) var(--axm-hue)));
+}
+
+.surface-action:where(:hover) {
+  --axm-surface: light-dark(oklch(0.8500 calc(var(--axm-chroma) * (1 - abs(2 * 0.8500 - 1))) var(--axm-hue)), oklch(0.3200 calc(var(--axm-chroma) * (1 - abs(2 * 0.3200 - 1))) var(--axm-hue)));
+}
+
+.surface-action:where(:active) {
+  --axm-surface: light-dark(oklch(0.7800 calc(var(--axm-chroma) * (1 - abs(2 * 0.7800 - 1))) var(--axm-hue)), oklch(0.4000 calc(var(--axm-chroma) * (1 - abs(2 * 0.4000 - 1))) var(--axm-hue)));
 }
 
 /* Text utilities — consume nearest surface context */
@@ -626,6 +652,8 @@ exports[`solver > CSS output matches golden master 1`] = `
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-decorative, CanvasText);
   }
   .surface-card {
     --axm-surface: Canvas;
@@ -638,6 +666,8 @@ exports[`solver > CSS output matches golden master 1`] = `
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-decorative, CanvasText);
   }
   .surface-action {
     --axm-surface: ButtonFace;
@@ -650,6 +680,8 @@ exports[`solver > CSS output matches golden master 1`] = `
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: ButtonBorder;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-interactive, ButtonBorder);
   }
   .surface-spotlight {
     --axm-surface: Canvas;
@@ -674,6 +706,8 @@ exports[`solver > CSS output matches golden master 1`] = `
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: CanvasText;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-decorative, CanvasText);
   }
   .surface-spotlight-action {
     --axm-surface: ButtonFace;
@@ -686,6 +720,12 @@ exports[`solver > CSS output matches golden master 1`] = `
     --axm-border-decorative: CanvasText;
     --axm-border-interactive: ButtonBorder;
     --axm-border-critical: CanvasText;
+    box-shadow: none;
+    border: 1px solid var(--axm-border-interactive, ButtonBorder);
+  }
+  [aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
   }
 }"
 `;

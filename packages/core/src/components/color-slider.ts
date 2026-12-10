@@ -117,6 +117,12 @@ function thumbColor(hue: number, chroma: number): string {
   return `oklch(0.6 ${chroma} ${hue})`;
 }
 
+/**
+ * @deprecated Prefer a light-DOM `<input type="range" class="axm-color-slider">`
+ * styled with `@design-axioms/color/slider.css` and paired with a native
+ * `<label for="...">`. Kept temporarily for backwards compatibility while
+ * existing consumers migrate off Shadow DOM.
+ */
 export class ColorSlider extends BaseHTMLElement {
   static observedAttributes = [
     "type",
@@ -268,6 +274,10 @@ export class ColorSlider extends BaseHTMLElement {
   }
 }
 
+/**
+ * @deprecated Prefer a light-DOM `<input type="range" class="axm-color-slider">`
+ * styled with `@design-axioms/color/slider.css`.
+ */
 export function registerColorSlider(name = "color-slider"): void {
   if (!customElements.get(name)) {
     customElements.define(name, ColorSlider);
