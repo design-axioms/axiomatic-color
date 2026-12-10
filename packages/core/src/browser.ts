@@ -29,17 +29,18 @@ export function getSystemStyleSheet(): Promise<CSSStyleSheet> {
  * Determine whether an element's effective `color-scheme` resolves to dark.
  *
  * - Explicit `"dark"` without `"light"` → dark.
- * - Explicit `"light"` without `"dark"` → light.
- * - Both `"light"` and `"dark"` (or `"normal"` / empty) → consult
+ * - Both `"light"` and `"dark"` → consult
  *   `matchMedia("(prefers-color-scheme: dark)")`.
+ * - Explicit `"light"`, `"normal"`, or empty → light (matching CSS Color 5
+ *   `light-dark()`, where `normal` does not opt into dark mode).
  */
 export function resolveRootIsDark(computedScheme: string, prefersDark: boolean): boolean {
   const tokens = computedScheme.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const hasLight = tokens.includes("light");
   const hasDark = tokens.includes("dark");
   if (hasDark && !hasLight) return true;
-  if (hasLight && !hasDark) return false;
-  return prefersDark;
+  if (hasLight && hasDark) return prefersDark;
+  return false;
 }
 
 /**

@@ -21,10 +21,10 @@ describe("resolveRootIsDark", () => {
     expect(resolveRootIsDark("dark light", true)).toBe(true);
   });
 
-  it("consults OS prefers-color-scheme for normal or empty scheme", () => {
+  it("keeps normal and empty schemes on the light branch even when OS prefers dark", () => {
     expect(resolveRootIsDark("normal", false)).toBe(false);
-    expect(resolveRootIsDark("normal", true)).toBe(true);
+    expect(resolveRootIsDark("normal", true)).toBe(false);
     expect(resolveRootIsDark("", false)).toBe(false);
-    expect(resolveRootIsDark("", true)).toBe(true);
+    expect(resolveRootIsDark("", true)).toBe(false);
   });
 });
