@@ -5,9 +5,6 @@ export default defineConfig({
   title: "Axiomatic Color",
   description: "A physics engine for design — guarantees contrast correctness using APCA",
   cleanUrls: true,
-  markdown: {
-    math: true,
-  },
   vite: {
     resolve: {
       alias: [
