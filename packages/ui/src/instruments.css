@@ -1,0 +1,635 @@
+/*
+ * Light-DOM styles for @design-axioms/color-ui static previews
+ * (BorderPreview, GradePreview, PipelineDiagram, LiveExample) and the six
+ * interactive Lit instruments (<axm-surface-tile>, <axm-surface-map>,
+ * <axm-taper-curve>, <axm-preferences-preview>, <axm-validity-grid>,
+ * <axm-palette-grid>). Scoped inside `@layer axm.site.instruments`.
+ */
+@layer axm.site.instruments {
+  .axm-static-preview,
+  .axm-live-example,
+  .axm-inst {
+    margin: 1.5rem 0;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 0.65rem;
+    overflow: hidden;
+  }
+
+  .axm-preview-panels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .axm-preview-panel {
+    padding: 1.1rem;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .axm-preview-footer {
+    padding: 0.5rem 1rem;
+    border-block-start-width: 1px;
+    border-block-start-style: solid;
+    font-size: 0.78rem;
+  }
+
+  .axm-bp-specimen {
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 0.45rem;
+    padding: 0.75rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .axm-bp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .axm-bp-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .axm-bp-desc,
+  .axm-gp-meta {
+    font-size: 0.74rem;
+  }
+
+  .axm-gp-article {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .axm-gp-heading {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 650;
+  }
+
+  .axm-gp-body,
+  .axm-gp-secondary {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .axm-gp-legend {
+    border-block-start-width: 1px;
+    border-block-start-style: solid;
+    padding-block-start: 0.65rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .axm-gp-legend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .axm-gp-grade {
+    font-size: 0.76rem;
+    font-weight: 500;
+  }
+
+  /* Pipeline diagram */
+  .axm-pipeline {
+    padding: 1.1rem;
+  }
+
+  .axm-pl-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .axm-pl-stage {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 0.45rem;
+    padding: 0.75rem;
+  }
+
+  .axm-pl-name {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 650;
+    margin-block-end: 0.4rem;
+  }
+
+  .axm-pl-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .axm-pl-item {
+    font-size: 0.74rem;
+  }
+
+  /* LiveExample */
+  .axm-le-stage {
+    padding: 1.25rem;
+  }
+
+  .axm-le-details {
+    border-block-start-width: 1px;
+    border-block-start-style: solid;
+  }
+
+  .axm-le-summary {
+    padding: 0.55rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .axm-le-code {
+    padding: 0 1rem 0.9rem;
+    overflow-x: auto;
+  }
+
+  .axm-le-pre {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  /* Shared inline instrument control bar */
+  .axm-inst-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.65rem 1rem;
+    border-block-end-width: 1px;
+    border-block-end-style: solid;
+  }
+
+  .axm-inst-slider-pair {
+    display: grid;
+    grid-template-columns: auto minmax(7rem, 1fr) 2.5rem;
+    align-items: center;
+    gap: 0.45rem;
+    flex: 1 1 11rem;
+  }
+
+  .axm-inst-label,
+  .axm-inst-val {
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .axm-inst-mode {
+    display: inline-grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  /* SurfaceTile & SurfaceMap */
+  .axm-st-comp,
+  .axm-sm-page {
+    padding: 0.9rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .axm-st-workspace,
+  .axm-sm-workspace,
+  .axm-sm-spotlight {
+    padding: 0.85rem;
+    border-radius: 0.5rem;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .axm-st-cards,
+  .axm-sm-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .axm-st-card,
+  .axm-sm-card {
+    padding: 0.85rem;
+    border-radius: 0.45rem;
+    border-width: 1px;
+    border-style: solid;
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+
+  .axm-st-row,
+  .axm-sm-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .axm-sm-title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .axm-st-name,
+  .axm-sm-name {
+    font-size: 0.85rem;
+    font-weight: 650;
+  }
+
+  .axm-st-l,
+  .axm-sm-l,
+  .axm-sm-role,
+  .axm-st-meta {
+    font-size: 0.74rem;
+    margin: 0;
+  }
+
+  .axm-st-copy {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .axm-st-btn,
+  .axm-pp-btn {
+    justify-self: start;
+    padding: 0.35rem 0.8rem;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* TaperCurve */
+  .axm-tc-strip-wrap {
+    padding: 0.9rem 1rem 0.6rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .axm-tc-axis {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+  }
+
+  .axm-tc-strip {
+    position: relative;
+    block-size: 46px;
+    border-radius: 0.45rem;
+    border-width: 1px;
+    border-style: solid;
+  }
+
+  .axm-tc-marker {
+    position: absolute;
+    inset-block: 0;
+    transform: translateX(-50%);
+  }
+
+  .axm-tc-tick {
+    inline-size: 2px;
+    block-size: 100%;
+  }
+
+  .axm-tc-tick.tick-light {
+    background: rgba(255, 255, 255, 0.75);
+  }
+
+  .axm-tc-tick.tick-dark {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .axm-tc-surfaces {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+    gap: 0.5rem;
+    padding: 0.5rem 1rem 1rem;
+  }
+
+  .axm-tc-item {
+    display: grid;
+    gap: 0.2rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .axm-tc-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    inline-size: 100%;
+    block-size: 26px;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 0.35rem;
+    overflow: hidden;
+  }
+
+  .axm-tc-name {
+    font-size: 0.74rem;
+    font-weight: 600;
+  }
+
+  .axm-tc-pct {
+    font-size: 0.7rem;
+  }
+
+  /* PreferencesPreview */
+  .axm-pp-toolbar,
+  .axm-vg-toolbar,
+  .axm-pg-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.65rem 1rem;
+    border-block-end-width: 1px;
+    border-block-end-style: solid;
+  }
+
+  .axm-pp-body {
+    padding: 1rem;
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .axm-pp-card {
+    padding: 1rem;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 0.5rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .axm-pp-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 700;
+  }
+
+  .axm-pp-copy,
+  .axm-pp-note {
+    margin: 0;
+    font-size: 0.84rem;
+  }
+
+  .axm-pp-meta {
+    font-size: 0.74rem;
+  }
+
+  .axm-pp-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-block: 0.45rem 0.25rem;
+  }
+
+  .axm-pp-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* ValidityGrid */
+  .axm-vg-hint {
+    font-size: 0.76rem;
+  }
+
+  .axm-vg-scroll {
+    overflow-x: auto;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .axm-vg-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+
+  .axm-vg-table th,
+  .axm-vg-table td {
+    padding: 0.35rem;
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .axm-vg-row-head {
+    text-align: start;
+    white-space: nowrap;
+  }
+
+  .axm-vg-row-name {
+    display: block;
+    font-weight: 650;
+  }
+
+  .axm-vg-row-pol {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 400;
+  }
+
+  .axm-vg-cell-btn {
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
+    min-inline-size: 3.4rem;
+    min-block-size: 3.1rem;
+    padding: 0.25rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .axm-vg-cell-btn[aria-pressed="true"] {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+
+  .axm-vg-swatch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.4rem;
+    block-size: 1.55rem;
+    border-radius: 0.3rem;
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+
+  .axm-vg-border-sample {
+    inline-size: 1.4rem;
+    block-size: 0.9rem;
+    border-width: 2px;
+    border-style: solid;
+    border-radius: 2px;
+  }
+
+  .axm-vg-score {
+    font-size: 0.7rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .axm-vg-status-icon {
+    margin-inline-end: 0.15rem;
+  }
+
+  .axm-vg-detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1rem;
+    border-block-start-width: 1px;
+    border-block-start-style: solid;
+    font-size: 0.8rem;
+  }
+
+  .axm-vg-snippet {
+    margin-inline-start: auto;
+    font-size: 0.76rem;
+  }
+
+  /* PaletteGrid */
+  .axm-pg-grid {
+    padding: 0.9rem 1rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .axm-pg-row {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .axm-pg-row-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+
+  .axm-pg-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(26px, 1fr));
+    gap: 0.25rem;
+  }
+
+  .axm-pg-swatch {
+    position: relative;
+    min-inline-size: 26px;
+    min-block-size: 30px;
+    padding: 0;
+    border: 1px solid color-mix(in oklch, currentColor 22%, transparent);
+    border-radius: 0.3rem;
+    background: transparent;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .axm-pg-fill {
+    position: absolute;
+    inset: 0;
+    forced-color-adjust: none;
+  }
+
+  .axm-pg-swatch.is-bg,
+  .axm-pg-swatch.is-fg {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+
+  .axm-pg-tag {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    padding: 0 0.2rem;
+    border-radius: 2px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .axm-pg-verdict {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-block-start-width: 1px;
+    border-block-start-style: solid;
+  }
+
+  .axm-pg-sample {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.85rem;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 0.4rem;
+    font-size: 0.82rem;
+    forced-color-adjust: none;
+  }
+
+  .axm-pg-sample-aa {
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .axm-pg-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 640px) {
+    .axm-preview-panels,
+    .axm-st-cards,
+    .axm-sm-cards,
+    .axm-pl-flow {
+      grid-template-columns: 1fr;
+    }
+
+    .axm-pg-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .axm-vg-cell-btn[aria-pressed="true"],
+    .axm-pg-swatch.is-bg,
+    .axm-pg-swatch.is-fg {
+      outline-color: Highlight;
+    }
+
+    .axm-tc-strip,
+    .axm-tc-swatch {
+      forced-color-adjust: none;
+    }
+  }
+}

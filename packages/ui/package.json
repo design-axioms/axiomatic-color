@@ -38,6 +38,20 @@
       "design-axioms:source": "./src/tokens.css",
       "default": "./dist/tokens.css"
     },
+    "./compile": {
+      "design-axioms:source": "./src/compile.ts",
+      "types": "./dist/compile.d.ts",
+      "default": "./dist/compile.js"
+    },
+    "./instruments": {
+      "design-axioms:source": "./src/instruments.ts",
+      "types": "./dist/instruments.d.ts",
+      "default": "./dist/instruments.js"
+    },
+    "./instruments.css": {
+      "design-axioms:source": "./src/instruments.css",
+      "default": "./dist/instruments.css"
+    },
     "./theme-controller": {
       "design-axioms:source": "./src/theme-controller.ts",
       "types": "./dist/theme-controller.d.ts",
@@ -57,7 +71,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc --build && node -e \"import('node:fs').then((fs) => { for (const f of ['tokens.css', 'theme-popover.css']) fs.copyFileSync('src/' + f, 'dist/' + f); })\"",
+    "build": "tsc --build && node -e \"import('node:fs').then((fs) => { for (const f of ['tokens.css', 'theme-popover.css', 'instruments.css']) fs.copyFileSync('src/' + f, 'dist/' + f); })\"",
     "clean": "rm -rf dist *.tsbuildinfo",
     "prepublishOnly": "pnpm build"
   },
