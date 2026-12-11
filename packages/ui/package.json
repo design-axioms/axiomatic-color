@@ -1,6 +1,6 @@
 {
   "name": "@design-axioms/color-ui",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "description": "Zero-JS static Light-DOM token pills and APCA contrast badges, plus a lazy Lit atmosphere & contrast popover for @design-axioms/color.",
   "keywords": [
     "accessibility",
