@@ -7,18 +7,18 @@
       "oldVersion": "0.1.0-alpha.3"
     },
     "@design-axioms/color-ui": {
-      "impact": "minor",
-      "oldVersion": "0.1.0-alpha.2",
-      "newVersion": "0.1.0-alpha.3",
+      "impact": "patch",
+      "oldVersion": "0.1.0-alpha.3",
+      "newVersion": "0.1.0-alpha.4",
       "tagName": "alpha",
       "constraints": [
         {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
+          "impact": "patch",
+          "reason": "Appears in changelog section :bug: Bug Fix"
         }
       ],
       "pkgJSONPath": "./packages/ui/package.json"
     }
   },
-  "description": "## Release (2026-12-11)\n\n* @design-axioms/color-ui 0.1.0-alpha.3 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color-ui`\n  * [#32](https://github.com/design-axioms/axiomatic-color/pull/32) Add build-time static preview compilers and six Light-DOM Lit Color instruments ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
+  "description": "## Release (2026-12-11)\n\n* @design-axioms/color-ui 0.1.0-alpha.4 (patch)\n\n#### :bug: Bug Fix\n* `@design-axioms/color-ui`\n  * [#34](https://github.com/design-axioms/axiomatic-color/pull/34) Pair a.apca-badge:hover with :focus-visible for pointer/keyboard parity ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
 }
