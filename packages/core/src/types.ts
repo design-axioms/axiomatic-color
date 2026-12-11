@@ -320,6 +320,20 @@ export interface SolverConfig {
   readonly options?: {
     readonly prefix?: string;
     readonly selector?: string;
+    /**
+     * When set, wrap generated rules in ordered CSS cascade layers:
+     * `<name>.tokens, <name>.surfaces, <name>.states, <name>.utilities, <name>.sim, <name>.regimes`.
+     * Pass `true` to use `prefix` (default `"axm"`), or a custom CSS layer prefix string.
+     */
+    readonly layer?: boolean | string;
+    /**
+     * Optional ancestor class for high-contrast preview simulation (forwarded to `generateCSS`).
+     */
+    readonly highContrastSimulationClass?: string;
+    /**
+     * Optional ancestor class for forced-colors preview simulation (forwarded to `generateCSS`).
+     */
+    readonly forcedColorsSimulationClass?: string;
   };
 }
 
