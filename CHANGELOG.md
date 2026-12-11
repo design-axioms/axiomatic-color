@@ -1,5 +1,20 @@
 # Changelog
 
+## Release (2026-12-11)
+
+* @design-axioms/color-cli 0.1.0-alpha.3 (patch)
+* @design-axioms/color 0.1.0-alpha.3 (patch)
+
+#### :bug: Bug Fix
+* `@design-axioms/color`
+  * [#27](https://github.com/design-axioms/axiomatic-color/pull/27) Expose layer and simulation-class options on SolverConfig['options'] ([@wycats](https://github.com/wycats))
+
+#### :house: Internal
+* [#25](https://github.com/design-axioms/axiomatic-color/pull/25) Generate demo HTML at docs build time, delete stale Vite demo, and replace MathJax with native MathML ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
 ## Release (2026-12-10)
 
 * @design-axioms/color-cli 0.1.0-alpha.2 (patch)
