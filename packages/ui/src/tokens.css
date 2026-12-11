@@ -83,7 +83,8 @@
     transition: opacity 0.15s;
   }
 
-  a.apca-badge:hover {
+  a.apca-badge:hover,
+  a.apca-badge:focus-visible {
     opacity: 0.86;
   }
 
