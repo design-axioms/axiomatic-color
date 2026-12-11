@@ -2,6 +2,17 @@
 
 ## Release (2026-12-11)
 
+* @design-axioms/color-ui 0.1.0-alpha.3 (minor)
+
+#### :rocket: Enhancement
+* `@design-axioms/color-ui`
+  * [#32](https://github.com/design-axioms/axiomatic-color/pull/32) Add build-time static preview compilers and six Light-DOM Lit Color instruments ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
+## Release (2026-12-11)
+
 * @design-axioms/color-ui 0.1.0-alpha.2 (patch)
 
 #### :bug: Bug Fix
