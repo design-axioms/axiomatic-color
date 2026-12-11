@@ -1,0 +1,180 @@
+/*
+ * Static Light-DOM styles for @design-axioms/color-ui token pills and APCA
+ * contrast badges. Emitted inside `@layer axm.site.instruments` so OS
+ * preference regimes (`axm.regimes`) and simulation layers (`axm.sim`) always
+ * outrank instrument presentation.
+ */
+@layer axm.site.instruments {
+  .axm-token-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    padding: 0.05rem 0.48rem;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 999px;
+    line-height: 1.4;
+    vertical-align: baseline;
+    white-space: nowrap;
+  }
+
+  .axm-token-pill code {
+    font-size: 0.78em;
+    font-weight: 500;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .axm-token-glyph {
+    font-weight: 800;
+    font-size: 0.85em;
+    line-height: 1;
+  }
+
+  .axm-token-swatch {
+    inline-size: 0.72em;
+    block-size: 0.72em;
+    border-width: 1.5px;
+    border-style: solid;
+    border-radius: 2px;
+    align-self: center;
+    flex-shrink: 0;
+  }
+
+  .axm-token-dot {
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    border-radius: 50%;
+    align-self: center;
+    flex-shrink: 0;
+    background: currentColor;
+  }
+
+  .axm-token-wildcard[data-token-group="surface"] .axm-token-dot {
+    background: oklch(0.56 var(--axm-key-brand-chroma, 0.179) var(--axm-key-brand-hue, 288));
+  }
+
+  .axm-token-wildcard[data-token-group="text"] .axm-token-dot {
+    background: oklch(0.58 var(--axm-key-success-chroma, 0.192) var(--axm-key-success-hue, 149.58));
+  }
+
+  .axm-token-wildcard[data-token-group="hue"] .axm-token-dot {
+    background: oklch(0.62 var(--axm-key-warning-chroma, 0.162) var(--axm-key-warning-hue, 86.05));
+  }
+
+  .axm-token-wildcard[data-token-group="border"] .axm-token-dot {
+    background: oklch(0.56 var(--axm-key-accent-chroma, 0.111) var(--axm-key-accent-hue, 221.7));
+  }
+
+  .apca-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.14rem 0.55rem 0.14rem 0.38rem;
+    border-radius: 999px;
+    font: 500 0.74rem/1.4 var(--code-ui-mono, "Geist Mono", ui-monospace, monospace);
+    border: 1px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a.apca-badge {
+    transition: opacity 0.15s;
+  }
+
+  a.apca-badge:hover {
+    opacity: 0.86;
+  }
+
+  .apca-icon {
+    inline-size: 0.9em;
+    block-size: 0.9em;
+    flex-shrink: 0;
+  }
+
+  .apca-value {
+    font-weight: 700;
+  }
+
+  .apca-label {
+    opacity: 0.9;
+  }
+
+  .apca-met {
+    --axm-hue: var(--axm-key-success-hue, 149.58);
+    --axm-chroma: var(--axm-key-success-chroma, 0.192);
+    background: light-dark(
+      oklch(0.95 calc(var(--axm-chroma) * 0.24) var(--axm-hue)),
+      oklch(0.22 calc(var(--axm-chroma) * 0.42) var(--axm-hue))
+    );
+    color: light-dark(
+      oklch(0.32 calc(var(--axm-chroma) * 0.85) var(--axm-hue)),
+      oklch(0.92 calc(var(--axm-chroma) * 0.32) var(--axm-hue))
+    );
+    border-color: light-dark(
+      oklch(0.72 calc(var(--axm-chroma) * 0.65) var(--axm-hue)),
+      oklch(0.52 calc(var(--axm-chroma) * 0.7) var(--axm-hue))
+    );
+  }
+
+  .apca-close {
+    --axm-hue: var(--axm-key-warning-hue, 86.05);
+    --axm-chroma: var(--axm-key-warning-chroma, 0.162);
+    background: light-dark(
+      oklch(0.96 calc(var(--axm-chroma) * 0.28) var(--axm-hue)),
+      oklch(0.24 calc(var(--axm-chroma) * 0.45) var(--axm-hue))
+    );
+    color: light-dark(
+      oklch(0.34 calc(var(--axm-chroma) * 0.85) var(--axm-hue)),
+      oklch(0.93 calc(var(--axm-chroma) * 0.4) var(--axm-hue))
+    );
+    border-color: light-dark(
+      oklch(0.78 calc(var(--axm-chroma) * 0.75) var(--axm-hue)),
+      oklch(0.55 calc(var(--axm-chroma) * 0.7) var(--axm-hue))
+    );
+  }
+
+  .apca-unmet {
+    --axm-hue: var(--axm-key-error-hue, 25.33);
+    --axm-chroma: var(--axm-key-error-chroma, 0.208);
+    background: light-dark(
+      oklch(0.95 calc(var(--axm-chroma) * 0.2) var(--axm-hue)),
+      oklch(0.22 calc(var(--axm-chroma) * 0.45) var(--axm-hue))
+    );
+    color: light-dark(
+      oklch(0.38 calc(var(--axm-chroma) * 0.88) var(--axm-hue)),
+      oklch(0.9 calc(var(--axm-chroma) * 0.35) var(--axm-hue))
+    );
+    border-color: light-dark(
+      oklch(0.72 calc(var(--axm-chroma) * 0.65) var(--axm-hue)),
+      oklch(0.52 calc(var(--axm-chroma) * 0.72) var(--axm-hue))
+    );
+  }
+
+  .apca-info {
+    border-color: currentColor;
+  }
+
+  .fc-simulate .apca-badge {
+    border-color: currentColor;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a.apca-badge {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .apca-badge {
+      background: Canvas;
+      color: CanvasText;
+      border-color: CanvasText;
+    }
+
+    .axm-token-pill {
+      border-color: CanvasText;
+    }
+  }
+}
