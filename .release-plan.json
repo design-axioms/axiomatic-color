@@ -2,8 +2,8 @@
   "solution": {
     "@design-axioms/color-cli": {
       "impact": "patch",
-      "oldVersion": "0.1.0-alpha.1",
-      "newVersion": "0.1.0-alpha.2",
+      "oldVersion": "0.1.0-alpha.2",
+      "newVersion": "0.1.0-alpha.3",
       "tagName": "alpha",
       "constraints": [
         {
@@ -14,15 +14,11 @@
       "pkgJSONPath": "./packages/cli/package.json"
     },
     "@design-axioms/color": {
-      "impact": "minor",
-      "oldVersion": "0.1.0-alpha.1",
-      "newVersion": "0.1.0-alpha.2",
+      "impact": "patch",
+      "oldVersion": "0.1.0-alpha.2",
+      "newVersion": "0.1.0-alpha.3",
       "tagName": "alpha",
       "constraints": [
-        {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
-        },
         {
           "impact": "patch",
           "reason": "Appears in changelog section :bug: Bug Fix"
@@ -31,5 +27,5 @@
       "pkgJSONPath": "./packages/core/package.json"
     }
   },
-  "description": "## Release (2026-12-10)\n\n* @design-axioms/color-cli 0.1.0-alpha.2 (patch)\n* @design-axioms/color 0.1.0-alpha.2 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color`\n  * [#24](https://github.com/design-axioms/axiomatic-color/pull/24) Fix CSS cascade and Forced Colors edge cases, add light-DOM slider CSS ([@wycats](https://github.com/wycats))\n\n#### :bug: Bug Fix\n* `@design-axioms/color`\n  * [#23](https://github.com/design-axioms/axiomatic-color/pull/23) Forward accessible names and focus ring into <color-slider> ([@wycats](https://github.com/wycats))\n\n#### :memo: Documentation\n* [#19](https://github.com/design-axioms/axiomatic-color/pull/19) Document @alpha npm install and CLI usage ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
+  "description": "## Release (2026-12-11)\n\n* @design-axioms/color-cli 0.1.0-alpha.3 (patch)\n* @design-axioms/color 0.1.0-alpha.3 (patch)\n\n#### :bug: Bug Fix\n* `@design-axioms/color`\n  * [#27](https://github.com/design-axioms/axiomatic-color/pull/27) Expose layer and simulation-class options on SolverConfig['options'] ([@wycats](https://github.com/wycats))\n\n#### :house: Internal\n* [#25](https://github.com/design-axioms/axiomatic-color/pull/25) Generate demo HTML at docs build time, delete stale Vite demo, and replace MathJax with native MathML ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
 }
