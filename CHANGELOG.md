@@ -2,6 +2,17 @@
 
 ## Release (2026-12-11)
 
+* @design-axioms/color-ui 0.1.0-alpha.2 (patch)
+
+#### :bug: Bug Fix
+* `@design-axioms/color-ui`
+  * [#30](https://github.com/design-axioms/axiomatic-color/pull/30) Keep #theme-menu width and 3-column radio layout stable from frame 1 ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
+## Release (2026-12-11)
+
 * @design-axioms/color-ui 0.1.0-alpha.1 (minor)
 
 #### :rocket: Enhancement

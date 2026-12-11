@@ -7,18 +7,18 @@
       "oldVersion": "0.1.0-alpha.3"
     },
     "@design-axioms/color-ui": {
-      "impact": "minor",
-      "oldVersion": "0.1.0-alpha.0",
-      "newVersion": "0.1.0-alpha.1",
+      "impact": "patch",
+      "oldVersion": "0.1.0-alpha.1",
+      "newVersion": "0.1.0-alpha.2",
       "tagName": "alpha",
       "constraints": [
         {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
+          "impact": "patch",
+          "reason": "Appears in changelog section :bug: Bug Fix"
         }
       ],
       "pkgJSONPath": "./packages/ui/package.json"
     }
   },
-  "description": "## Release (2026-12-11)\n\n* @design-axioms/color-ui 0.1.0-alpha.1 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color-ui`\n  * [#28](https://github.com/design-axioms/axiomatic-color/pull/28) Add @design-axioms/color-ui static token/APCA kit and lazy Lit theme popover ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
+  "description": "## Release (2026-12-11)\n\n* @design-axioms/color-ui 0.1.0-alpha.2 (patch)\n\n#### :bug: Bug Fix\n* `@design-axioms/color-ui`\n  * [#30](https://github.com/design-axioms/axiomatic-color/pull/30) Keep #theme-menu width and 3-column radio layout stable from frame 1 ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
 }
