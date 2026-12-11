@@ -1,0 +1,83 @@
+{
+  "name": "@design-axioms/color-ui",
+  "version": "0.1.0-alpha.0",
+  "description": "Zero-JS static Light-DOM token pills and APCA contrast badges, plus a lazy Lit atmosphere & contrast popover for @design-axioms/color.",
+  "keywords": [
+    "accessibility",
+    "apca",
+    "axiomatic",
+    "color",
+    "contrast",
+    "css",
+    "design-system",
+    "lit",
+    "web-components"
+  ],
+  "homepage": "https://color.axioms.design",
+  "bugs": {
+    "url": "https://github.com/design-axioms/axiomatic-color/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/design-axioms/axiomatic-color.git",
+    "directory": "packages/ui"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*"
+  ],
+  "type": "module",
+  "exports": {
+    "./tokens": {
+      "design-axioms:source": "./src/tokens.ts",
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    },
+    "./tokens.css": {
+      "design-axioms:source": "./src/tokens.css",
+      "default": "./dist/tokens.css"
+    },
+    "./theme-controller": {
+      "design-axioms:source": "./src/theme-controller.ts",
+      "types": "./dist/theme-controller.d.ts",
+      "default": "./dist/theme-controller.js"
+    },
+    "./theme-popover": {
+      "design-axioms:source": "./src/theme-popover.ts",
+      "types": "./dist/theme-popover.d.ts",
+      "default": "./dist/theme-popover.js"
+    },
+    "./theme-popover.css": {
+      "design-axioms:source": "./src/theme-popover.css",
+      "default": "./dist/theme-popover.css"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc --build && node -e \"import('node:fs').then((fs) => { for (const f of ['tokens.css', 'theme-popover.css']) fs.copyFileSync('src/' + f, 'dist/' + f); })\"",
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@design-axioms/color": "workspace:^",
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "release-plan": {
+    "semverIncrementAs": {
+      "major": "prerelease",
+      "minor": "prerelease",
+      "patch": "prerelease"
+    },
+    "semverIncrementTag": "alpha",
+    "publishTag": "alpha"
+  }
+}
