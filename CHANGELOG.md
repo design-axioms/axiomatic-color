@@ -2,6 +2,17 @@
 
 ## Release (2026-12-11)
 
+* @design-axioms/color-ui 0.1.0-alpha.1 (minor)
+
+#### :rocket: Enhancement
+* `@design-axioms/color-ui`
+  * [#28](https://github.com/design-axioms/axiomatic-color/pull/28) Add @design-axioms/color-ui static token/APCA kit and lazy Lit theme popover ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
+## Release (2026-12-11)
+
 * @design-axioms/color-cli 0.1.0-alpha.3 (patch)
 * @design-axioms/color 0.1.0-alpha.3 (patch)
 
