@@ -4,6 +4,7 @@
  * Wrapped in `@layer axm.site.instruments`.
  */
 @layer axm.site.instruments {
+  #theme-menu[data-environment-control],
   #theme-menu:has([data-environment-slot]:not([hidden])) {
     inline-size: min(21rem, calc(100vi - 1.5rem));
     max-block-size: calc(100dvb - 5rem);
@@ -11,12 +12,16 @@
     padding: 0.45rem;
   }
 
+  #theme-menu[data-environment-control] .theme-choices,
+  #theme-menu[data-environment-control] .theme-options,
+  #theme-menu:has([data-environment-slot]:not([hidden])) .theme-choices,
   #theme-menu:has([data-environment-slot]:not([hidden])) .theme-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.25rem;
   }
 
+  #theme-menu[data-environment-control] .theme-choice,
   #theme-menu:has([data-environment-slot]:not([hidden])) .theme-choice {
     justify-content: center;
     min-block-size: 34px;
