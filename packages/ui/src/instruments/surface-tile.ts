@@ -17,43 +17,63 @@ export class AxmSurfaceTile extends AxmColorInstrument {
             <span class="axm-st-name text-high">Page</span>
             <span class="axm-st-l mono text-subtlest">L=${fmt("page")}</span>
           </div>
+          <div class="axm-st-text-row">
+            <span class="text-high">High</span>
+            <span class="text-strong">Strong</span>
+            <span class="text-subtle">Subtle</span>
+            <span class="text-subtlest">Subtlest</span>
+          </div>
           <div class="axm-st-workspace surface-workspace">
             <div class="axm-st-row">
               <span class="axm-st-name text-high">Workspace</span>
               <span class="axm-st-l mono text-subtlest">L=${fmt("workspace")}</span>
             </div>
+            <div class="axm-st-text-row">
+              <span class="text-high">High</span>
+              <span class="text-strong">Strong</span>
+              <span class="text-subtle">Subtle</span>
+              <span class="text-subtlest">Subtlest</span>
+            </div>
             <div class="axm-st-cards">
-              <div class="axm-st-card surface-card border-decorative">
+              <div class="axm-st-card surface-card">
                 <div class="axm-st-row">
                   <span class="axm-st-name text-high">Card</span>
                   <span class="axm-st-l mono text-subtlest">L=${fmt("card")}</span>
                 </div>
-                <p class="text-strong axm-st-copy">
-                  Primary reading copy solved against the card surface.
-                </p>
-                <p class="text-subtle axm-st-meta">Secondary detail adapts automatically.</p>
-                <button
-                  type="button"
-                  class="axm-st-btn surface-action hue-accent text-high border-interactive"
-                >
-                  Action
-                </button>
-              </div>
-              <div class="axm-st-card surface-spotlight">
-                <div class="axm-st-row">
-                  <span class="axm-st-name text-high">Spotlight</span>
-                  <span class="axm-st-l mono text-subtlest">L=${fmt("spotlight")}</span>
+                <div class="axm-st-text-col">
+                  <span class="text-strong">Body text on card</span>
+                  <span class="text-subtle">Secondary info</span>
+                  <span class="text-subtlest">Metadata</span>
                 </div>
-                <p class="text-strong axm-st-copy">
-                  Inverted polarity resets text and border contrast automatically.
-                </p>
-                <p class="text-subtle axm-st-meta">Guaranteed APCA gap against page polarity.</p>
-                <button
-                  type="button"
-                  class="axm-st-btn surface-spotlight-action hue-accent text-high border-interactive"
+                <div class="axm-st-border-row" aria-hidden="true">
+                  <span class="axm-st-border border-decorative"></span>
+                  <span class="axm-st-border border-interactive"></span>
+                  <span class="axm-st-border border-critical"></span>
+                </div>
+              </div>
+              <div class="axm-st-card surface-action hue-accent">
+                <div class="axm-st-row">
+                  <span class="axm-st-name text-high">Action</span>
+                  <span class="axm-st-l mono text-subtlest">L=${fmt("action")}</span>
+                </div>
+                <div class="axm-st-text-col">
+                  <span class="text-strong">Button label</span>
+                  <span class="text-subtlest">Hint text</span>
+                </div>
+              </div>
+            </div>
+            <div class="axm-st-spotlight surface-spotlight">
+              <div class="axm-st-row">
+                <span class="axm-st-name text-high">Spotlight</span>
+                <span class="axm-st-l mono text-subtlest"
+                  >inverted &middot; L=${fmt("spotlight")}</span
                 >
-                  Spotlight action
-                </button>
+              </div>
+              <div class="axm-st-text-row">
+                <span class="text-high">High</span>
+                <span class="text-strong">Strong</span>
+                <span class="text-subtle">Subtle</span>
+                <span class="text-subtlest">Subtlest</span>
               </div>
             </div>
           </div>
