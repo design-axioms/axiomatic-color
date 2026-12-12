@@ -69,7 +69,9 @@ describe("@design-axioms/color-ui/tokens", () => {
       label: "Body",
       href: "/color/reference/apca/",
     });
-    expect(linked).toContain('<a class="apca-badge apca-met" href="/color/reference/apca/"');
+    expect(linked).toContain(
+      '<a class="apca-badge apca-met surface-card hue-success text-high border-interactive" href="/color/reference/apca/"',
+    );
     expect(linked).toContain('aria-hidden="true"');
     expect(linked).toContain('<span class="apca-value">Lc 95</span>');
     expect(linked).toContain('<span class="apca-label">Body</span>');

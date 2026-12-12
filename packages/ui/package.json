@@ -29,6 +29,10 @@
   ],
   "type": "module",
   "exports": {
+    "./controls.css": {
+      "design-axioms:source": "./src/controls.css",
+      "default": "./dist/controls.css"
+    },
     "./tokens": {
       "design-axioms:source": "./src/tokens.ts",
       "types": "./dist/tokens.d.ts",
@@ -71,7 +75,7 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc --build && node -e \"import('node:fs').then((fs) => { for (const f of ['tokens.css', 'theme-popover.css', 'instruments.css']) fs.copyFileSync('src/' + f, 'dist/' + f); })\"",
+    "build": "tsc --build && node -e \"import('node:fs').then((fs) => { for (const f of ['controls.css', 'tokens.css', 'theme-popover.css', 'instruments.css']) fs.copyFileSync('src/' + f, 'dist/' + f); })\"",
     "clean": "rm -rf dist *.tsbuildinfo",
     "prepublishOnly": "pnpm build"
   },

@@ -27,8 +27,18 @@ export function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
     .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
+}
+
+const VALID_APCA_STATUSES = new Set<ApcaStatus>(["met", "close", "unmet", "info"]);
+
+function parseApcaStatus(raw: string | undefined): ApcaStatus | undefined {
+  if (raw !== undefined && VALID_APCA_STATUSES.has(raw as ApcaStatus)) {
+    return raw as ApcaStatus;
+  }
+  return undefined;
 }
 
 /**
@@ -158,7 +168,8 @@ export function resolveApcaStatus(
   value: number,
   options?: Pick<ApcaBadgeOptions, "target" | "status">,
 ): ApcaStatus {
-  if (options?.status) return options.status;
+  const validOverride = parseApcaStatus(options?.status);
+  if (validOverride) return validOverride;
   const rounded = Math.round(value);
   const target = options?.target;
   if (!target) return "info";
@@ -193,6 +204,27 @@ function apcaIconHtml(status: ApcaStatus): string {
   );
 }
 
+export function apcaBadgeClasses(status: ApcaStatus): string {
+  const hueClass =
+    status === "met"
+      ? "hue-success"
+      : status === "close"
+        ? "hue-warning"
+        : status === "unmet"
+          ? "hue-error"
+          : "";
+  return [
+    "apca-badge",
+    `apca-${status}`,
+    "surface-card",
+    hueClass,
+    "text-high",
+    "border-interactive",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
 /**
  * Render a 0 KB static Light-DOM HTML string for an APCA contrast badge.
  */
@@ -204,10 +236,11 @@ export function renderApcaBadgeHtml(value: number, options?: ApcaBadgeOptions): 
     ? `<span class="apca-label">${escapeHtml(options.label)}</span>`
     : "";
   const inner = `${apcaIconHtml(status)}<span class="apca-value">Lc ${rounded}</span>${labelHtml}`;
+  const cls = apcaBadgeClasses(status);
   if (options?.href) {
-    return `<a class="apca-badge apca-${status}" href="${escapeHtml(options.href)}" title="${escapeHtml(title)}">${inner}</a>`;
+    return `<a class="${cls}" href="${escapeHtml(options.href)}" title="${escapeHtml(title)}">${inner}</a>`;
   }
-  return `<span class="apca-badge apca-${status}" title="${escapeHtml(title)}">${inner}</span>`;
+  return `<span class="${cls}" title="${escapeHtml(title)}">${inner}</span>`;
 }
 
 /**
@@ -223,7 +256,7 @@ export function renderApcaBadge(
   const target = options?.target;
   const status = resolveApcaStatus(rounded, options);
 
-  host.className = `apca-badge apca-${status}`;
+  host.className = apcaBadgeClasses(status);
   host.title = `APCA Lc ${rounded}${target ? ` (target: Lc ${target})` : ""}`;
 
   const svgNS = "http://www.w3.org/2000/svg";
@@ -325,7 +358,7 @@ export function compileColorDocMarkup(markdown: string, options?: CompileColorDo
           if (value === undefined || Number.isNaN(value)) return _match;
           const target = numAttr("target");
           const label = strAttr("label");
-          const status = strAttr("status") as ApcaStatus | undefined;
+          const status = parseApcaStatus(strAttr("status"));
           const badgeOpts: ApcaBadgeOptions = {
             ...(target === undefined ? {} : { target }),
             ...(label === undefined ? {} : { label }),
