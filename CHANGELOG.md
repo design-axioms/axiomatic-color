@@ -2,6 +2,17 @@
 
 ## Release (2026-12-11)
 
+* @design-axioms/color-ui 0.1.0-alpha.4 (patch)
+
+#### :bug: Bug Fix
+* `@design-axioms/color-ui`
+  * [#34](https://github.com/design-axioms/axiomatic-color/pull/34) Pair a.apca-badge:hover with :focus-visible for pointer/keyboard parity ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
+## Release (2026-12-11)
+
 * @design-axioms/color-ui 0.1.0-alpha.3 (minor)
 
 #### :rocket: Enhancement
