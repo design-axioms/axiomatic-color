@@ -8,8 +8,11 @@
  * Contrast simulation radios, and an accessible `aria-disabled` Reset button.
  */
 import { LitElement, html } from "lit";
-import { formatOklchHex, parseKeyColor } from "@design-axioms/color/browser";
+import { DEFAULT_CONFIG, formatOklchHex, parseKeyColor } from "@design-axioms/color/browser";
 import {
+  DEFAULT_ACCENT,
+  DEFAULT_BRAND,
+  NEUTRAL_HEX,
   initReactiveThemeController,
   type AccessibilityRegime,
   type ReactiveThemeController,
@@ -21,13 +24,15 @@ interface PresetColor {
   readonly hex: string;
 }
 
+const DEFAULT_KEYS = DEFAULT_CONFIG.keyColors ?? {};
+
 const PRESETS: readonly PresetColor[] = [
-  { label: "Neutral", hex: "#808080" },
-  { label: "Violet", hex: "#6e56cf" },
-  { label: "Teal", hex: "#0891b2" },
-  { label: "Green", hex: "#22c55e" },
-  { label: "Amber", hex: "#eab308" },
-  { label: "Red", hex: "#ef4444" },
+  { label: "Neutral", hex: NEUTRAL_HEX },
+  { label: "Violet", hex: DEFAULT_BRAND },
+  { label: "Teal", hex: DEFAULT_ACCENT },
+  { label: "Green", hex: DEFAULT_KEYS.success ?? "#22c55e" },
+  { label: "Amber", hex: DEFAULT_KEYS.warning ?? "#eab308" },
+  { label: "Red", hex: DEFAULT_KEYS.error ?? "#ef4444" },
 ];
 
 const HUE_LANDMARKS: ReadonlyArray<readonly [string, string]> = [
@@ -61,8 +66,20 @@ export class AxmThemePopover extends LitElement {
   #unsubscribe: (() => void) | undefined;
   #resetStatus = "";
   #channels: Record<ChannelRole, ChannelLocalState> = {
-    brand: { hue: 288, chroma: 0.18, editingHex: false, hexDraft: "#6e56cf", hexInvalid: false },
-    accent: { hue: 221, chroma: 0.11, editingHex: false, hexDraft: "#0891b2", hexInvalid: false },
+    brand: {
+      hue: 288,
+      chroma: 0.18,
+      editingHex: false,
+      hexDraft: DEFAULT_BRAND,
+      hexInvalid: false,
+    },
+    accent: {
+      hue: 221,
+      chroma: 0.11,
+      editingHex: false,
+      hexDraft: DEFAULT_ACCENT,
+      hexInvalid: false,
+    },
   };
 
   override createRenderRoot(): this {
@@ -131,7 +148,7 @@ export class AxmThemePopover extends LitElement {
     const input = event.target as HTMLInputElement;
     const local = this.#channels[role];
     local.chroma = Number(input.value);
-    const hex = local.chroma <= 0.002 ? "#808080" : formatOklchHex(0.6, local.chroma, local.hue);
+    const hex = local.chroma <= 0.002 ? NEUTRAL_HEX : formatOklchHex(0.6, local.chroma, local.hue);
     ctrl.setKeyColor(role, hex);
   }
 
@@ -189,7 +206,7 @@ export class AxmThemePopover extends LitElement {
     const title = role === "brand" ? "Brand" : "Accent";
     const hex =
       (role === "brand" ? st?.brandHex : st?.accentHex)?.toLowerCase() ??
-      (role === "brand" ? "#6e56cf" : "#0891b2");
+      (role === "brand" ? DEFAULT_BRAND : DEFAULT_ACCENT);
     const local = this.#channels[role];
     const dotBg =
       local.chroma > 0.005 ? `oklch(0.6 ${local.chroma} ${local.hue})` : "oklch(0.55 0 0)";
@@ -257,7 +274,7 @@ export class AxmThemePopover extends LitElement {
             <input
               id=${hexId}
               type="text"
-              class="theme-hex-input mono surface-workspace text-high border-interactive"
+              class=${`theme-hex-input mono surface-workspace text-high ${local.hexInvalid ? "hue-error border-critical" : "border-interactive"}`}
               .value=${local.hexDraft}
               aria-invalid=${local.hexInvalid ? "true" : "false"}
               spellcheck="false"

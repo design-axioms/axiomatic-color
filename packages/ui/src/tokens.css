@@ -3,6 +3,10 @@
  * contrast badges. Emitted inside `@layer axm.site.instruments` so OS
  * preference regimes (`axm.regimes`) and simulation layers (`axm.sim`) always
  * outrank instrument presentation.
+ *
+ * Color pills and APCA badges wear real solved `@design-axioms/color` classes
+ * (`.surface-*`, `.hue-*`, `.text-*`, `.border-*`) instead of hardcoded hex or
+ * hand-rolled lightness pairs.
  */
 @layer axm.site.instruments {
   .axm-token-pill {
@@ -73,8 +77,9 @@
     gap: 0.3rem;
     padding: 0.14rem 0.55rem 0.14rem 0.38rem;
     border-radius: 999px;
+    border-width: 1px;
+    border-style: solid;
     font: 500 0.74rem/1.4 var(--code-ui-mono, "Geist Mono", ui-monospace, monospace);
-    border: 1px solid transparent;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -100,61 +105,6 @@
 
   .apca-label {
     opacity: 0.9;
-  }
-
-  .apca-met {
-    --axm-hue: var(--axm-key-success-hue, 149.58);
-    --axm-chroma: var(--axm-key-success-chroma, 0.192);
-    background: light-dark(
-      oklch(0.95 calc(var(--axm-chroma) * 0.24) var(--axm-hue)),
-      oklch(0.22 calc(var(--axm-chroma) * 0.42) var(--axm-hue))
-    );
-    color: light-dark(
-      oklch(0.32 calc(var(--axm-chroma) * 0.85) var(--axm-hue)),
-      oklch(0.92 calc(var(--axm-chroma) * 0.32) var(--axm-hue))
-    );
-    border-color: light-dark(
-      oklch(0.72 calc(var(--axm-chroma) * 0.65) var(--axm-hue)),
-      oklch(0.52 calc(var(--axm-chroma) * 0.7) var(--axm-hue))
-    );
-  }
-
-  .apca-close {
-    --axm-hue: var(--axm-key-warning-hue, 86.05);
-    --axm-chroma: var(--axm-key-warning-chroma, 0.162);
-    background: light-dark(
-      oklch(0.96 calc(var(--axm-chroma) * 0.28) var(--axm-hue)),
-      oklch(0.24 calc(var(--axm-chroma) * 0.45) var(--axm-hue))
-    );
-    color: light-dark(
-      oklch(0.34 calc(var(--axm-chroma) * 0.85) var(--axm-hue)),
-      oklch(0.93 calc(var(--axm-chroma) * 0.4) var(--axm-hue))
-    );
-    border-color: light-dark(
-      oklch(0.78 calc(var(--axm-chroma) * 0.75) var(--axm-hue)),
-      oklch(0.55 calc(var(--axm-chroma) * 0.7) var(--axm-hue))
-    );
-  }
-
-  .apca-unmet {
-    --axm-hue: var(--axm-key-error-hue, 25.33);
-    --axm-chroma: var(--axm-key-error-chroma, 0.208);
-    background: light-dark(
-      oklch(0.95 calc(var(--axm-chroma) * 0.2) var(--axm-hue)),
-      oklch(0.22 calc(var(--axm-chroma) * 0.45) var(--axm-hue))
-    );
-    color: light-dark(
-      oklch(0.38 calc(var(--axm-chroma) * 0.88) var(--axm-hue)),
-      oklch(0.9 calc(var(--axm-chroma) * 0.35) var(--axm-hue))
-    );
-    border-color: light-dark(
-      oklch(0.72 calc(var(--axm-chroma) * 0.65) var(--axm-hue)),
-      oklch(0.52 calc(var(--axm-chroma) * 0.72) var(--axm-hue))
-    );
-  }
-
-  .apca-info {
-    border-color: currentColor;
   }
 
   .fc-simulate .apca-badge {

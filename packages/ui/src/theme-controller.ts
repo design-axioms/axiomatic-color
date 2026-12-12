@@ -27,8 +27,9 @@ export interface ThemeState {
   accentHex: string;
 }
 
-export const DEFAULT_BRAND = "#6e56cf";
-export const DEFAULT_ACCENT = "#0891b2";
+export const DEFAULT_BRAND = DEFAULT_CONFIG.keyColors?.brand ?? "#6e56cf";
+export const DEFAULT_ACCENT = DEFAULT_CONFIG.keyColors?.accent ?? "#0891b2";
+export const NEUTRAL_HEX = "#808080";
 
 const SESSION_KEY = "axm-holistic-theme-v1";
 const READER_THEME_KEY = "reader-theme";
