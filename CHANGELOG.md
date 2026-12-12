@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-12)
+
+* @design-axioms/color-ui 0.1.0-alpha.5 (minor)
+
+#### :rocket: Enhancement
+* `@design-axioms/color-ui`
+  * [#36](https://github.com/design-axioms/axiomatic-color/pull/36) Distill @design-axioms/color-ui: split instruments, remove hardcoded colors, and fix review findings ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
 ## Release (2026-12-11)
 
 * @design-axioms/color-ui 0.1.0-alpha.4 (patch)
