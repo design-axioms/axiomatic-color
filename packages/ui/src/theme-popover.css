@@ -2,14 +2,18 @@
  * Light-DOM styles for <axm-theme-popover> inside Typebook's `#theme-menu`
  * `[data-environment-slot]` (or any host popover container).
  * Wrapped in `@layer axm.site.instruments`.
+ *
+ * Matches Typebook's `#theme-menu` visual grammar: quiet 4px-radius flat
+ * selections using `--color-background-secondary`, crisp 1px hairlines, and
+ * compact OKLCH slider rows with track landmarks.
  */
 @layer axm.site.instruments {
   #theme-menu[data-environment-control],
   #theme-menu:has([data-environment-slot]:not([hidden])) {
-    inline-size: min(21rem, calc(100vi - 1.5rem));
+    inline-size: min(19.5rem, calc(100vi - 1.5rem));
     max-block-size: calc(100dvb - 5rem);
     overflow-y: auto;
-    padding: 0.45rem;
+    padding: 0.35rem;
   }
 
   #theme-menu[data-environment-control] .theme-choices,
@@ -18,14 +22,21 @@
   #theme-menu:has([data-environment-slot]:not([hidden])) .theme-options {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.25rem;
+    gap: 2px;
   }
 
   #theme-menu[data-environment-control] .theme-choice,
   #theme-menu:has([data-environment-slot]:not([hidden])) .theme-choice {
     justify-content: center;
-    min-block-size: 34px;
-    padding: 0.3rem 0.5rem;
+    min-block-size: 32px;
+    padding: 0.3rem 0.45rem;
+    font-size: 0.8125rem;
+  }
+
+  #theme-menu[data-environment-control] .environment-slot,
+  #theme-menu:has([data-environment-slot]:not([hidden])) .environment-slot {
+    margin-block-start: 0.35rem;
+    padding-block-start: 0.2rem;
   }
 
   axm-theme-popover {
@@ -37,41 +48,6 @@
     gap: 0;
   }
 
-  .theme-popover-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.35rem 0.5rem 0.55rem;
-    border-block-end-width: 1px;
-    border-block-end-style: solid;
-    font-size: 0.82rem;
-  }
-
-  .theme-popover-title {
-    margin: 0;
-    font-size: 0.82rem;
-    font-weight: 700;
-  }
-
-  .theme-reset-btn {
-    border: 1px solid transparent;
-    background: transparent;
-    min-block-size: 28px;
-    padding: 0.15rem 0.5rem;
-    border-radius: 0.3rem;
-    font-size: 0.76rem;
-  }
-
-  .theme-reset-btn:hover:not([aria-disabled="true"]) {
-    text-decoration: underline;
-  }
-
-  .theme-reset-btn[aria-disabled="true"] {
-    opacity: 0.45;
-    cursor: default;
-  }
-
   .theme-channel {
     border-block-end-width: 1px;
     border-block-end-style: solid;
@@ -81,11 +57,12 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    min-block-size: 36px;
-    padding: 0.35rem 0.5rem;
+    min-block-size: 34px;
+    padding: 0.25rem 0.45rem;
+    border-radius: 4px;
     cursor: pointer;
     list-style: none;
-    font-size: 0.82rem;
+    font-size: 0.8125rem;
     font-weight: 600;
   }
 
@@ -93,9 +70,25 @@
     display: none;
   }
 
+  .theme-channel-summary::marker {
+    content: "";
+  }
+
+  .theme-channel-summary:is(:hover, :focus-visible) {
+    background: var(
+      --color-background-secondary,
+      color-mix(in oklch, currentColor 6%, transparent)
+    );
+  }
+
+  .theme-channel-summary:focus-visible {
+    outline: 2px solid var(--color-link, currentColor);
+    outline-offset: -2px;
+  }
+
   .theme-channel-dot {
-    inline-size: 11px;
-    block-size: 11px;
+    inline-size: 10px;
+    block-size: 10px;
     border-radius: 50%;
     border: 1px solid color-mix(in oklch, currentColor 25%, transparent);
     flex-shrink: 0;
@@ -104,39 +97,47 @@
   .theme-channel-hex {
     margin-inline-start: auto;
     font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  .theme-channel[open] .theme-channel-hex {
+    visibility: hidden;
+  }
+
+  .theme-channel-chevron {
+    display: inline-block;
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    margin-inline-start: 0.15rem;
+    border-inline-end: 1.5px solid currentColor;
+    border-block-end: 1.5px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.14s ease;
+    flex-shrink: 0;
+  }
+
+  .theme-channel[open] .theme-channel-chevron {
+    transform: rotate(45deg);
   }
 
   .theme-channel-body {
-    padding: 0.2rem 0.5rem 0.6rem;
+    padding: 0.15rem 0.45rem 0.55rem;
     display: grid;
+    gap: 0.4rem;
+  }
+
+  .theme-slider-row {
+    display: grid;
+    grid-template-columns: 3.1rem 1fr 2.4rem;
+    align-items: center;
     gap: 0.45rem;
   }
 
-  .theme-slider-row,
-  .theme-hex-row {
-    display: grid;
-    grid-template-columns: 3.4rem 1fr 2.6rem;
+  .theme-slider-wrap {
+    position: relative;
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-  }
-
-  .theme-hex-row {
-    grid-template-columns: 3.4rem 1fr;
-  }
-
-  .theme-hex-input {
-    min-block-size: 28px;
-    padding: 0.15rem 0.45rem;
-    border-width: 1px;
-    border-style: solid;
-    border-radius: 0.35rem;
-    font-size: 0.76rem;
-    inline-size: 100%;
-    box-sizing: border-box;
-  }
-
-  .theme-hex-input[aria-invalid="true"] {
-    border-width: 2px;
+    min-inline-size: 0;
   }
 
   .theme-slider-caption {
@@ -144,81 +145,199 @@
   }
 
   input[type="range"].axm-color-slider {
-    block-size: 1.75rem;
-    min-block-size: 1.75rem;
+    block-size: 1.5rem;
+    min-block-size: 1.5rem;
+  }
+
+  .theme-slider-landmark {
+    position: absolute;
+    inline-size: 5px;
+    block-size: 5px;
+    border-radius: 50%;
+    border: 1.5px solid white;
+    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.25);
+    inset-block-start: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
   }
 
   .theme-slider-val {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     text-align: end;
     font-variant-numeric: tabular-nums;
   }
 
-  .theme-presets {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.35rem;
+  .theme-swatch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     padding-block-start: 0.15rem;
+  }
+
+  .theme-presets {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
   }
 
   .theme-preset-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.35rem;
-    min-block-size: 30px;
-    padding: 0.2rem 0.45rem;
-    border-width: 1px;
-    border-style: solid;
-    border-radius: 999px;
-    font-size: 0.74rem;
-    white-space: nowrap;
+    inline-size: 26px;
+    block-size: 26px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .theme-preset-btn:is(:hover, :focus-visible) {
+    background: var(
+      --color-background-secondary,
+      color-mix(in oklch, currentColor 8%, transparent)
+    );
+  }
+
+  .theme-preset-btn:focus-visible {
+    outline: 2px solid var(--color-link, currentColor);
+    outline-offset: -2px;
   }
 
   .theme-preset-btn[aria-pressed="true"] {
-    border-width: 2px;
-    font-weight: 650;
+    background: var(
+      --color-background-secondary,
+      color-mix(in oklch, currentColor 10%, transparent)
+    );
+    border-color: color-mix(in oklch, currentColor 28%, transparent);
   }
 
   .theme-preset-dot {
-    inline-size: 9px;
-    block-size: 9px;
+    inline-size: 12px;
+    block-size: 12px;
     border-radius: 50%;
-    border: 1px solid color-mix(in oklch, currentColor 25%, transparent);
+    border: 1px solid color-mix(in oklch, currentColor 22%, transparent);
+  }
+
+  .theme-preset-btn[aria-pressed="true"] .theme-preset-dot {
+    box-shadow:
+      0 0 0 1.5px var(--color-background, Canvas),
+      0 0 0 3px currentColor;
+  }
+
+  .theme-hex-input {
+    inline-size: 5.75rem;
+    min-block-size: 26px;
+    padding: 0.1rem 0.4rem;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  .theme-hex-input[aria-invalid="true"] {
+    border-width: 2px;
   }
 
   .theme-modes {
-    padding: 0.55rem 0.5rem 0.3rem;
+    padding: 0.45rem 0.25rem 0.15rem;
     display: grid;
-    gap: 0.45rem;
+    gap: 0.25rem;
   }
 
-  .theme-mode-group {
-    display: grid;
-    gap: 0.35rem;
-  }
-
-  .theme-modes .segmented {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.3rem;
-  }
-
-  .theme-modes .seg-radio {
-    min-block-size: 32px;
-    padding: 0.2rem 0.45rem;
-    font-size: 0.73rem;
+  .theme-modes-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 0.2rem;
   }
 
   .theme-mode-label {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 600;
   }
 
-  .theme-regime-note {
-    margin: 0;
+  .theme-reset-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    min-block-size: 24px;
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
     font-size: 0.72rem;
-    line-height: 1.45;
+    cursor: pointer;
+  }
+
+  .theme-reset-btn:is(:hover, :focus-visible):not([aria-disabled="true"]) {
+    background: var(
+      --color-background-secondary,
+      color-mix(in oklch, currentColor 8%, transparent)
+    );
+  }
+
+  .theme-reset-btn:focus-visible {
+    outline: 2px solid var(--color-link, currentColor);
+    outline-offset: -2px;
+  }
+
+  .theme-reset-btn[aria-disabled="true"] {
+    opacity: 0.42;
+    cursor: default;
+  }
+
+  .theme-regime-choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  .theme-regime-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 30px;
+    padding: 0.25rem 0.35rem;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .theme-regime-choice input[type="radio"] {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .theme-regime-choice:hover,
+  .theme-regime-choice:has(input:focus-visible),
+  .theme-regime-choice:has(input:checked) {
+    background: var(
+      --color-background-secondary,
+      color-mix(in oklch, currentColor 8%, transparent)
+    );
+  }
+
+  .theme-regime-choice:has(input:checked) {
+    font-weight: 600;
+  }
+
+  .theme-regime-choice:has(input:focus-visible) {
+    outline: 2px solid var(--color-link, currentColor);
+    outline-offset: -2px;
   }
 
   @media (forced-colors: active) {
@@ -228,8 +347,14 @@
       border-color: GrayText;
     }
 
+    .theme-regime-choice:has(input:checked) {
+      background: Highlight;
+      color: HighlightText;
+    }
+
     .theme-preset-dot,
-    .theme-channel-dot {
+    .theme-channel-dot,
+    .theme-slider-landmark {
       forced-color-adjust: none;
     }
   }

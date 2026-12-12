@@ -115,11 +115,12 @@ export class AxmPaletteGrid extends AxmColorInstrument {
                     const isBg = this.#bg.row === rowIdx && this.#bg.step === stepIdx;
                     const isFg = this.#fg.row === rowIdx && this.#fg.step === stepIdx;
                     const pairLc = Math.round(contrastForPair(step.l, bgStep.l));
+                    const isValidFg = this.#pickTarget === "fg" && pairLc >= 75;
                     const active = this.#pickTarget === "bg" ? isBg : isFg;
                     return html`
                       <button
                         type="button"
-                        class=${`axm-pg-swatch ${isBg ? "is-bg" : ""} ${isFg ? "is-fg" : ""}`}
+                        class=${`axm-pg-swatch ${isBg ? "is-bg" : ""} ${isFg ? "is-fg" : ""} ${isValidFg ? "is-valid-fg" : ""}`}
                         aria-pressed=${String(active)}
                         aria-label=${`${row.name} step ${stepIdx + 1}, lightness ${Math.round(step.l * 100)}%, APCA Lc ${pairLc} against ${bgName}`}
                         @click=${() => {
@@ -141,6 +142,12 @@ export class AxmPaletteGrid extends AxmColorInstrument {
                           : nothing}
                         ${isFg
                           ? html`<span class="axm-pg-tag mono" aria-hidden="true">FG</span>`
+                          : nothing}
+                        ${!isBg && !isFg && isValidFg
+                          ? html`<span
+                              class=${`axm-pg-valid-dot ${step.l > 0.55 ? "on-light" : "on-dark"}`}
+                              aria-hidden="true"
+                            ></span>`
                           : nothing}
                       </button>
                     `;

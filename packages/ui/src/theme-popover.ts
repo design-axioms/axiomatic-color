@@ -35,13 +35,21 @@ const PRESETS: readonly PresetColor[] = [
   { label: "Red", hex: DEFAULT_KEYS.error ?? "#ef4444" },
 ];
 
-const HUE_LANDMARKS: ReadonlyArray<readonly [string, string]> = [
-  ["29", "Red"],
-  ["86", "Amber"],
-  ["142", "Green"],
-  ["221", "Teal"],
-  ["288", "Violet"],
+interface HueLandmark {
+  readonly hue: number;
+  readonly chroma: number;
+  readonly label: string;
+}
+
+const HUE_LANDMARKS: readonly HueLandmark[] = [
+  { hue: 29, chroma: 0.21, label: "Red" },
+  { hue: 86, chroma: 0.17, label: "Amber" },
+  { hue: 142, chroma: 0.18, label: "Green" },
+  { hue: 221, chroma: 0.11, label: "Teal" },
+  { hue: 288, chroma: 0.18, label: "Violet" },
 ];
+
+const CHROMA_MAX = 0.3;
 
 const REGIMES: ReadonlyArray<readonly [AccessibilityRegime, string]> = [
   ["default", "Default"],
@@ -54,6 +62,7 @@ type ChannelRole = "brand" | "accent";
 interface ChannelLocalState {
   hue: number;
   chroma: number;
+  anchorChroma: number;
   editingHex: boolean;
   hexDraft: string;
   hexInvalid: boolean;
@@ -69,6 +78,7 @@ export class AxmThemePopover extends LitElement {
     brand: {
       hue: 288,
       chroma: 0.18,
+      anchorChroma: 0.18,
       editingHex: false,
       hexDraft: DEFAULT_BRAND,
       hexInvalid: false,
@@ -76,6 +86,7 @@ export class AxmThemePopover extends LitElement {
     accent: {
       hue: 221,
       chroma: 0.11,
+      anchorChroma: 0.11,
       editingHex: false,
       hexDraft: DEFAULT_ACCENT,
       hexInvalid: false,
@@ -128,6 +139,10 @@ export class AxmThemePopover extends LitElement {
       return;
     }
     ctrl.resetAll();
+    const brandParsed = parseKeyColor(DEFAULT_BRAND);
+    const accentParsed = parseKeyColor(DEFAULT_ACCENT);
+    if (brandParsed) this.#channels.brand.anchorChroma = brandParsed.chroma;
+    if (accentParsed) this.#channels.accent.anchorChroma = accentParsed.chroma;
     this.#resetStatus = "Theme reset to defaults.";
     this.requestUpdate();
   }
@@ -165,6 +180,7 @@ export class AxmThemePopover extends LitElement {
     const parsed = parseKeyColor(value);
     if (parsed) {
       local.hexInvalid = false;
+      local.anchorChroma = parsed.chroma;
       const normalized =
         value.startsWith("#") && value.length === 7
           ? value.toLowerCase()
@@ -192,6 +208,8 @@ export class AxmThemePopover extends LitElement {
     const local = this.#channels[role];
     local.editingHex = false;
     local.hexInvalid = false;
+    const parsed = parseKeyColor(hex);
+    if (parsed) local.anchorChroma = parsed.chroma;
     this.controller?.setKeyColor(role, hex);
   }
 
@@ -216,7 +234,11 @@ export class AxmThemePopover extends LitElement {
     const hexId = `site-${role}-hex-input`;
 
     return html`
-      <details class="theme-channel border-decorative" ?open=${role === "brand"}>
+      <details
+        class="theme-channel border-decorative"
+        name="axm-theme-channels"
+        ?open=${role === "brand"}
+      >
         <summary class="theme-channel-summary">
           <span
             class="theme-channel-dot"
@@ -224,58 +246,106 @@ export class AxmThemePopover extends LitElement {
             aria-hidden="true"
             style=${`background: ${dotBg}`}
           ></span>
-          <span>${title}</span>
+          <span class="theme-channel-name">${title}</span>
           <span class="mono text-subtle theme-channel-hex" id=${`site-${role}-hex`}>${hex}</span>
+          <span class="theme-channel-chevron text-subtle" aria-hidden="true"></span>
         </summary>
         <div class="theme-channel-body">
           <div class="theme-slider-row">
             <label for=${hueId} class="theme-slider-caption text-subtle">Hue</label>
-            <input
-              id=${hueId}
-              type="range"
-              class="axm-color-slider"
-              data-channel="hue"
-              min="0"
-              max="360"
-              step="1"
-              .value=${String(Math.round(local.hue))}
-              list="site-hue-landmarks"
-              aria-label=${`${title} hue`}
-              autocomplete="off"
-              style=${sliderVars}
-              @input=${(e: Event) => this.#onHueInput(role, e)}
-            />
+            <span class="theme-slider-wrap">
+              <input
+                id=${hueId}
+                type="range"
+                class="axm-color-slider"
+                data-channel="hue"
+                min="0"
+                max="360"
+                step="1"
+                .value=${String(Math.round(local.hue))}
+                list="site-hue-landmarks"
+                aria-label=${`${title} hue`}
+                autocomplete="off"
+                style=${sliderVars}
+                @input=${(e: Event) => this.#onHueInput(role, e)}
+              />
+              ${HUE_LANDMARKS.filter((item) => Math.abs(item.hue - local.hue) > 10).map(
+                (item) => html`
+                  <span
+                    class="theme-slider-landmark"
+                    aria-hidden="true"
+                    style=${`inset-inline-start: calc(0.5rem + ${item.hue / 360} * (100% - 1rem)); background: oklch(0.6 ${item.chroma} ${item.hue})`}
+                  ></span>
+                `,
+              )}
+            </span>
             <span class="mono text-subtle theme-slider-val" id=${`site-${role}-hue-val`}>
               ${Math.round(local.hue)}&deg;
             </span>
           </div>
           <div class="theme-slider-row">
             <label for=${chromaId} class="theme-slider-caption text-subtle">Chroma</label>
-            <input
-              id=${chromaId}
-              type="range"
-              class="axm-color-slider"
-              data-channel="chroma"
-              min="0"
-              max="0.3"
-              step="0.005"
-              .value=${local.chroma.toFixed(3)}
-              aria-label=${`${title} chroma`}
-              autocomplete="off"
-              style=${sliderVars}
-              @input=${(e: Event) => this.#onChromaInput(role, e)}
-            />
+            <span class="theme-slider-wrap">
+              <input
+                id=${chromaId}
+                type="range"
+                class="axm-color-slider"
+                data-channel="chroma"
+                min="0"
+                max=${String(CHROMA_MAX)}
+                step="0.005"
+                .value=${local.chroma.toFixed(3)}
+                aria-label=${`${title} chroma`}
+                autocomplete="off"
+                style=${sliderVars}
+                @input=${(e: Event) => this.#onChromaInput(role, e)}
+              />
+              ${local.anchorChroma > 0 &&
+              local.anchorChroma < CHROMA_MAX &&
+              Math.abs(local.anchorChroma - local.chroma) > 0.015
+                ? html`
+                    <span
+                      class="theme-slider-landmark"
+                      aria-hidden="true"
+                      style=${`inset-inline-start: calc(0.5rem + ${local.anchorChroma / CHROMA_MAX} * (100% - 1rem)); background: oklch(0.6 ${local.anchorChroma} ${local.hue})`}
+                    ></span>
+                  `
+                : null}
+            </span>
             <span class="mono text-subtle theme-slider-val" id=${`site-${role}-chroma-val`}>
               ${local.chroma.toFixed(2)}
             </span>
           </div>
-          <div class="theme-hex-row">
-            <label for=${hexId} class="theme-slider-caption text-subtle">Hex</label>
+          <div class="theme-swatch-row">
+            <div class="theme-presets" role="group" aria-label=${`${title} presets`}>
+              ${PRESETS.map(
+                (preset) => html`
+                  <button
+                    type="button"
+                    class="theme-preset-btn"
+                    data-theme-preset=${role}
+                    data-preset-hex=${preset.hex}
+                    aria-label=${preset.label}
+                    title=${preset.label}
+                    aria-pressed=${String(preset.hex.toLowerCase() === hex)}
+                    @click=${() => this.#onPresetClick(role, preset.hex)}
+                  >
+                    <span
+                      class="theme-preset-dot"
+                      aria-hidden="true"
+                      style=${`background: ${preset.hex}`}
+                    ></span>
+                  </button>
+                `,
+              )}
+            </div>
+            <label class="sr-only" for=${hexId}>${title} hex</label>
             <input
               id=${hexId}
               type="text"
               class=${`theme-hex-input mono surface-workspace text-high ${local.hexInvalid ? "hue-error border-critical" : "border-interactive"}`}
               .value=${local.hexDraft}
+              aria-label=${`${title} hex`}
               aria-invalid=${local.hexInvalid ? "true" : "false"}
               spellcheck="false"
               autocomplete="off"
@@ -283,27 +353,6 @@ export class AxmThemePopover extends LitElement {
               @input=${(e: Event) => this.#onHexInput(role, e)}
               @blur=${() => this.#onHexBlur(role)}
             />
-          </div>
-          <div class="theme-presets" role="group" aria-label=${`${title} presets`}>
-            ${PRESETS.map(
-              (preset) => html`
-                <button
-                  type="button"
-                  class="theme-preset-btn surface-workspace text-high border-interactive"
-                  data-theme-preset=${role}
-                  data-preset-hex=${preset.hex}
-                  aria-pressed=${String(preset.hex.toLowerCase() === hex)}
-                  @click=${() => this.#onPresetClick(role, preset.hex)}
-                >
-                  <span
-                    class="theme-preset-dot"
-                    aria-hidden="true"
-                    style=${`background: ${preset.hex}`}
-                  ></span>
-                  ${preset.label}
-                </button>
-              `,
-            )}
           </div>
         </div>
       </details>
@@ -317,54 +366,46 @@ export class AxmThemePopover extends LitElement {
 
     return html`
       <div class="axm-env-controls" id="axm-environment-controls">
-        <div class="theme-popover-head border-decorative">
-          <h2 class="theme-popover-title" id="site-theme-title">Atmosphere &amp; contrast</h2>
-          <button
-            type="button"
-            id="site-theme-reset"
-            class="theme-reset-btn text-subtle"
-            aria-disabled=${String(!modified)}
-            @click=${() => this.#onResetClick()}
-          >
-            Reset
-          </button>
-        </div>
         <p id="site-theme-reset-status" class="sr-only" role="status" aria-live="polite">
           ${this.#resetStatus}
         </p>
         <datalist id="site-hue-landmarks">
           ${HUE_LANDMARKS.map(
-            ([value, label]) => html`<option value=${value} label=${label}></option>`,
+            (item) => html`<option value=${String(item.hue)} label=${item.label}></option>`,
           )}
         </datalist>
         ${this.#renderChannel("brand")} ${this.#renderChannel("accent")}
         <div class="theme-modes">
-          <div class="theme-mode-group">
+          <div class="theme-modes-head">
             <span class="theme-mode-label text-subtle" aria-hidden="true">Contrast</span>
-            <fieldset class="segmented radio-segmented">
-              <legend class="sr-only">Contrast</legend>
-              ${REGIMES.map(
-                ([value, label]) => html`
-                  <label class="seg-radio">
-                    <input
-                      type="radio"
-                      name="site-regime"
-                      value=${value}
-                      .checked=${regime === value}
-                      autocomplete="off"
-                      @change=${(e: Event) => this.#onRegimeChange(value, e)}
-                    />
-                    <span>${label}</span>
-                  </label>
-                `,
-              )}
-            </fieldset>
+            <button
+              type="button"
+              id="site-theme-reset"
+              class="theme-reset-btn text-subtle"
+              aria-disabled=${String(!modified)}
+              @click=${() => this.#onResetClick()}
+            >
+              Reset
+            </button>
           </div>
-          <p class="theme-regime-note text-subtle">
-            <strong>High contrast</strong> and <strong>Forced colors</strong> preview
-            solver-generated <code>hc-simulate</code> and <code>fc-simulate</code> classes alongside
-            OS media queries.
-          </p>
+          <fieldset class="theme-regime-choices">
+            <legend class="sr-only">Contrast</legend>
+            ${REGIMES.map(
+              ([value, label]) => html`
+                <label class="theme-regime-choice">
+                  <input
+                    type="radio"
+                    name="site-regime"
+                    value=${value}
+                    .checked=${regime === value}
+                    autocomplete="off"
+                    @change=${(e: Event) => this.#onRegimeChange(value, e)}
+                  />
+                  <span>${label}</span>
+                </label>
+              `,
+            )}
+          </fieldset>
         </div>
       </div>
     `;

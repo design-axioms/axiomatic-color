@@ -61,11 +61,11 @@ export class AxmPreferencesPreview extends AxmColorInstrument {
               Same markup. The system re-solves contrast and borders for the selected regime.
             </p>
           </div>
-          <div class="axm-pp-legend">
-            ${litTokenPill(".text-high")} ${litTokenPill(".text-strong")}
-            ${litTokenPill(".text-subtle")} ${litTokenPill(".text-subtlest")}
-            ${litTokenPill(".border-interactive")} ${litTokenPill(".surface-action")}
-          </div>
+        </div>
+        <div class="axm-pp-legend surface-workspace border-decorative">
+          ${litTokenPill(".text-high")} ${litTokenPill(".text-strong")}
+          ${litTokenPill(".text-subtle")} ${litTokenPill(".text-subtlest")}
+          ${litTokenPill(".border-interactive")} ${litTokenPill(".surface-action")}
         </div>
       </div>
     `;
