@@ -2,6 +2,17 @@
 
 ## Release (2026-12-12)
 
+* @design-axioms/color-ui 0.1.0-alpha.6 (minor)
+
+#### :rocket: Enhancement
+* `@design-axioms/color-ui`
+  * [#38](https://github.com/design-axioms/axiomatic-color/pull/38) Refine theme popover and Color instruments visual craft ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
+## Release (2026-12-12)
+
 * @design-axioms/color-ui 0.1.0-alpha.5 (minor)
 
 #### :rocket: Enhancement

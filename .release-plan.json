@@ -8,8 +8,8 @@
     },
     "@design-axioms/color-ui": {
       "impact": "minor",
-      "oldVersion": "0.1.0-alpha.4",
-      "newVersion": "0.1.0-alpha.5",
+      "oldVersion": "0.1.0-alpha.5",
+      "newVersion": "0.1.0-alpha.6",
       "tagName": "alpha",
       "constraints": [
         {
@@ -20,5 +20,5 @@
       "pkgJSONPath": "./packages/ui/package.json"
     }
   },
-  "description": "## Release (2026-12-12)\n\n* @design-axioms/color-ui 0.1.0-alpha.5 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color-ui`\n  * [#36](https://github.com/design-axioms/axiomatic-color/pull/36) Distill @design-axioms/color-ui: split instruments, remove hardcoded colors, and fix review findings ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
+  "description": "## Release (2026-12-12)\n\n* @design-axioms/color-ui 0.1.0-alpha.6 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color-ui`\n  * [#38](https://github.com/design-axioms/axiomatic-color/pull/38) Refine theme popover and Color instruments visual craft ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
 }
