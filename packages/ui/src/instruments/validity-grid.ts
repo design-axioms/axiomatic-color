@@ -117,6 +117,15 @@ export class AxmValidityGrid extends AxmColorInstrument {
 
         <div class="axm-vg-scroll">
           <table class="axm-vg-table">
+            <colgroup>
+              <col span="1" />
+            </colgroup>
+            <colgroup>
+              <col span="4" />
+            </colgroup>
+            <colgroup>
+              <col span="3" />
+            </colgroup>
             <thead>
               <tr>
                 <th scope="col" class="axm-vg-corner">Surface</th>

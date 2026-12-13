@@ -46,31 +46,6 @@
     flex-shrink: 0;
   }
 
-  .axm-token-dot {
-    inline-size: 0.5em;
-    block-size: 0.5em;
-    border-radius: 50%;
-    align-self: center;
-    flex-shrink: 0;
-    background: currentColor;
-  }
-
-  .axm-token-wildcard[data-token-group="surface"] .axm-token-dot {
-    background: oklch(0.56 var(--axm-key-brand-chroma, 0.179) var(--axm-key-brand-hue, 288));
-  }
-
-  .axm-token-wildcard[data-token-group="text"] .axm-token-dot {
-    background: oklch(0.58 var(--axm-key-success-chroma, 0.192) var(--axm-key-success-hue, 149.58));
-  }
-
-  .axm-token-wildcard[data-token-group="hue"] .axm-token-dot {
-    background: oklch(0.62 var(--axm-key-warning-chroma, 0.162) var(--axm-key-warning-hue, 86.05));
-  }
-
-  .axm-token-wildcard[data-token-group="border"] .axm-token-dot {
-    background: oklch(0.56 var(--axm-key-accent-chroma, 0.111) var(--axm-key-accent-hue, 221.7));
-  }
-
   .apca-badge {
     display: inline-flex;
     align-items: center;

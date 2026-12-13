@@ -545,14 +545,13 @@
     );
   }
 
-  .axm-vg-cell-btn:focus-visible {
-    outline: 2px solid var(--color-link, currentColor);
-    outline-offset: -2px;
+  .axm-vg-cell-btn[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 2px currentColor;
   }
 
-  .axm-vg-cell-btn[aria-pressed="true"] {
-    outline: 2px solid currentColor;
-    outline-offset: -2px;
+  .axm-vg-cell-btn:focus-visible {
+    outline: 2px solid var(--color-link, currentColor);
+    outline-offset: 1px;
   }
 
   .axm-vg-swatch {
@@ -640,11 +639,6 @@
     cursor: pointer;
   }
 
-  .axm-pg-swatch:focus-visible {
-    outline: 2px solid var(--color-link, currentColor);
-    outline-offset: 1px;
-  }
-
   .axm-pg-fill {
     position: absolute;
     inset: 0;
@@ -653,8 +647,12 @@
 
   .axm-pg-swatch.is-bg,
   .axm-pg-swatch.is-fg {
-    outline: 2px solid currentColor;
-    outline-offset: 1px;
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
+
+  .axm-pg-swatch:focus-visible {
+    outline: 2px solid var(--color-link, currentColor);
+    outline-offset: 2px;
   }
 
   .axm-pg-valid-dot {
@@ -696,16 +694,26 @@
     border-block-start-style: solid;
   }
 
+  .axm-pg-sample-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
   .axm-pg-sample {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.45rem 0.85rem;
+    justify-content: center;
+    padding: 0.35rem 0.6rem;
     border-width: 1px;
     border-style: solid;
     border-radius: 0.4rem;
     font-size: 0.82rem;
     forced-color-adjust: none;
+  }
+
+  .axm-pg-sample-caption {
+    font-size: 0.82rem;
   }
 
   .axm-pg-sample-aa {

@@ -88,7 +88,7 @@ export function renderTokenPillHtml(displayText: string, tokenHint?: string): st
     return `<span class="axm-token-pill axm-token-border surface-card border-decorative"><span class="axm-token-swatch ${escapeHtml(bareClass)}" aria-hidden="true"></span><code class="text-strong">${label}</code></span>`;
   }
   if (kind === "wildcard" && group) {
-    return `<span class="axm-token-pill axm-token-wildcard surface-card border-decorative" data-token-group="${group}"><span class="axm-token-dot" aria-hidden="true"></span><code class="text-strong">${label}</code></span>`;
+    return `<span class="axm-token-pill axm-token-wildcard surface-card border-decorative" data-token-group="${group}"><code class="text-strong">${label}</code></span>`;
   }
   return `<span class="axm-token-pill surface-workspace border-decorative"><code class="text-strong">${label}</code></span>`;
 }
@@ -146,13 +146,10 @@ export function createTokenPill(displayText: string, tokenHint?: string): HTMLSp
   if (kind === "wildcard" && group) {
     pill.className = "axm-token-pill axm-token-wildcard surface-card border-decorative";
     pill.dataset.tokenGroup = group;
-    const dot = document.createElement("span");
-    dot.className = "axm-token-dot";
-    dot.setAttribute("aria-hidden", "true");
     const code = document.createElement("code");
     code.className = "text-strong";
     code.textContent = displayText;
-    pill.append(dot, code);
+    pill.append(code);
     return pill;
   }
 

@@ -82,6 +82,12 @@ importers:
       '@design-axioms/color':
         specifier: workspace:^
         version: link:../core
+      apca-w3:
+        specifier: ^0.1.9
+        version: 0.1.9
+      culori:
+        specifier: ^4.0.2
+        version: 4.0.2
       lit:
         specifier: ^3.3.3
         version: 3.3.3
