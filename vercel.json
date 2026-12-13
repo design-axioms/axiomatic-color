@@ -1,8 +1,64 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vitepress",
-  "installCommand": "pnpm install --frozen-lockfile --ignore-scripts",
-  "buildCommand": "pnpm build && pnpm docs:build",
-  "outputDirectory": "docs/.vitepress/dist",
-  "cleanUrls": true
+  "framework": null,
+  "installCommand": "true",
+  "buildCommand": "mkdir -p .vercel-redirect-out && printf 'Redirecting to https://axioms.design/color/\\n' > .vercel-redirect-out/index.html",
+  "outputDirectory": ".vercel-redirect-out",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://axioms.design/color/",
+      "permanent": true
+    },
+    {
+      "source": "/why",
+      "destination": "https://axioms.design/why/#color-proof",
+      "permanent": true
+    },
+    {
+      "source": "/why.html",
+      "destination": "https://axioms.design/why/#color-proof",
+      "permanent": true
+    },
+    {
+      "source": "/demo",
+      "destination": "https://axioms.design/color/demo/",
+      "permanent": true
+    },
+    {
+      "source": "/demo/",
+      "destination": "https://axioms.design/color/demo/",
+      "permanent": true
+    },
+    {
+      "source": "/demo.html",
+      "destination": "https://axioms.design/color/demo/",
+      "permanent": true
+    },
+    {
+      "source": "/reference/:slug(accessibility|apca|cli|grid)",
+      "destination": "https://axioms.design/color/reference/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/reference/:slug(accessibility|apca|cli|grid).html",
+      "destination": "https://axioms.design/color/reference/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(getting-started|surfaces|text|borders|atmosphere|composition|preferences|architecture)",
+      "destination": "https://axioms.design/color/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(getting-started|surfaces|text|borders|atmosphere|composition|preferences|architecture).html",
+      "destination": "https://axioms.design/color/:slug.html",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://axioms.design/color/",
+      "permanent": true
+    }
+  ]
 }
