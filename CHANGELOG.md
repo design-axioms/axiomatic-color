@@ -1,5 +1,16 @@
 # Changelog
 
+## Release (2026-12-13)
+
+* @design-axioms/color-ui 0.1.0-alpha.7 (minor)
+
+#### :rocket: Enhancement
+* `@design-axioms/color-ui`
+  * [#40](https://github.com/design-axioms/axiomatic-color/pull/40) Fix color-ui A11y & chromatic APCA, restore native FC radios, and extract ./theme-store ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
 ## Release (2026-12-12)
 
 * @design-axioms/color-ui 0.1.0-alpha.6 (minor)
