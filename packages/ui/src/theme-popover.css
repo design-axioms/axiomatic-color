@@ -243,6 +243,12 @@
     border-width: 2px;
   }
 
+  .theme-hex-error {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
   .theme-modes {
     padding: 0.45rem 0.25rem 0.15rem;
     display: grid;
@@ -314,30 +320,32 @@
     cursor: pointer;
   }
 
-  .theme-regime-choice input[type="radio"] {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
+  @media (forced-colors: none) {
+    .theme-regime-choice input[type="radio"] {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
 
-  .theme-regime-choice:hover,
-  .theme-regime-choice:has(input:focus-visible),
-  .theme-regime-choice:has(input:checked) {
-    background: var(
-      --color-background-secondary,
-      color-mix(in oklch, currentColor 8%, transparent)
-    );
-  }
+    .theme-regime-choice:hover,
+    .theme-regime-choice:has(input:focus-visible),
+    .theme-regime-choice:has(input:checked) {
+      background: var(
+        --color-background-secondary,
+        color-mix(in oklch, currentColor 8%, transparent)
+      );
+    }
 
-  .theme-regime-choice:has(input:checked) {
-    font-weight: 600;
-  }
+    .theme-regime-choice:has(input:checked) {
+      font-weight: 600;
+    }
 
-  .theme-regime-choice:has(input:focus-visible) {
-    outline: 2px solid var(--color-link, currentColor);
-    outline-offset: -2px;
+    .theme-regime-choice:has(input:focus-visible) {
+      outline: 2px solid var(--color-link, currentColor);
+      outline-offset: -2px;
+    }
   }
 
   @media (forced-colors: active) {
@@ -347,14 +355,12 @@
       border-color: GrayText;
     }
 
-    .theme-regime-choice:has(input:checked) {
-      background: Highlight;
-      color: HighlightText;
+    .theme-regime-choice {
+      gap: 0.3rem;
     }
 
     .theme-preset-dot,
-    .theme-channel-dot,
-    .theme-slider-landmark {
+    .theme-channel-dot {
       forced-color-adjust: none;
     }
   }

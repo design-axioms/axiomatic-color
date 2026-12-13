@@ -38,31 +38,33 @@
     cursor: pointer;
   }
 
-  .seg-radio input[type="radio"] {
-    appearance: none;
-    -webkit-appearance: none;
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    border-radius: inherit;
-    cursor: pointer;
-  }
+  @media (forced-colors: none) {
+    .seg-radio input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      border-radius: inherit;
+      cursor: pointer;
+    }
 
-  .seg-radio:hover,
-  .seg-radio:has(input:focus-visible) {
-    background: color-mix(in oklch, currentColor 6%, transparent);
-  }
+    .seg-radio:hover,
+    .seg-radio:has(input:focus-visible) {
+      background: color-mix(in oklch, currentColor 6%, transparent);
+    }
 
-  .seg-radio:has(input:checked) {
-    background: var(--color-background, Canvas);
-    border-color: color-mix(in oklch, currentColor 20%, transparent);
-    font-weight: 600;
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
-  }
+    .seg-radio:has(input:checked) {
+      background: var(--color-background, Canvas);
+      border-color: color-mix(in oklch, currentColor 20%, transparent);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+    }
 
-  .seg-radio input[type="radio"]:focus-visible {
-    outline: 2px solid var(--color-link, currentColor);
-    outline-offset: -2px;
+    .seg-radio input[type="radio"]:focus-visible {
+      outline: 2px solid var(--color-link, currentColor);
+      outline-offset: -2px;
+    }
   }
 
   .sr-only {
@@ -82,10 +84,8 @@
   }
 
   @media (forced-colors: active) {
-    .seg-radio:has(input:checked) {
-      background: Highlight;
-      color: HighlightText;
-      border-color: Highlight;
+    .seg-radio {
+      gap: 0.35rem;
     }
   }
 }

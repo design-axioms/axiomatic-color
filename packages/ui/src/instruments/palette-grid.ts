@@ -1,11 +1,34 @@
 import { html, nothing } from "lit";
-import { DEFAULT_CONFIG, contrastForPair, parseKeyColor } from "@design-axioms/color/browser";
+import { APCAcontrast, sRGBtoY } from "apca-w3";
+import { converter } from "culori";
+import { DEFAULT_CONFIG, parseKeyColor } from "@design-axioms/color/browser";
 import type { ReactiveThemeController } from "../theme-controller.ts";
 import { AxmColorInstrument, litApcaBadge } from "./base.ts";
 
+const toRgb = converter("rgb");
+
+function chromaticApcaLc(
+  fg: { readonly l: number; readonly c: number; readonly h: number },
+  bg: { readonly l: number; readonly c: number; readonly h: number },
+): number {
+  const toByte = (v: number) => Math.max(0, Math.min(255, Math.round(v * 255)));
+  const fgRgb = toRgb({ mode: "oklch", l: fg.l, c: fg.c, h: fg.h });
+  const bgRgb = toRgb({ mode: "oklch", l: bg.l, c: bg.c, h: bg.h });
+  const fgY = sRGBtoY([toByte(fgRgb?.r ?? 0), toByte(fgRgb?.g ?? 0), toByte(fgRgb?.b ?? 0)]);
+  const bgY = sRGBtoY([toByte(bgRgb?.r ?? 0), toByte(bgRgb?.g ?? 0), toByte(bgRgb?.b ?? 0)]);
+  return Math.abs(Number(APCAcontrast(fgY, bgY)));
+}
+
+interface PaletteStep {
+  readonly l: number;
+  readonly c: number;
+  readonly h: number;
+  readonly css: string;
+}
+
 interface PaletteRow {
   readonly name: string;
-  readonly steps: ReadonlyArray<{ readonly l: number; readonly css: string }>;
+  readonly steps: readonly PaletteStep[];
 }
 
 /**
@@ -30,10 +53,11 @@ export class AxmPaletteGrid extends AxmColorInstrument {
       const hex = keyColors[key];
       return (hex ? parseKeyColor(hex) : null) ?? { hue: 0, chroma: 0 };
     };
-    const makeSteps = (hue: number, chroma: number) =>
+    const makeSteps = (hue: number, chroma: number): PaletteStep[] =>
       lightnesses.map((l) => {
         const taper = 1 - Math.abs(2 * l - 1);
-        return { l, css: `oklch(${l.toFixed(3)} ${(chroma * taper).toFixed(3)} ${hue})` };
+        const c = chroma * taper;
+        return { l, c, h: hue, css: `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${hue})` };
       });
 
     const brand = parse("brand");
@@ -62,8 +86,8 @@ export class AxmPaletteGrid extends AxmColorInstrument {
       rows[this.#fg.row]?.steps[Math.min(this.#fg.step, maxStep)] ?? rows[0]!.steps[maxStep]!;
     const bgName = `${rows[this.#bg.row]?.name ?? "Gray"} ${this.#bg.step + 1}`;
     const fgName = `${rows[this.#fg.row]?.name ?? "Gray"} ${this.#fg.step + 1}`;
-    const lc = Math.round(contrastForPair(fgStep.l, bgStep.l));
-    const status = lc >= 90 ? "met" : lc >= 75 ? "close" : "unmet";
+    const lc = Math.round(chromaticApcaLc(fgStep, bgStep));
+    const status = lc >= 95 ? "met" : lc >= 75 ? "close" : "unmet";
     const verdict =
       lc >= 95
         ? "Body text contrast met (Lc >= 95)"
@@ -114,7 +138,7 @@ export class AxmPaletteGrid extends AxmColorInstrument {
                   ${row.steps.map((step, stepIdx) => {
                     const isBg = this.#bg.row === rowIdx && this.#bg.step === stepIdx;
                     const isFg = this.#fg.row === rowIdx && this.#fg.step === stepIdx;
-                    const pairLc = Math.round(contrastForPair(step.l, bgStep.l));
+                    const pairLc = Math.round(chromaticApcaLc(step, bgStep));
                     const isValidFg = this.#pickTarget === "fg" && pairLc >= 75;
                     const active = this.#pickTarget === "bg" ? isBg : isFg;
                     return html`
@@ -158,17 +182,15 @@ export class AxmPaletteGrid extends AxmColorInstrument {
           )}
         </div>
 
-        <div
-          class="axm-pg-verdict surface-workspace border-decorative"
-          role="status"
-          aria-live="polite"
-        >
-          <div
-            class="axm-pg-sample border-decorative"
-            style=${`background: ${bgStep.css}; color: ${fgStep.css}`}
-          >
-            <span class="axm-pg-sample-aa">Aa</span>
-            <span>${fgName} on ${bgName}</span>
+        <div class="axm-pg-verdict surface-workspace border-decorative" role="status">
+          <div class="axm-pg-sample-wrap">
+            <span
+              class="axm-pg-sample border-decorative"
+              style=${`background: ${bgStep.css}; color: ${fgStep.css}`}
+            >
+              <span class="axm-pg-sample-aa">Aa</span>
+            </span>
+            <span class="text-high axm-pg-sample-caption">${fgName} on ${bgName}</span>
           </div>
           <div class="axm-pg-summary">
             ${litApcaBadge(lc, { target: 95, status })}

@@ -196,8 +196,7 @@ export class AxmThemePopover extends LitElement {
     const ctrl = this.controller;
     const local = this.#channels[role];
     local.editingHex = false;
-    local.hexInvalid = false;
-    if (ctrl) {
+    if (!local.hexInvalid && ctrl) {
       const st = ctrl.getState();
       local.hexDraft = (role === "brand" ? st.brandHex : st.accentHex).toLowerCase();
     }
@@ -232,6 +231,7 @@ export class AxmThemePopover extends LitElement {
     const hueId = `site-${role}-hue`;
     const chromaId = `site-${role}-chroma`;
     const hexId = `site-${role}-hex-input`;
+    const hexErrorId = `site-${role}-hex-error`;
 
     return html`
       <details
@@ -247,7 +247,12 @@ export class AxmThemePopover extends LitElement {
             style=${`background: ${dotBg}`}
           ></span>
           <span class="theme-channel-name">${title}</span>
-          <span class="mono text-subtle theme-channel-hex" id=${`site-${role}-hex`}>${hex}</span>
+          <span
+            class="mono text-subtle theme-channel-hex"
+            id=${`site-${role}-hex`}
+            aria-hidden="true"
+            >${hex}</span
+          >
           <span class="theme-channel-chevron text-subtle" aria-hidden="true"></span>
         </summary>
         <div class="theme-channel-body">
@@ -347,6 +352,7 @@ export class AxmThemePopover extends LitElement {
               .value=${local.hexDraft}
               aria-label=${`${title} hex`}
               aria-invalid=${local.hexInvalid ? "true" : "false"}
+              aria-describedby=${local.hexInvalid ? hexErrorId : ""}
               spellcheck="false"
               autocomplete="off"
               @focus=${() => this.#onHexFocus(role)}
@@ -354,6 +360,11 @@ export class AxmThemePopover extends LitElement {
               @blur=${() => this.#onHexBlur(role)}
             />
           </div>
+          ${local.hexInvalid
+            ? html`<p id=${hexErrorId} class="theme-hex-error hue-error text-strong" role="alert">
+                Enter a valid hex color such as #22c55e.
+              </p>`
+            : null}
         </div>
       </details>
     `;
@@ -366,9 +377,7 @@ export class AxmThemePopover extends LitElement {
 
     return html`
       <div class="axm-env-controls" id="axm-environment-controls">
-        <p id="site-theme-reset-status" class="sr-only" role="status" aria-live="polite">
-          ${this.#resetStatus}
-        </p>
+        <p id="site-theme-reset-status" class="sr-only" role="status">${this.#resetStatus}</p>
         <datalist id="site-hue-landmarks">
           ${HUE_LANDMARKS.map(
             (item) => html`<option value=${String(item.hue)} label=${item.label}></option>`,

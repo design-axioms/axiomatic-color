@@ -55,7 +55,7 @@ describe("@design-axioms/color-ui/tokens", () => {
 
     const wildcard = renderTokenPillHtml(".surface-*");
     expect(wildcard).toContain('data-token-group="surface"');
-    expect(wildcard).toContain('<span class="axm-token-dot" aria-hidden="true"></span>');
+    expect(wildcard).not.toContain("axm-token-dot");
   });
 
   it("computes APCA badge status and renders static Light-DOM badges", () => {
