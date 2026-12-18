@@ -1,5 +1,21 @@
 # Changelog
 
+## Release (2026-12-18)
+
+* @design-axioms/color-cli 0.1.0-alpha.4 (patch)
+* @design-axioms/color 0.1.0-alpha.4 (major)
+* @design-axioms/color-ui 0.1.0-alpha.8 (patch)
+
+#### :boom: Breaking Change
+* `@design-axioms/color`
+  * [#44](https://github.com/design-axioms/axiomatic-color/pull/44) Remove deprecated ColorSlider custom element ([@wycats](https://github.com/wycats))
+
+#### :house: Internal
+* [#42](https://github.com/design-axioms/axiomatic-color/pull/42) Cut over color.axioms.design to 308 redirects and retire VitePress / Vue 3 ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
 ## Release (2026-12-13)
 
 * @design-axioms/color-ui 0.1.0-alpha.7 (minor)
