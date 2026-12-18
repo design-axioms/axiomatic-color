@@ -225,5 +225,3 @@ Per-component styles, such as host layout and icon sizing, use separate small `C
 ## 14. Light-DOM slider CSS
 
 `@design-axioms/color/slider.css` styles native light-DOM `<input type="range" class="axm-color-slider">` controls with OKLCH hue or chroma gradient tracks and a colored thumb driven by `--hue` and `--chroma` (falling back to `--axm-hue` and `--axm-chroma`). Because the control stays in the light DOM, native `<label for="...">`, form participation, standard `input`/`change` events, progressive enhancement without JavaScript, and native OS rendering under `@media (forced-colors: active)` all work automatically.
-
-The legacy `<color-slider>` shadow-DOM custom element (`ColorSlider` / `registerColorSlider`) is deprecated in favor of `.axm-color-slider`.
