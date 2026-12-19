@@ -1,5 +1,18 @@
 # Changelog
 
+## Release (2026-12-19)
+
+* @design-axioms/color-cli 0.1.0-alpha.5 (minor)
+* @design-axioms/color 0.1.0-alpha.5 (minor)
+* @design-axioms/color-ui 0.1.0-alpha.9 (minor)
+
+#### :rocket: Enhancement
+* `@design-axioms/color-cli`, `@design-axioms/color`, `@design-axioms/color-ui`
+  * [#45](https://github.com/design-axioms/axiomatic-color/pull/45) Add Forced-Colors borders for inverted surfaces, fix dark-mode spotlight flipping, and decouple color-ui ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
 ## Release (2026-12-18)
 
 * @design-axioms/color-cli 0.1.0-alpha.4 (patch)
