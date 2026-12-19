@@ -58,11 +58,21 @@ interface ThemeBuilderOptions {
   invertedSelector?: string;
 }
 
+const DEFAULT_INVERTED_SELECTOR = '.surface-spotlight, [class*="surface-spotlight-"]';
+
+function isSpotlightSubsurface(el: Element): boolean {
+  for (const cls of el.classList) {
+    if (cls.startsWith("surface-spotlight-")) return true;
+  }
+  return false;
+}
+
 export function createThemeBuilder(options?: ThemeBuilderOptions): {
   destroy(): void;
 } {
   const root = options?.root ?? document.documentElement;
-  const selector = options?.invertedSelector ?? ".surface-spotlight";
+  const usesDefaultSelector = options?.invertedSelector === undefined;
+  const selector = options?.invertedSelector ?? DEFAULT_INVERTED_SELECTOR;
   const darkQuery =
     typeof window !== "undefined" && typeof window.matchMedia === "function"
       ? window.matchMedia("(prefers-color-scheme: dark)")
@@ -70,22 +80,33 @@ export function createThemeBuilder(options?: ThemeBuilderOptions): {
 
   function update(): void {
     const style = (root as HTMLElement).style.colorScheme;
-    const computed = style || getComputedStyle(root).colorScheme;
+    const dataTheme = (root as HTMLElement).dataset?.theme?.trim().toLowerCase();
+    const explicitDataTheme = dataTheme === "dark" || dataTheme === "light" ? dataTheme : "";
+    const computed = style || explicitDataTheme || getComputedStyle(root).colorScheme;
     const rootIsDark = resolveRootIsDark(computed, darkQuery?.matches ?? false);
 
     const elements = root.querySelectorAll(selector);
     for (const el of elements) {
-      // Count inverted ancestors to handle nesting
-      let depth = 0;
+      // Count inverted region ancestors to handle nesting. Co-polar spotlight
+      // subsurfaces (e.g. `.surface-spotlight-card` inside `.surface-spotlight`)
+      // belong to the same inverted region and match its scheme rather than
+      // double-flipping back to the page polarity.
+      let regionAncestors = 0;
       let parent = el.parentElement;
       while (parent && parent !== root) {
-        if (parent.matches(selector)) depth++;
+        if (parent.matches(selector) && !(usesDefaultSelector && isSpotlightSubsurface(parent))) {
+          regionAncestors++;
+        }
         parent = parent.parentElement;
       }
+      const depth =
+        usesDefaultSelector && isSpotlightSubsurface(el)
+          ? Math.max(0, regionAncestors - 1)
+          : regionAncestors;
       // Even depth = direct child of root context → flip from root
-      // Odd depth = nested inside another inverted → same as root
+      // Odd depth = nested inside another inverted region → same as root
       const shouldFlip = depth % 2 === 0;
-      const scheme = shouldFlip !== rootIsDark ? "dark" : "light";
+      const scheme = shouldFlip === rootIsDark ? "light" : "dark";
       (el as HTMLElement).style.colorScheme = scheme;
     }
   }
@@ -93,12 +114,12 @@ export function createThemeBuilder(options?: ThemeBuilderOptions): {
   // Initial pass
   update();
 
-  // Watch root style/class changes (mode toggle).
-  // VitePress toggles `.dark` class; others set inline color-scheme.
+  // Watch root style/class/data-theme changes (mode toggle).
+  // Hosts toggle `data-theme`, `.dark` class, or inline `color-scheme`.
   const styleObserver = new MutationObserver(update);
   styleObserver.observe(root, {
     attributes: true,
-    attributeFilter: ["style", "class"],
+    attributeFilter: ["style", "class", "data-theme"],
   });
 
   // Watch subtree for dynamically added inverted elements
