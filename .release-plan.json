@@ -1,11 +1,15 @@
 {
   "solution": {
     "@design-axioms/color-cli": {
-      "impact": "patch",
-      "oldVersion": "0.1.0-alpha.3",
-      "newVersion": "0.1.0-alpha.4",
+      "impact": "minor",
+      "oldVersion": "0.1.0-alpha.4",
+      "newVersion": "0.1.0-alpha.5",
       "tagName": "alpha",
       "constraints": [
+        {
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
+        },
         {
           "impact": "patch",
           "reason": "Has dependency `workspace:*` on @design-axioms/color"
@@ -14,31 +18,31 @@
       "pkgJSONPath": "./packages/cli/package.json"
     },
     "@design-axioms/color": {
-      "impact": "major",
-      "oldVersion": "0.1.0-alpha.3",
-      "newVersion": "0.1.0-alpha.4",
+      "impact": "minor",
+      "oldVersion": "0.1.0-alpha.4",
+      "newVersion": "0.1.0-alpha.5",
       "tagName": "alpha",
       "constraints": [
         {
-          "impact": "major",
-          "reason": "Appears in changelog section :boom: Breaking Change"
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
         }
       ],
       "pkgJSONPath": "./packages/core/package.json"
     },
     "@design-axioms/color-ui": {
-      "impact": "patch",
-      "oldVersion": "0.1.0-alpha.7",
-      "newVersion": "0.1.0-alpha.8",
+      "impact": "minor",
+      "oldVersion": "0.1.0-alpha.8",
+      "newVersion": "0.1.0-alpha.9",
       "tagName": "alpha",
       "constraints": [
         {
-          "impact": "patch",
-          "reason": "Has dependency `workspace:^` on @design-axioms/color"
+          "impact": "minor",
+          "reason": "Appears in changelog section :rocket: Enhancement"
         }
       ],
       "pkgJSONPath": "./packages/ui/package.json"
     }
   },
-  "description": "## Release (2026-12-18)\n\n* @design-axioms/color-cli 0.1.0-alpha.4 (patch)\n* @design-axioms/color 0.1.0-alpha.4 (major)\n* @design-axioms/color-ui 0.1.0-alpha.8 (patch)\n\n#### :boom: Breaking Change\n* `@design-axioms/color`\n  * [#44](https://github.com/design-axioms/axiomatic-color/pull/44) Remove deprecated ColorSlider custom element ([@wycats](https://github.com/wycats))\n\n#### :house: Internal\n* [#42](https://github.com/design-axioms/axiomatic-color/pull/42) Cut over color.axioms.design to 308 redirects and retire VitePress / Vue 3 ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
+  "description": "## Release (2026-12-19)\n\n* @design-axioms/color-cli 0.1.0-alpha.5 (minor)\n* @design-axioms/color 0.1.0-alpha.5 (minor)\n* @design-axioms/color-ui 0.1.0-alpha.9 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color-cli`, `@design-axioms/color`, `@design-axioms/color-ui`\n  * [#45](https://github.com/design-axioms/axiomatic-color/pull/45) Add Forced-Colors borders for inverted surfaces, fix dark-mode spotlight flipping, and decouple color-ui ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
 }
