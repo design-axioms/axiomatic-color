@@ -17,22 +17,26 @@ import {
   DEFAULT_ACCENT,
   DEFAULT_BRAND,
   NEUTRAL_HEX,
+  createThemeStore,
   getThemeStore,
   type AccessibilityRegime,
   type ColorSchemeChoice,
   type ThemeState,
   type ThemeStore,
+  type ThemeStoreOptions,
 } from "./theme-store.ts";
 
 export {
   DEFAULT_ACCENT,
   DEFAULT_BRAND,
   NEUTRAL_HEX,
+  createThemeStore,
   getThemeStore,
   type AccessibilityRegime,
   type ColorSchemeChoice,
   type ThemeState,
   type ThemeStore,
+  type ThemeStoreOptions,
 };
 
 export interface ReactiveThemeController extends ThemeStore {
@@ -47,6 +51,8 @@ export interface ReactiveThemeControllerOptions {
   readonly layer?: boolean | string;
   /** Root selector for the adopted stylesheet (default: `":root"`). */
   readonly selector?: string;
+  /** Options forwarded when initializing the underlying `ThemeStore`. */
+  readonly storeOptions?: ThemeStoreOptions;
 }
 
 declare global {
@@ -85,7 +91,7 @@ export function initReactiveThemeController(
     return window.__axmReactiveThemeController;
   }
 
-  const store = getThemeStore();
+  const store = getThemeStore(options?.storeOptions);
   const initial = store.getState();
   const reactive = createReactiveTheme(
     buildLayeredConfig(initial.brandHex, initial.accentHex, options),

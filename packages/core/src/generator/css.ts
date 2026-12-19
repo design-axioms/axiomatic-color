@@ -124,13 +124,16 @@ function resolveDistinction(
 
 /**
  * Under real OS `forced-colors: active`, browsers strip `box-shadow` to
- * `none`. Surfaces that rely on the default `"inset"` distinction mechanism
- * therefore lose their Tier 1 boundary unless replaced with a real `border`.
+ * `none` and strip background polarity inversion (mapping both page and
+ * inverted surfaces to `Canvas`). Surfaces that rely on `"inset"` distinction
+ * or polarity inversion therefore lose their boundary unless given a real
+ * `1px` `border`.
  */
 function resolveForcedColorsDistinction(
   slug: string,
   needs: boolean,
   role: SurfaceRole | undefined,
+  isInverted: boolean,
   config: DistinctionConfig | undefined,
   prefix: string,
 ): string[] {
@@ -139,8 +142,14 @@ function resolveForcedColorsDistinction(
   const token: DistinctionToken = config?.token ?? "decorative";
 
   if (override === false || typeof override === "string") return [];
-  if (override !== true && !needs) return [];
-  if (mechanism !== "inset") return [];
+  if (mechanism === "none") return [];
+
+  if (!isInverted) {
+    if (override !== true && !needs) return [];
+    if (mechanism !== "inset") return [];
+  } else if (mechanism === "border" && (override === true || needs)) {
+    return [];
+  }
 
   const borderToken = role === "interactive" && !config?.token ? "interactive" : token;
   const fallback = role === "interactive" ? "ButtonBorder" : "CanvasText";
@@ -697,6 +706,7 @@ function forcedColorsBody(
   slug: string,
   role: SurfaceRole | undefined,
   needsDistinction: boolean,
+  isInverted: boolean,
   distinction: DistinctionConfig | undefined,
   prefix: string,
   indent: string,
@@ -721,12 +731,14 @@ function forcedColorsBody(
   body.push(`${indent}--${prefix}-border-interactive: ${borderPrimary};`);
   body.push(`${indent}--${prefix}-border-critical: CanvasText;`);
 
-  // Replace box-shadow inset distinction with a real 1px border, because
+  // Replace box-shadow inset distinction (and polarity inversion, which
+  // forced-colors collapses onto Canvas) with a real 1px border, because
   // real UA forced-colors strips box-shadow to none.
   const fcDistinction = resolveForcedColorsDistinction(
     slug,
     needsDistinction,
     role,
+    isInverted,
     distinction,
     prefix,
   );
@@ -791,6 +803,7 @@ function generateForcedColors(
         slug,
         light.role,
         surfaceNeedsDistinction(light, dark),
+        light.polarity === "inverted",
         distinction,
         prefix,
         "    ",
@@ -849,13 +862,15 @@ function generateForcedColorsSimulation(
     if (light.role === "alert") alertSlugs.push(slug);
     const needs = surfaceNeedsDistinction(light, dark);
 
+    const isInverted = light.polarity === "inverted";
+
     lines.push(`:where(.${simClass}) .surface-${slug}, .surface-${slug}:where(.${simClass}) {`);
-    lines.push(...forcedColorsBody(slug, light.role, needs, distinction, prefix, "  "));
+    lines.push(...forcedColorsBody(slug, light.role, needs, isInverted, distinction, prefix, "  "));
     lines.push("}");
 
     hostContextLines.push(`  :host-context(.${simClass}) .surface-${slug} {`);
     hostContextLines.push(
-      ...forcedColorsBody(slug, light.role, needs, distinction, prefix, "    "),
+      ...forcedColorsBody(slug, light.role, needs, isInverted, distinction, prefix, "    "),
     );
     hostContextLines.push("  }");
   }

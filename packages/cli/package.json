@@ -12,7 +12,7 @@
     "design-system",
     "oklch"
   ],
-  "homepage": "https://color.axioms.design/reference/cli",
+  "homepage": "https://axioms.design/color/",
   "bugs": {
     "url": "https://github.com/design-axioms/axiomatic-color/issues"
   },
@@ -31,7 +31,8 @@
   ],
   "type": "module",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "tag": "alpha"
   },
   "scripts": {
     "build": "tsc --build",

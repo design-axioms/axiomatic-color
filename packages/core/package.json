@@ -13,7 +13,7 @@
     "light-dark",
     "oklch"
   ],
-  "homepage": "https://color.axioms.design",
+  "homepage": "https://axioms.design/color/",
   "bugs": {
     "url": "https://github.com/design-axioms/axiomatic-color/issues"
   },
@@ -50,7 +50,8 @@
     }
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "tag": "alpha"
   },
   "scripts": {
     "build": "tsc --build && node -e \"import('node:fs').then((fs) => fs.copyFileSync('src/slider.css', 'dist/slider.css'))\"",
