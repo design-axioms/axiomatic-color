@@ -51,7 +51,7 @@
   },
   "publishConfig": {
     "access": "public",
-    "tag": "alpha"
+    "tag": "beta"
   },
   "scripts": {
     "build": "tsc --build && node -e \"import('node:fs').then((fs) => fs.copyFileSync('src/slider.css', 'dist/slider.css'))\"",
@@ -74,7 +74,7 @@
       "minor": "prerelease",
       "patch": "prerelease"
     },
-    "semverIncrementTag": "alpha",
-    "publishTag": "alpha"
+    "semverIncrementTag": "beta",
+    "publishTag": "beta"
   }
 }

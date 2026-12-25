@@ -78,7 +78,7 @@
   },
   "publishConfig": {
     "access": "public",
-    "tag": "alpha"
+    "tag": "beta"
   },
   "scripts": {
     "build": "tsc --build && node -e \"import('node:fs').then((fs) => { for (const f of ['controls.css', 'tokens.css', 'theme-popover.css', 'instruments.css']) fs.copyFileSync('src/' + f, 'dist/' + f); })\"",
@@ -103,7 +103,7 @@
       "minor": "prerelease",
       "patch": "prerelease"
     },
-    "semverIncrementTag": "alpha",
-    "publishTag": "alpha"
+    "semverIncrementTag": "beta",
+    "publishTag": "beta"
   }
 }
