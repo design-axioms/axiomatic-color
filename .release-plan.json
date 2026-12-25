@@ -2,9 +2,9 @@
   "solution": {
     "@design-axioms/color-cli": {
       "impact": "minor",
-      "oldVersion": "0.1.0-alpha.4",
-      "newVersion": "0.1.0-alpha.5",
-      "tagName": "alpha",
+      "oldVersion": "0.1.0-alpha.5",
+      "newVersion": "0.1.0-beta.0",
+      "tagName": "beta",
       "constraints": [
         {
           "impact": "minor",
@@ -19,9 +19,9 @@
     },
     "@design-axioms/color": {
       "impact": "minor",
-      "oldVersion": "0.1.0-alpha.4",
-      "newVersion": "0.1.0-alpha.5",
-      "tagName": "alpha",
+      "oldVersion": "0.1.0-alpha.5",
+      "newVersion": "0.1.0-beta.0",
+      "tagName": "beta",
       "constraints": [
         {
           "impact": "minor",
@@ -32,9 +32,9 @@
     },
     "@design-axioms/color-ui": {
       "impact": "minor",
-      "oldVersion": "0.1.0-alpha.8",
-      "newVersion": "0.1.0-alpha.9",
-      "tagName": "alpha",
+      "oldVersion": "0.1.0-alpha.9",
+      "newVersion": "0.1.0-beta.0",
+      "tagName": "beta",
       "constraints": [
         {
           "impact": "minor",
@@ -44,5 +44,5 @@
       "pkgJSONPath": "./packages/ui/package.json"
     }
   },
-  "description": "## Release (2026-12-19)\n\n* @design-axioms/color-cli 0.1.0-alpha.5 (minor)\n* @design-axioms/color 0.1.0-alpha.5 (minor)\n* @design-axioms/color-ui 0.1.0-alpha.9 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color-cli`, `@design-axioms/color`, `@design-axioms/color-ui`\n  * [#45](https://github.com/design-axioms/axiomatic-color/pull/45) Add Forced-Colors borders for inverted surfaces, fix dark-mode spotlight flipping, and decouple color-ui ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
+  "description": "## Release (2026-12-25)\n\n* @design-axioms/color-cli 0.1.0-beta.0 (minor)\n* @design-axioms/color 0.1.0-beta.0 (minor)\n* @design-axioms/color-ui 0.1.0-beta.0 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color-cli`, `@design-axioms/color`, `@design-axioms/color-ui`\n  * [#47](https://github.com/design-axioms/axiomatic-color/pull/47) chore: switch release channel to beta (0.1.0-beta.0) ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
 }
