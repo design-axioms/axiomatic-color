@@ -1,5 +1,18 @@
 # Changelog
 
+## Release (2026-12-25)
+
+* @design-axioms/color-cli 0.1.0-beta.0 (minor)
+* @design-axioms/color 0.1.0-beta.0 (minor)
+* @design-axioms/color-ui 0.1.0-beta.0 (minor)
+
+#### :rocket: Enhancement
+* `@design-axioms/color-cli`, `@design-axioms/color`, `@design-axioms/color-ui`
+  * [#47](https://github.com/design-axioms/axiomatic-color/pull/47) chore: switch release channel to beta (0.1.0-beta.0) ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
 ## Release (2026-12-19)
 
 * @design-axioms/color-cli 0.1.0-alpha.5 (minor)
