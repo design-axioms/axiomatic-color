@@ -1,14 +1,14 @@
 # Getting Started
 
-::: info Alpha pre-release
-Axiomatic Color v2 (`@design-axioms/color` and `@design-axioms/color-cli`) is published on npm under the `alpha` dist-tag while the v2 API settles (Node 24+). You can also explore it live in the browser via the [interactive demo](/demo).
+::: info Beta pre-release
+Axiomatic Color v2 (`@design-axioms/color` and `@design-axioms/color-cli`) is published on npm under the `beta` dist-tag (Node 24+). You can also explore it live in the browser via the [interactive demo](/demo).
 :::
 
 ## Installation
 
 ```bash
-pnpm add @design-axioms/color@alpha
-pnpm add -D @design-axioms/color-cli@alpha
+pnpm add @design-axioms/color@beta
+pnpm add -D @design-axioms/color-cli@beta
 ```
 
 _(Contributors working inside a clone of [`design-axioms/axiomatic-color`](https://github.com/design-axioms/axiomatic-color) can run the CLI from source with `pnpm cli <command>`.)_
@@ -36,7 +36,7 @@ const css = generateCSS(output, {
 
 ## CLI
 
-With `@design-axioms/color-cli` installed, invoke `axiomatic` via your package manager (or `pnpm dlx @design-axioms/color-cli@alpha`):
+With `@design-axioms/color-cli` installed, invoke `axiomatic` via your package manager (or `pnpm dlx @design-axioms/color-cli@beta`):
 
 ```bash
 # Generate CSS to stdout

@@ -18,11 +18,11 @@ Axiomatic Color eliminates the conflict between aesthetics and accessibility by 
 
 ## Quick Start
 
-> **Alpha pre-release**: `@design-axioms/color` and `@design-axioms/color-cli` are published under the `alpha` dist-tag while the v2 API settles (Node 24+).
+> **Beta pre-release**: `@design-axioms/color` and `@design-axioms/color-cli` are published under the `beta` dist-tag (Node 24+).
 
 ```bash
-pnpm add @design-axioms/color@alpha
-pnpm add -D @design-axioms/color-cli@alpha
+pnpm add @design-axioms/color@beta
+pnpm add -D @design-axioms/color-cli@beta
 ```
 
 ```typescript
