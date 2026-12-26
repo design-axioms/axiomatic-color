@@ -1,5 +1,15 @@
 # Changelog
 
+## Release (2026-12-26)
+
+
+
+#### :memo: Documentation
+* [#49](https://github.com/design-axioms/axiomatic-color/pull/49) docs: update install instructions from @alpha to @beta ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
 ## Release (2026-12-25)
 
 * @design-axioms/color-cli 0.1.0-beta.0 (minor)

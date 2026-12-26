@@ -1,48 +1,14 @@
 {
   "solution": {
     "@design-axioms/color-cli": {
-      "impact": "minor",
-      "oldVersion": "0.1.0-alpha.5",
-      "newVersion": "0.1.0-beta.0",
-      "tagName": "beta",
-      "constraints": [
-        {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
-        },
-        {
-          "impact": "patch",
-          "reason": "Has dependency `workspace:*` on @design-axioms/color"
-        }
-      ],
-      "pkgJSONPath": "./packages/cli/package.json"
+      "oldVersion": "0.1.0-beta.0"
     },
     "@design-axioms/color": {
-      "impact": "minor",
-      "oldVersion": "0.1.0-alpha.5",
-      "newVersion": "0.1.0-beta.0",
-      "tagName": "beta",
-      "constraints": [
-        {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
-        }
-      ],
-      "pkgJSONPath": "./packages/core/package.json"
+      "oldVersion": "0.1.0-beta.0"
     },
     "@design-axioms/color-ui": {
-      "impact": "minor",
-      "oldVersion": "0.1.0-alpha.9",
-      "newVersion": "0.1.0-beta.0",
-      "tagName": "beta",
-      "constraints": [
-        {
-          "impact": "minor",
-          "reason": "Appears in changelog section :rocket: Enhancement"
-        }
-      ],
-      "pkgJSONPath": "./packages/ui/package.json"
+      "oldVersion": "0.1.0-beta.0"
     }
   },
-  "description": "## Release (2026-12-25)\n\n* @design-axioms/color-cli 0.1.0-beta.0 (minor)\n* @design-axioms/color 0.1.0-beta.0 (minor)\n* @design-axioms/color-ui 0.1.0-beta.0 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color-cli`, `@design-axioms/color`, `@design-axioms/color-ui`\n  * [#47](https://github.com/design-axioms/axiomatic-color/pull/47) chore: switch release channel to beta (0.1.0-beta.0) ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
+  "description": "## Release (2026-12-26)\n\n\n\n#### :memo: Documentation\n* [#49](https://github.com/design-axioms/axiomatic-color/pull/49) docs: update install instructions from @alpha to @beta ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
 }
