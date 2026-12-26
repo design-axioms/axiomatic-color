@@ -3,7 +3,7 @@
 The `@design-axioms/color-cli` package provides the `axiomatic` binary:
 
 ```bash
-pnpm add -D @design-axioms/color-cli@alpha
+pnpm add -D @design-axioms/color-cli@beta
 ```
 
 Invoke it with `pnpm exec axiomatic <command>` (or `pnpm cli <command>` inside a local clone of `design-axioms/axiomatic-color`).
