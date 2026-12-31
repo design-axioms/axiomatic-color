@@ -268,14 +268,12 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
 }
 
 .state-current:where([aria-current="page"], [aria-current="location"], [aria-current="step"], [aria-current="true"]) {
-  color: var(--axm-text-high);
   font-weight: 650;
   border-inline-start: 3px solid var(--axm-focus, currentColor);
 }
 
 .state-invalid:where(:user-invalid, [aria-invalid="true"]) {
   border: 2px solid var(--axm-invalid, var(--axm-border-critical, currentColor));
-  color: var(--axm-text-high);
 }
 
 .state-disabled:where(:disabled, [aria-disabled="true"]) {
@@ -317,14 +315,14 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: light-dark(oklch(0.9264 calc(var(--axm-chroma) * (1 - abs(2 * 0.9264 - 1))) var(--axm-hue)), oklch(0.3886 calc(var(--axm-chroma) * (1 - abs(2 * 0.3886 - 1))) var(--axm-hue)));
     --axm-border-interactive: light-dark(oklch(0.8187 calc(var(--axm-chroma) * (1 - abs(2 * 0.8187 - 1))) var(--axm-hue)), oklch(0.5642 calc(var(--axm-chroma) * (1 - abs(2 * 0.5642 - 1))) var(--axm-hue)));
     --axm-border-critical: light-dark(oklch(0.4837 calc(var(--axm-chroma) * (1 - abs(2 * 0.4837 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
-    --axm-focus: light-dark(oklch(0.3961 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3961 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9174 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-accent-hue, 221.7231)));
-    --axm-arrival: light-dark(oklch(0.3961 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3961 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9174 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-brand-hue, 288.0332)));
+    --axm-focus: light-dark(oklch(0.3960 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3960 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9174 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-accent-hue, 221.7231)));
+    --axm-arrival: light-dark(oklch(0.3960 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3960 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9174 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-brand-hue, 288.0332)));
     --axm-selection-surface: light-dark(oklch(0.9600 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9600 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.0800 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.0800 - 1))) var(--axm-key-accent-hue, 221.7231)));
     --axm-selection-text: var(--axm-text-high);
     --axm-selection-border: var(--axm-focus);
-    --axm-positive: light-dark(oklch(0.3961 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3961 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9174 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-success-hue, 149.5793)));
-    --axm-negative: light-dark(oklch(0.3961 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3961 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9174 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-error-hue, 25.3313)));
-    --axm-warning: light-dark(oklch(0.3961 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3961 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9174 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-warning-hue, 86.0468)));
+    --axm-positive: light-dark(oklch(0.3960 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3960 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9174 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-success-hue, 149.5793)));
+    --axm-negative: light-dark(oklch(0.3960 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3960 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9174 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-error-hue, 25.3313)));
+    --axm-warning: light-dark(oklch(0.3960 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3960 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9174 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-warning-hue, 86.0468)));
     --axm-invalid: var(--axm-negative);
   }
   .surface-workspace {
@@ -336,14 +334,14 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: light-dark(oklch(0.9173 calc(var(--axm-chroma) * (1 - abs(2 * 0.9173 - 1))) var(--axm-hue)), oklch(0.3886 calc(var(--axm-chroma) * (1 - abs(2 * 0.3886 - 1))) var(--axm-hue)));
     --axm-border-interactive: light-dark(oklch(0.8093 calc(var(--axm-chroma) * (1 - abs(2 * 0.8093 - 1))) var(--axm-hue)), oklch(0.5642 calc(var(--axm-chroma) * (1 - abs(2 * 0.5642 - 1))) var(--axm-hue)));
     --axm-border-critical: light-dark(oklch(0.4693 calc(var(--axm-chroma) * (1 - abs(2 * 0.4693 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
-    --axm-focus: light-dark(oklch(0.3772 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3772 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9174 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-accent-hue, 221.7231)));
-    --axm-arrival: light-dark(oklch(0.3772 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3772 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9174 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-brand-hue, 288.0332)));
+    --axm-focus: light-dark(oklch(0.3771 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3771 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9174 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-accent-hue, 221.7231)));
+    --axm-arrival: light-dark(oklch(0.3771 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3771 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9174 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-brand-hue, 288.0332)));
     --axm-selection-surface: light-dark(oklch(0.9520 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9520 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.1000 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.1000 - 1))) var(--axm-key-accent-hue, 221.7231)));
     --axm-selection-text: var(--axm-text-high);
     --axm-selection-border: var(--axm-focus);
-    --axm-positive: light-dark(oklch(0.3772 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3772 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9174 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-success-hue, 149.5793)));
-    --axm-negative: light-dark(oklch(0.3772 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3772 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9174 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-error-hue, 25.3313)));
-    --axm-warning: light-dark(oklch(0.3772 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3772 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9174 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-warning-hue, 86.0468)));
+    --axm-positive: light-dark(oklch(0.3771 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3771 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9174 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-success-hue, 149.5793)));
+    --axm-negative: light-dark(oklch(0.3771 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3771 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9174 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-error-hue, 25.3313)));
+    --axm-warning: light-dark(oklch(0.3771 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3771 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9174 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-warning-hue, 86.0468)));
     --axm-invalid: var(--axm-negative);
   }
   .surface-card {
@@ -374,14 +372,14 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: light-dark(oklch(0.8868 calc(var(--axm-chroma) * (1 - abs(2 * 0.8868 - 1))) var(--axm-hue)), oklch(0.3886 calc(var(--axm-chroma) * (1 - abs(2 * 0.3886 - 1))) var(--axm-hue)));
     --axm-border-interactive: light-dark(oklch(0.7746 calc(var(--axm-chroma) * (1 - abs(2 * 0.7746 - 1))) var(--axm-hue)), oklch(0.5642 calc(var(--axm-chroma) * (1 - abs(2 * 0.5642 - 1))) var(--axm-hue)));
     --axm-border-critical: light-dark(oklch(0.4183 calc(var(--axm-chroma) * (1 - abs(2 * 0.4183 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
-    --axm-focus: light-dark(oklch(0.3112 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3112 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9174 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-accent-hue, 221.7231)));
-    --axm-arrival: light-dark(oklch(0.3112 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3112 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9174 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-brand-hue, 288.0332)));
+    --axm-focus: light-dark(oklch(0.3111 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3111 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9174 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-accent-hue, 221.7231)));
+    --axm-arrival: light-dark(oklch(0.3111 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3111 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9174 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-brand-hue, 288.0332)));
     --axm-selection-surface: light-dark(oklch(0.9220 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9220 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.1600 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.1600 - 1))) var(--axm-key-accent-hue, 221.7231)));
     --axm-selection-text: var(--axm-text-high);
     --axm-selection-border: var(--axm-focus);
-    --axm-positive: light-dark(oklch(0.3112 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3112 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9174 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-success-hue, 149.5793)));
-    --axm-negative: light-dark(oklch(0.3112 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3112 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9174 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-error-hue, 25.3313)));
-    --axm-warning: light-dark(oklch(0.3112 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3112 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9174 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-warning-hue, 86.0468)));
+    --axm-positive: light-dark(oklch(0.3111 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3111 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9174 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-success-hue, 149.5793)));
+    --axm-negative: light-dark(oklch(0.3111 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3111 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9174 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-error-hue, 25.3313)));
+    --axm-warning: light-dark(oklch(0.3111 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3111 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9174 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-warning-hue, 86.0468)));
     --axm-invalid: var(--axm-negative);
   }
   .surface-action-soft {
@@ -393,14 +391,14 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: light-dark(oklch(0.8467 calc(var(--axm-chroma) * (1 - abs(2 * 0.8467 - 1))) var(--axm-hue)), oklch(0.4184 calc(var(--axm-chroma) * (1 - abs(2 * 0.4184 - 1))) var(--axm-hue)));
     --axm-border-interactive: light-dark(oklch(0.7332 calc(var(--axm-chroma) * (1 - abs(2 * 0.7332 - 1))) var(--axm-hue)), oklch(0.5847 calc(var(--axm-chroma) * (1 - abs(2 * 0.5847 - 1))) var(--axm-hue)));
     --axm-border-critical: light-dark(oklch(0.3426 calc(var(--axm-chroma) * (1 - abs(2 * 0.3426 - 1))) var(--axm-hue)), oklch(0.8808 calc(var(--axm-chroma) * (1 - abs(2 * 0.8808 - 1))) var(--axm-hue)));
-    --axm-focus: light-dark(oklch(0.1661 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.1661 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9295 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-accent-hue, 221.7231)));
-    --axm-arrival: light-dark(oklch(0.1661 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.1661 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9295 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-brand-hue, 288.0332)));
+    --axm-focus: light-dark(oklch(0.0000 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.0000 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9295 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-accent-hue, 221.7231)));
+    --axm-arrival: light-dark(oklch(0.0000 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.0000 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9295 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-brand-hue, 288.0332)));
     --axm-selection-surface: light-dark(oklch(0.8980 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.8980 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.1920 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.1920 - 1))) var(--axm-key-accent-hue, 221.7231)));
     --axm-selection-text: var(--axm-text-high);
     --axm-selection-border: var(--axm-focus);
-    --axm-positive: light-dark(oklch(0.1661 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.1661 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9295 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-success-hue, 149.5793)));
-    --axm-negative: light-dark(oklch(0.1661 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.1661 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9295 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-error-hue, 25.3313)));
-    --axm-warning: light-dark(oklch(0.1661 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.1661 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9295 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-warning-hue, 86.0468)));
+    --axm-positive: light-dark(oklch(0.0000 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.0000 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9295 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-success-hue, 149.5793)));
+    --axm-negative: light-dark(oklch(0.0000 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.0000 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9295 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-error-hue, 25.3313)));
+    --axm-warning: light-dark(oklch(0.0000 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.0000 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9295 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-warning-hue, 86.0468)));
     --axm-invalid: var(--axm-negative);
   }
   .surface-success {
@@ -412,14 +410,14 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: light-dark(oklch(0.8899 calc(var(--axm-chroma) * (1 - abs(2 * 0.8899 - 1))) var(--axm-hue)), oklch(0.4147 calc(var(--axm-chroma) * (1 - abs(2 * 0.4147 - 1))) var(--axm-hue)));
     --axm-border-interactive: light-dark(oklch(0.7778 calc(var(--axm-chroma) * (1 - abs(2 * 0.7778 - 1))) var(--axm-hue)), oklch(0.5847 calc(var(--axm-chroma) * (1 - abs(2 * 0.5847 - 1))) var(--axm-hue)));
     --axm-border-critical: light-dark(oklch(0.4183 calc(var(--axm-chroma) * (1 - abs(2 * 0.4183 - 1))) var(--axm-hue)), oklch(0.8808 calc(var(--axm-chroma) * (1 - abs(2 * 0.8808 - 1))) var(--axm-hue)));
-    --axm-focus: light-dark(oklch(0.3152 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3152 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9295 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-accent-hue, 221.7231)));
-    --axm-arrival: light-dark(oklch(0.3152 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3152 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9295 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-brand-hue, 288.0332)));
+    --axm-focus: light-dark(oklch(0.3151 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3151 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9295 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-accent-hue, 221.7231)));
+    --axm-arrival: light-dark(oklch(0.3151 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3151 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9295 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-brand-hue, 288.0332)));
     --axm-selection-surface: light-dark(oklch(0.9380 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9380 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.1280 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.1280 - 1))) var(--axm-key-accent-hue, 221.7231)));
     --axm-selection-text: var(--axm-text-high);
     --axm-selection-border: var(--axm-focus);
-    --axm-positive: light-dark(oklch(0.3152 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3152 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9295 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-success-hue, 149.5793)));
-    --axm-negative: light-dark(oklch(0.3152 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3152 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9295 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-error-hue, 25.3313)));
-    --axm-warning: light-dark(oklch(0.3152 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3152 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9295 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-warning-hue, 86.0468)));
+    --axm-positive: light-dark(oklch(0.3151 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3151 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9295 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-success-hue, 149.5793)));
+    --axm-negative: light-dark(oklch(0.3151 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3151 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9295 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-error-hue, 25.3313)));
+    --axm-warning: light-dark(oklch(0.3151 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3151 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9295 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9295 - 1))) var(--axm-key-warning-hue, 86.0468)));
     --axm-invalid: var(--axm-negative);
   }
   .surface-warning {
@@ -431,14 +429,14 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: light-dark(oklch(0.8868 calc(var(--axm-chroma) * (1 - abs(2 * 0.8868 - 1))) var(--axm-hue)), oklch(0.4184 calc(var(--axm-chroma) * (1 - abs(2 * 0.4184 - 1))) var(--axm-hue)));
     --axm-border-interactive: light-dark(oklch(0.7746 calc(var(--axm-chroma) * (1 - abs(2 * 0.7746 - 1))) var(--axm-hue)), oklch(0.5881 calc(var(--axm-chroma) * (1 - abs(2 * 0.5881 - 1))) var(--axm-hue)));
     --axm-border-critical: light-dark(oklch(0.4146 calc(var(--axm-chroma) * (1 - abs(2 * 0.4146 - 1))) var(--axm-hue)), oklch(0.8838 calc(var(--axm-chroma) * (1 - abs(2 * 0.8838 - 1))) var(--axm-hue)));
-    --axm-focus: light-dark(oklch(0.3086 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3086 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9325 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-accent-hue, 221.7231)));
-    --axm-arrival: light-dark(oklch(0.3086 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3086 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9325 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-brand-hue, 288.0332)));
+    --axm-focus: light-dark(oklch(0.3071 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3071 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9326 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-accent-hue, 221.7231)));
+    --axm-arrival: light-dark(oklch(0.3071 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3071 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9326 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-brand-hue, 288.0332)));
     --axm-selection-surface: light-dark(oklch(0.9380 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9380 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.1280 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.1280 - 1))) var(--axm-key-accent-hue, 221.7231)));
     --axm-selection-text: var(--axm-text-high);
     --axm-selection-border: var(--axm-focus);
-    --axm-positive: light-dark(oklch(0.3086 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3086 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9325 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-success-hue, 149.5793)));
-    --axm-negative: light-dark(oklch(0.3086 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3086 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9325 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-error-hue, 25.3313)));
-    --axm-warning: light-dark(oklch(0.3086 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3086 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9325 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-warning-hue, 86.0468)));
+    --axm-positive: light-dark(oklch(0.3071 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3071 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9326 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-success-hue, 149.5793)));
+    --axm-negative: light-dark(oklch(0.3071 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3071 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9326 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-error-hue, 25.3313)));
+    --axm-warning: light-dark(oklch(0.3071 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3071 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9326 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-warning-hue, 86.0468)));
     --axm-invalid: var(--axm-negative);
   }
   .surface-error {
@@ -450,14 +448,14 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
     --axm-border-decorative: light-dark(oklch(0.8837 calc(var(--axm-chroma) * (1 - abs(2 * 0.8837 - 1))) var(--axm-hue)), oklch(0.4221 calc(var(--axm-chroma) * (1 - abs(2 * 0.4221 - 1))) var(--axm-hue)));
     --axm-border-interactive: light-dark(oklch(0.7746 calc(var(--axm-chroma) * (1 - abs(2 * 0.7746 - 1))) var(--axm-hue)), oklch(0.5915 calc(var(--axm-chroma) * (1 - abs(2 * 0.5915 - 1))) var(--axm-hue)));
     --axm-border-critical: light-dark(oklch(0.4109 calc(var(--axm-chroma) * (1 - abs(2 * 0.4109 - 1))) var(--axm-hue)), oklch(0.8838 calc(var(--axm-chroma) * (1 - abs(2 * 0.8838 - 1))) var(--axm-hue)));
-    --axm-focus: light-dark(oklch(0.3032 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3032 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9325 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-accent-hue, 221.7231)));
-    --axm-arrival: light-dark(oklch(0.3032 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3032 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9325 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-brand-hue, 288.0332)));
+    --axm-focus: light-dark(oklch(0.3031 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3031 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9326 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-accent-hue, 221.7231)));
+    --axm-arrival: light-dark(oklch(0.3031 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3031 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9326 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-brand-hue, 288.0332)));
     --axm-selection-surface: light-dark(oklch(0.9380 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9380 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.1280 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.1280 - 1))) var(--axm-key-accent-hue, 221.7231)));
     --axm-selection-text: var(--axm-text-high);
     --axm-selection-border: var(--axm-focus);
-    --axm-positive: light-dark(oklch(0.3032 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3032 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9325 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-success-hue, 149.5793)));
-    --axm-negative: light-dark(oklch(0.3032 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3032 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9325 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-error-hue, 25.3313)));
-    --axm-warning: light-dark(oklch(0.3032 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3032 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9325 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-warning-hue, 86.0468)));
+    --axm-positive: light-dark(oklch(0.3031 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3031 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9326 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-success-hue, 149.5793)));
+    --axm-negative: light-dark(oklch(0.3031 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3031 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9326 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-error-hue, 25.3313)));
+    --axm-warning: light-dark(oklch(0.3031 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3031 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9326 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-warning-hue, 86.0468)));
     --axm-invalid: var(--axm-negative);
   }
   .surface-spotlight {
@@ -779,6 +777,13 @@ exports[`solver (rich config) > CSS output matches golden master for rich config
       --axm-selection-border: SelectedItem;
     }
   }
+  .state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]),
+  .state-active:where([aria-pressed="true"], [data-active]) {
+    border: 2px solid var(--axm-selection-border);
+  }
+  .state-current:where([aria-current="page"], [aria-current="location"], [aria-current="step"], [aria-current="true"]) {
+    border-inline-start: 3px solid var(--axm-focus, currentColor);
+  }
   .state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]):where(:focus-visible, :has(> input:focus-visible)),
   .state-active:where([aria-pressed="true"], [data-active]):where(:focus-visible, :has(> input:focus-visible)) {
     outline: 2px solid CanvasText;
@@ -1020,14 +1025,12 @@ exports[`solver > CSS output matches golden master 1`] = `
 }
 
 .state-current:where([aria-current="page"], [aria-current="location"], [aria-current="step"], [aria-current="true"]) {
-  color: var(--axm-text-high);
   font-weight: 650;
   border-inline-start: 3px solid var(--axm-focus, currentColor);
 }
 
 .state-invalid:where(:user-invalid, [aria-invalid="true"]) {
   border: 2px solid var(--axm-invalid, var(--axm-border-critical, currentColor));
-  color: var(--axm-text-high);
 }
 
 .state-disabled:where(:disabled, [aria-disabled="true"]) {
@@ -1069,14 +1072,14 @@ exports[`solver > CSS output matches golden master 1`] = `
     --axm-border-decorative: light-dark(oklch(0.9264 calc(var(--axm-chroma) * (1 - abs(2 * 0.9264 - 1))) var(--axm-hue)), oklch(0.3886 calc(var(--axm-chroma) * (1 - abs(2 * 0.3886 - 1))) var(--axm-hue)));
     --axm-border-interactive: light-dark(oklch(0.8187 calc(var(--axm-chroma) * (1 - abs(2 * 0.8187 - 1))) var(--axm-hue)), oklch(0.5642 calc(var(--axm-chroma) * (1 - abs(2 * 0.5642 - 1))) var(--axm-hue)));
     --axm-border-critical: light-dark(oklch(0.4837 calc(var(--axm-chroma) * (1 - abs(2 * 0.4837 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
-    --axm-focus: light-dark(oklch(0.3961 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3961 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9174 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-accent-hue, 221.7231)));
-    --axm-arrival: light-dark(oklch(0.3961 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3961 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9174 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-brand-hue, 288.0332)));
+    --axm-focus: light-dark(oklch(0.3960 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3960 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9174 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-accent-hue, 221.7231)));
+    --axm-arrival: light-dark(oklch(0.3960 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3960 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9174 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-brand-hue, 288.0332)));
     --axm-selection-surface: light-dark(oklch(0.9600 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9600 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.0800 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.0800 - 1))) var(--axm-key-accent-hue, 221.7231)));
     --axm-selection-text: var(--axm-text-high);
     --axm-selection-border: var(--axm-focus);
-    --axm-positive: light-dark(oklch(0.3961 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3961 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9174 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-success-hue, 149.5793)));
-    --axm-negative: light-dark(oklch(0.3961 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3961 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9174 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-error-hue, 25.3313)));
-    --axm-warning: light-dark(oklch(0.3961 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3961 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9174 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-warning-hue, 86.0468)));
+    --axm-positive: light-dark(oklch(0.3960 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3960 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9174 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-success-hue, 149.5793)));
+    --axm-negative: light-dark(oklch(0.3960 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3960 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9174 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-error-hue, 25.3313)));
+    --axm-warning: light-dark(oklch(0.3960 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3960 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9174 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-warning-hue, 86.0468)));
     --axm-invalid: var(--axm-negative);
   }
   .surface-workspace {
@@ -1088,14 +1091,14 @@ exports[`solver > CSS output matches golden master 1`] = `
     --axm-border-decorative: light-dark(oklch(0.9173 calc(var(--axm-chroma) * (1 - abs(2 * 0.9173 - 1))) var(--axm-hue)), oklch(0.3886 calc(var(--axm-chroma) * (1 - abs(2 * 0.3886 - 1))) var(--axm-hue)));
     --axm-border-interactive: light-dark(oklch(0.8093 calc(var(--axm-chroma) * (1 - abs(2 * 0.8093 - 1))) var(--axm-hue)), oklch(0.5642 calc(var(--axm-chroma) * (1 - abs(2 * 0.5642 - 1))) var(--axm-hue)));
     --axm-border-critical: light-dark(oklch(0.4693 calc(var(--axm-chroma) * (1 - abs(2 * 0.4693 - 1))) var(--axm-hue)), oklch(0.8685 calc(var(--axm-chroma) * (1 - abs(2 * 0.8685 - 1))) var(--axm-hue)));
-    --axm-focus: light-dark(oklch(0.3772 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3772 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9174 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-accent-hue, 221.7231)));
-    --axm-arrival: light-dark(oklch(0.3772 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3772 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9174 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-brand-hue, 288.0332)));
+    --axm-focus: light-dark(oklch(0.3771 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.3771 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9174 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-accent-hue, 221.7231)));
+    --axm-arrival: light-dark(oklch(0.3771 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.3771 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9174 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-brand-hue, 288.0332)));
     --axm-selection-surface: light-dark(oklch(0.9520 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9520 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.1120 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.1120 - 1))) var(--axm-key-accent-hue, 221.7231)));
     --axm-selection-text: var(--axm-text-high);
     --axm-selection-border: var(--axm-focus);
-    --axm-positive: light-dark(oklch(0.3772 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3772 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9174 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-success-hue, 149.5793)));
-    --axm-negative: light-dark(oklch(0.3772 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3772 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9174 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-error-hue, 25.3313)));
-    --axm-warning: light-dark(oklch(0.3772 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3772 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9174 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-warning-hue, 86.0468)));
+    --axm-positive: light-dark(oklch(0.3771 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.3771 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9174 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-success-hue, 149.5793)));
+    --axm-negative: light-dark(oklch(0.3771 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.3771 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9174 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-error-hue, 25.3313)));
+    --axm-warning: light-dark(oklch(0.3771 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.3771 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9174 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9174 - 1))) var(--axm-key-warning-hue, 86.0468)));
     --axm-invalid: var(--axm-negative);
   }
   .surface-card {
@@ -1126,14 +1129,14 @@ exports[`solver > CSS output matches golden master 1`] = `
     --axm-border-decorative: light-dark(oklch(0.8776 calc(var(--axm-chroma) * (1 - abs(2 * 0.8776 - 1))) var(--axm-hue)), oklch(0.4221 calc(var(--axm-chroma) * (1 - abs(2 * 0.4221 - 1))) var(--axm-hue)));
     --axm-border-interactive: light-dark(oklch(0.7651 calc(var(--axm-chroma) * (1 - abs(2 * 0.7651 - 1))) var(--axm-hue)), oklch(0.5915 calc(var(--axm-chroma) * (1 - abs(2 * 0.5915 - 1))) var(--axm-hue)));
     --axm-border-critical: light-dark(oklch(0.3997 calc(var(--axm-chroma) * (1 - abs(2 * 0.3997 - 1))) var(--axm-hue)), oklch(0.8838 calc(var(--axm-chroma) * (1 - abs(2 * 0.8838 - 1))) var(--axm-hue)));
-    --axm-focus: light-dark(oklch(0.2830 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.2830 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9325 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-accent-hue, 221.7231)));
-    --axm-arrival: light-dark(oklch(0.2830 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.2830 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9325 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-brand-hue, 288.0332)));
+    --axm-focus: light-dark(oklch(0.2829 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.2829 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.9326 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-accent-hue, 221.7231)));
+    --axm-arrival: light-dark(oklch(0.2829 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.2829 - 1))) var(--axm-key-brand-hue, 288.0332)), oklch(0.9326 calc(var(--axm-key-brand-chroma, 0.1790) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-brand-hue, 288.0332)));
     --axm-selection-surface: light-dark(oklch(0.9300 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.9300 - 1))) var(--axm-key-accent-hue, 221.7231)), oklch(0.1400 calc(var(--axm-key-accent-chroma, 0.1109) * (1 - abs(2 * 0.1400 - 1))) var(--axm-key-accent-hue, 221.7231)));
     --axm-selection-text: var(--axm-text-high);
     --axm-selection-border: var(--axm-focus);
-    --axm-positive: light-dark(oklch(0.2830 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.2830 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9325 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-success-hue, 149.5793)));
-    --axm-negative: light-dark(oklch(0.2830 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.2830 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9325 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-error-hue, 25.3313)));
-    --axm-warning: light-dark(oklch(0.2830 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.2830 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9325 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9325 - 1))) var(--axm-key-warning-hue, 86.0468)));
+    --axm-positive: light-dark(oklch(0.2829 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.2829 - 1))) var(--axm-key-success-hue, 149.5793)), oklch(0.9326 calc(var(--axm-key-success-chroma, 0.1920) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-success-hue, 149.5793)));
+    --axm-negative: light-dark(oklch(0.2829 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.2829 - 1))) var(--axm-key-error-hue, 25.3313)), oklch(0.9326 calc(var(--axm-key-error-chroma, 0.2078) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-error-hue, 25.3313)));
+    --axm-warning: light-dark(oklch(0.2829 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.2829 - 1))) var(--axm-key-warning-hue, 86.0468)), oklch(0.9326 calc(var(--axm-key-warning-chroma, 0.1617) * (1 - abs(2 * 0.9326 - 1))) var(--axm-key-warning-hue, 86.0468)));
     --axm-invalid: var(--axm-negative);
   }
 }
@@ -1335,6 +1338,13 @@ exports[`solver > CSS output matches golden master 1`] = `
       --axm-selection-text: SelectedItemText;
       --axm-selection-border: SelectedItem;
     }
+  }
+  .state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]),
+  .state-active:where([aria-pressed="true"], [data-active]) {
+    border: 2px solid var(--axm-selection-border);
+  }
+  .state-current:where([aria-current="page"], [aria-current="location"], [aria-current="step"], [aria-current="true"]) {
+    border-inline-start: 3px solid var(--axm-focus, currentColor);
   }
   .state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]):where(:focus-visible, :has(> input:focus-visible)),
   .state-active:where([aria-pressed="true"], [data-active]):where(:focus-visible, :has(> input:focus-visible)) {
