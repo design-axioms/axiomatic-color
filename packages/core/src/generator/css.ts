@@ -23,6 +23,14 @@ import type {
   SolverOutput,
   SurfaceRole,
 } from "../types.ts";
+import {
+  binarySearchLightness,
+  clamp01,
+  clampTo,
+  contrastForPair,
+  roundLightness,
+  safetyMarginForChroma,
+} from "../math.ts";
 import { converter, formatHex, parse } from "culori";
 
 const toOklch = converter("oklch");
@@ -191,11 +199,12 @@ export function generateCSS(output: SolverOutput, options: GeneratorOptions = {}
     wrapInLayer(layerPrefix, "surfaces", generateSurfaces(output, prefix, options.distinction)),
   );
 
-  // Surface interactive states (uniform (0,1,0) specificity via :where())
+  // Surface interactive states + algebraic cross-regime state utilities
+  // (uniform (0,1,0) specificity via :where())
   const statesSection = generateSurfaceStates(output, prefix);
-  if (statesSection) {
-    sections.push(wrapInLayer(layerPrefix, "states", statesSection));
-  }
+  const algebraicStates = generateAlgebraicStateUtilities(prefix);
+  const combinedStates = statesSection ? `${statesSection}\n\n${algebraicStates}` : algebraicStates;
+  sections.push(wrapInLayer(layerPrefix, "states", combinedStates));
 
   // Utilities: text, border, hue
   sections.push(wrapInLayer(layerPrefix, "utilities", generateTextUtilities(prefix)));
@@ -353,6 +362,121 @@ function lightDarkColor(lightL: number, darkL: number, prefix: string): string {
   return `light-dark(${oklchColor(lightL, prefix)}, ${oklchColor(darkL, prefix)})`;
 }
 
+const DEFAULT_KEY_OKLCH: Readonly<
+  Record<string, { readonly hue: string; readonly chroma: string }>
+> = {
+  brand: { hue: "288.0332", chroma: "0.1790" },
+  accent: { hue: "221.7231", chroma: "0.1109" },
+  success: { hue: "149.5793", chroma: "0.1920" },
+  warning: { hue: "86.0468", chroma: "0.1617" },
+  error: { hue: "25.3313", chroma: "0.2078" },
+};
+
+/**
+ * Emit a safe-bicone tapered oklch() color keyed to a semantic key color
+ * (`accent`, `brand`, `success`, `warning`, `error`), falling back to the
+ * default Axiomatic key-color coordinates when `keyColors` are not emitted.
+ */
+function keyOklchColor(lightness: number, keyName: string, prefix: string): string {
+  const L = lightness.toFixed(4);
+  const defaults = DEFAULT_KEY_OKLCH[keyName] ?? DEFAULT_KEY_OKLCH["accent"]!;
+  const C = `var(--${prefix}-key-${keyName}-chroma, ${defaults.chroma})`;
+  const H = `var(--${prefix}-key-${keyName}-hue, ${defaults.hue})`;
+  const taper = `calc(${C} * (1 - abs(2 * ${L} - 1)))`;
+  return `oklch(${L} ${taper} ${H})`;
+}
+
+function lightDarkKeyColor(lightL: number, darkL: number, keyName: string, prefix: string): string {
+  return `light-dark(${keyOklchColor(lightL, keyName, prefix)}, ${keyOklchColor(darkL, keyName, prefix)})`;
+}
+
+/**
+ * Minimum achromatic APCA targets for chromatic semantic foregrounds
+ * (`--axm-focus`, `--axm-arrival`, `--axm-positive`, `--axm-negative`,
+ * `--axm-warning`). Solved independently of `borderTargets.critical` so
+ * lowering or zeroing border targets never degrades semantic text legibility.
+ * Base 80 includes a 5-point buffer above the Lc 75 text floor for chromatic
+ * hue shifts under safe-bicone tapering; HC matches `TEXT_GRADES_HIGH_CONTRAST.subtlest`.
+ */
+const SEMANTIC_FOREGROUND_TARGET_LC = 80;
+const SEMANTIC_FOREGROUND_TARGET_HC_LC = 90;
+
+function solveSemanticForegroundLightness(
+  surfaceL: number,
+  usesDarkForeground: boolean,
+  targetLc: number,
+  surfaceChroma = 0,
+): number {
+  const clampedSurface = clamp01(surfaceL);
+  const extreme = usesDarkForeground ? 0 : 1;
+  const [fgMin, fgMax] = usesDarkForeground ? [0, clampedSurface] : [clampedSurface, 1];
+  const ceiling = contrastForPair(extreme, clampedSurface);
+  const adjustedTarget = targetLc + safetyMarginForChroma(surfaceChroma);
+
+  if (adjustedTarget <= 0 || ceiling <= 0) {
+    return roundLightness(clampedSurface);
+  }
+  if (adjustedTarget >= ceiling) {
+    return extreme;
+  }
+
+  const raw = binarySearchLightness(
+    fgMin,
+    fgMax,
+    (fg) => contrastForPair(fg, clampedSurface),
+    adjustedTarget,
+  );
+  let candidate = clampTo(roundLightness(raw), fgMin, fgMax);
+  const stepAway = usesDarkForeground ? -0.0001 : 0.0001;
+
+  while (contrastForPair(candidate, clampedSurface) < adjustedTarget) {
+    const next = roundLightness(candidate + stepAway);
+    if (next === candidate || next < fgMin || next > fgMax) break;
+    candidate = next;
+  }
+
+  return candidate;
+}
+
+/**
+ * Compute a subtle selection-tint lightness shifted away from the surface
+ * without entering the APCA dead zone (L = 0.46–0.82), preserving >= Lc 75
+ * contrast for `--axm-selection-text` across all surfaces.
+ */
+function selectionSurfaceLightness(surfaceL: number): number {
+  if (surfaceL > 0.5) {
+    return Math.max(Math.min(surfaceL, 0.84), surfaceL - 0.03);
+  }
+  return Math.min(Math.max(surfaceL, 0.32), surfaceL + 0.04);
+}
+
+/**
+ * Build per-surface solved algebraic state & semantic diff custom properties.
+ * Expects `lb` and `db` already branch-swapped for inverted polarity.
+ */
+function surfaceStateTokenDeclarations(
+  lbSurfaceL: number,
+  dbSurfaceL: number,
+  lbKeyL: number,
+  dbKeyL: number,
+  prefix: string,
+  indent: string,
+): string[] {
+  const lbSelL = selectionSurfaceLightness(lbSurfaceL);
+  const dbSelL = selectionSurfaceLightness(dbSurfaceL);
+  return [
+    `${indent}--${prefix}-focus: ${lightDarkKeyColor(lbKeyL, dbKeyL, "accent", prefix)};`,
+    `${indent}--${prefix}-arrival: ${lightDarkKeyColor(lbKeyL, dbKeyL, "brand", prefix)};`,
+    `${indent}--${prefix}-selection-surface: ${lightDarkKeyColor(lbSelL, dbSelL, "accent", prefix)};`,
+    `${indent}--${prefix}-selection-text: var(--${prefix}-text-high);`,
+    `${indent}--${prefix}-selection-border: var(--${prefix}-focus);`,
+    `${indent}--${prefix}-positive: ${lightDarkKeyColor(lbKeyL, dbKeyL, "success", prefix)};`,
+    `${indent}--${prefix}-negative: ${lightDarkKeyColor(lbKeyL, dbKeyL, "error", prefix)};`,
+    `${indent}--${prefix}-warning: ${lightDarkKeyColor(lbKeyL, dbKeyL, "warning", prefix)};`,
+    `${indent}--${prefix}-invalid: var(--${prefix}-negative);`,
+  ];
+}
+
 function generateSurfaceClass(
   slug: string,
   light: SolvedSurface,
@@ -381,6 +505,27 @@ function generateSurfaceClass(
   const distinctionDecl = resolveDistinction(slug, needsBase, distinction, prefix);
   const distinctionLine = distinctionDecl ? `\n  ${distinctionDecl};` : "";
 
+  const lbKeyL = solveSemanticForegroundLightness(
+    lb.lightness,
+    true,
+    SEMANTIC_FOREGROUND_TARGET_LC,
+    lb.chroma ?? 0,
+  );
+  const dbKeyL = solveSemanticForegroundLightness(
+    db.lightness,
+    false,
+    SEMANTIC_FOREGROUND_TARGET_LC,
+    db.chroma ?? 0,
+  );
+  const stateTokens = surfaceStateTokenDeclarations(
+    lb.lightness,
+    db.lightness,
+    lbKeyL,
+    dbKeyL,
+    prefix,
+    "  ",
+  ).join("\n");
+
   return `.surface-${slug} {
   --${prefix}-surface: ${lightDarkColor(lb.lightness, db.lightness, prefix)};
   --${prefix}-text-high: ${lightDarkColor(lb.textValues.high, db.textValues.high, prefix)};
@@ -394,6 +539,7 @@ function generateSurfaceClass(
   --${prefix}-border-critical: ${lightDarkColor(lb.borderValues.critical, db.borderValues.critical, prefix)};`
       : ""
   }
+${stateTokens}
   background: var(--${prefix}-surface);${distinctionLine}${colorScheme}
 }`;
 }
@@ -421,6 +567,56 @@ function generateStateClass(
 }`;
 }
 
+function generateAlgebraicStateUtilities(prefix: string): string {
+  // Uniform (0,1,0) specificity via :where() so preference regimes always win.
+  // Focus uses an outer offset outline while Selection/Active use interior + 2px
+  // border, keeping compound Focused + Selected distinct in every regime.
+  return `/* Algebraic cross-regime state channels */
+.state-focus:where(:focus-visible, :has(> input:focus-visible)) {
+  outline: 2px solid var(--${prefix}-focus, var(--${prefix}-border-critical, currentColor));
+  outline-offset: 3px;
+}
+
+.state-arrival:where(:target, :target:focus) {
+  outline: 2px dashed var(--${prefix}-arrival, var(--${prefix}-focus, currentColor));
+  outline-offset: 3px;
+}
+
+.state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]) {
+  background: var(--${prefix}-selection-surface);
+  color: var(--${prefix}-selection-text);
+  border: 2px solid var(--${prefix}-selection-border);
+}
+
+.state-active:where([aria-pressed="true"], [data-active]) {
+  background: var(--${prefix}-selection-surface);
+  color: var(--${prefix}-selection-text);
+  border: 2px solid var(--${prefix}-selection-border);
+  font-weight: 600;
+}
+
+.state-current:where([aria-current="page"], [aria-current="location"], [aria-current="step"], [aria-current="true"]) {
+  font-weight: 650;
+  border-inline-start: 3px solid var(--${prefix}-focus, currentColor);
+}
+
+.state-invalid:where(:user-invalid, [aria-invalid="true"]) {
+  border: 2px solid var(--${prefix}-invalid, var(--${prefix}-border-critical, currentColor));
+}
+
+.state-disabled:where(:disabled, [aria-disabled="true"]) {
+  color: var(--${prefix}-text-disabled, var(--${prefix}-text-subtlest));
+  border-color: var(--${prefix}-border-decorative);
+  cursor: not-allowed;
+}
+
+.state-status {
+  background: var(--${prefix}-surface);
+  color: var(--${prefix}-text-high);
+  border: 1px solid var(--${prefix}-border-interactive, var(--${prefix}-border-decorative, currentColor));
+}`;
+}
+
 function generateTextUtilities(prefix: string): string {
   // .text-link defaults to the strongest tier so links stay readable
   // even before forced-colors overrides LinkText.
@@ -432,7 +628,10 @@ function generateTextUtilities(prefix: string): string {
 .text-subtle { color: var(--${prefix}-text-subtle); }
 .text-subtlest { color: var(--${prefix}-text-subtlest); }
 .text-link { color: var(--${prefix}-text-link, var(--${prefix}-text-strong)); text-decoration: underline; }
-.text-disabled { color: var(--${prefix}-text-disabled, var(--${prefix}-text-subtlest)); }`;
+.text-disabled { color: var(--${prefix}-text-disabled, var(--${prefix}-text-subtlest)); }
+.text-positive { color: var(--${prefix}-positive, var(--${prefix}-text-strong)); }
+.text-negative { color: var(--${prefix}-negative, var(--${prefix}-text-strong)); }
+.text-warning { color: var(--${prefix}-warning, var(--${prefix}-text-strong)); }`;
 }
 
 function generateBorderUtilities(prefix: string): string {
@@ -567,6 +766,21 @@ function generateHighContrast(
       );
     }
 
+    const lbKeyL = Math.min(
+      solveSemanticForegroundLightness(lbL, true, SEMANTIC_FOREGROUND_TARGET_HC_LC, lb.chroma ?? 0),
+      lbText.subtlest,
+    );
+    const dbKeyL = Math.max(
+      solveSemanticForegroundLightness(
+        dbL,
+        false,
+        SEMANTIC_FOREGROUND_TARGET_HC_LC,
+        db.chroma ?? 0,
+      ),
+      dbText.subtlest,
+    );
+    body.push(...surfaceStateTokenDeclarations(lbL, dbL, lbKeyL, dbKeyL, prefix, "    "));
+
     // Distinction: emit in HC block only when HC needs it AND base
     // didn't already handle it. Base distinction inherits here.
     const needsBase = light.needsDistinction === true || dark.needsDistinction === true;
@@ -670,6 +884,21 @@ function generateHighContrastSimulation(
       );
     }
 
+    const lbKeyL = Math.min(
+      solveSemanticForegroundLightness(lbL, true, SEMANTIC_FOREGROUND_TARGET_HC_LC, lb.chroma ?? 0),
+      lbText.subtlest,
+    );
+    const dbKeyL = Math.max(
+      solveSemanticForegroundLightness(
+        dbL,
+        false,
+        SEMANTIC_FOREGROUND_TARGET_HC_LC,
+        db.chroma ?? 0,
+      ),
+      dbText.subtlest,
+    );
+    declarations.push(...surfaceStateTokenDeclarations(lbL, dbL, lbKeyL, dbKeyL, prefix, ""));
+
     // Distinction: same rule as the media-query HC block.
     const needsBase = light.needsDistinction === true || dark.needsDistinction === true;
     const needsHc =
@@ -731,6 +960,17 @@ function forcedColorsBody(
   body.push(`${indent}--${prefix}-border-interactive: ${borderPrimary};`);
   body.push(`${indent}--${prefix}-border-critical: CanvasText;`);
 
+  // Algebraic state & semantic tokens under Forced Colors.
+  body.push(`${indent}--${prefix}-focus: Highlight;`);
+  body.push(`${indent}--${prefix}-arrival: Highlight;`);
+  body.push(`${indent}--${prefix}-selection-surface: Highlight;`);
+  body.push(`${indent}--${prefix}-selection-text: HighlightText;`);
+  body.push(`${indent}--${prefix}-selection-border: Highlight;`);
+  body.push(`${indent}--${prefix}-positive: ${mapping.fg};`);
+  body.push(`${indent}--${prefix}-negative: ${mapping.fg};`);
+  body.push(`${indent}--${prefix}-warning: ${mapping.fg};`);
+  body.push(`${indent}--${prefix}-invalid: ${mapping.fg};`);
+
   // Replace box-shadow inset distinction (and polarity inversion, which
   // forced-colors collapses onto Canvas) with a real 1px border, because
   // real UA forced-colors strips box-shadow to none.
@@ -759,6 +999,18 @@ function alertMarkBody(prefix: string, indent: string): string[] {
     `${indent}--${prefix}-border-decorative: MarkText;`,
     `${indent}--${prefix}-border-interactive: MarkText;`,
     `${indent}--${prefix}-border-critical: MarkText;`,
+    `${indent}--${prefix}-positive: MarkText;`,
+    `${indent}--${prefix}-negative: MarkText;`,
+    `${indent}--${prefix}-warning: MarkText;`,
+    `${indent}--${prefix}-invalid: MarkText;`,
+  ];
+}
+
+function selectedItemBody(prefix: string, indent: string): string[] {
+  return [
+    `${indent}--${prefix}-selection-surface: SelectedItem;`,
+    `${indent}--${prefix}-selection-text: SelectedItemText;`,
+    `${indent}--${prefix}-selection-border: SelectedItem;`,
   ];
 }
 
@@ -821,6 +1073,49 @@ function generateForcedColors(
     }
     lines.push("  }");
   }
+
+  if (slugs.size > 0) {
+    lines.push("  @supports (color: SelectedItem) and (color: SelectedItemText) {");
+    for (const slug of slugs) {
+      lines.push(`    .surface-${slug} {`);
+      lines.push(...selectedItemBody(prefix, "      "));
+      lines.push("    }");
+    }
+    lines.push("  }");
+  }
+
+  // Preserve state-owned borders over surface distinction fallbacks
+  // (for example inverted surfaces such as `.surface-spotlight-action.state-active`).
+  lines.push(
+    '  .state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]),',
+  );
+  lines.push('  .state-active:where([aria-pressed="true"], [data-active]) {');
+  lines.push(`    border: 2px solid var(--${prefix}-selection-border);`);
+  lines.push("  }");
+
+  lines.push(
+    '  .state-current:where([aria-current="page"], [aria-current="location"], [aria-current="step"], [aria-current="true"]) {',
+  );
+  lines.push(`    border-inline-start: 3px solid var(--${prefix}-focus, currentColor);`);
+  lines.push("  }");
+
+  // Compound Focus + Selection / Active: keep focus distinct from Highlight/SelectedItem
+  // fill with a CanvasText outer ring separated by a 3px Canvas moat.
+  lines.push(
+    '  .state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]):where(:focus-visible, :has(> input:focus-visible)),',
+  );
+  lines.push(
+    '  .state-active:where([aria-pressed="true"], [data-active]):where(:focus-visible, :has(> input:focus-visible)) {',
+  );
+  lines.push("    outline: 2px solid CanvasText;");
+  lines.push("    outline-offset: 3px;");
+  lines.push("  }");
+
+  // Invalid keeps a dashed 2px CanvasText boundary so it stays geometrically
+  // distinct from unselected (1px solid) and selected (2px solid Highlight).
+  lines.push('  .state-invalid:where(:user-invalid, [aria-invalid="true"]) {');
+  lines.push("    border: 2px dashed CanvasText;");
+  lines.push("  }");
 
   // Native [disabled] receives GrayText from the UA stylesheet;
   // [aria-disabled="true"] does not, so map it explicitly here.
@@ -893,12 +1188,102 @@ function generateForcedColorsSimulation(
     hostContextLines.push("  }");
   }
 
+  if (slugs.size > 0) {
+    lines.push("@supports (color: SelectedItem) and (color: SelectedItemText) {");
+    for (const slug of slugs) {
+      lines.push(`  :where(.${simClass}) .surface-${slug}, .surface-${slug}:where(.${simClass}) {`);
+      lines.push(...selectedItemBody(prefix, "    "));
+      lines.push("  }");
+    }
+    lines.push("}");
+
+    hostContextLines.push("  @supports (color: SelectedItem) and (color: SelectedItemText) {");
+    for (const slug of slugs) {
+      hostContextLines.push(`    :host-context(.${simClass}) .surface-${slug} {`);
+      hostContextLines.push(...selectedItemBody(prefix, "      "));
+      hostContextLines.push("    }");
+    }
+    hostContextLines.push("  }");
+  }
+
+  lines.push(
+    `:where(.${simClass}) .state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]),`,
+  );
+  lines.push(
+    `.state-selected:where(.${simClass}):where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]),`,
+  );
+  lines.push(`:where(.${simClass}) .state-active:where([aria-pressed="true"], [data-active]),`);
+  lines.push(`.state-active:where(.${simClass}):where([aria-pressed="true"], [data-active]) {`);
+  lines.push(`  border: 2px solid var(--${prefix}-selection-border);`);
+  lines.push("}");
+
+  lines.push(
+    `:where(.${simClass}) .state-current:where([aria-current="page"], [aria-current="location"], [aria-current="step"], [aria-current="true"]),`,
+  );
+  lines.push(
+    `.state-current:where(.${simClass}):where([aria-current="page"], [aria-current="location"], [aria-current="step"], [aria-current="true"]) {`,
+  );
+  lines.push(`  border-inline-start: 3px solid var(--${prefix}-focus, currentColor);`);
+  lines.push("}");
+
+  lines.push(
+    `:where(.${simClass}) .state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]):where(:focus-visible, :has(> input:focus-visible)),`,
+  );
+  lines.push(
+    `.state-selected:where(.${simClass}):where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]):where(:focus-visible, :has(> input:focus-visible)),`,
+  );
+  lines.push(
+    `:where(.${simClass}) .state-active:where([aria-pressed="true"], [data-active]):where(:focus-visible, :has(> input:focus-visible)),`,
+  );
+  lines.push(
+    `.state-active:where(.${simClass}):where([aria-pressed="true"], [data-active]):where(:focus-visible, :has(> input:focus-visible)) {`,
+  );
+  lines.push("  outline: 2px solid CanvasText;");
+  lines.push("  outline-offset: 3px;");
+  lines.push("}");
+
+  lines.push(`:where(.${simClass}) .state-invalid:where(:user-invalid, [aria-invalid="true"]),`);
+  lines.push(`.state-invalid:where(.${simClass}):where(:user-invalid, [aria-invalid="true"]) {`);
+  lines.push("  border: 2px dashed CanvasText;");
+  lines.push("}");
+
   lines.push(
     `:where(.${simClass}) [aria-disabled="true"], [aria-disabled="true"]:where(.${simClass}) {`,
   );
   lines.push("  color: GrayText;");
   lines.push("  border-color: GrayText;");
   lines.push("}");
+
+  hostContextLines.push(
+    `  :host-context(.${simClass}) .state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]),`,
+  );
+  hostContextLines.push(
+    `  :host-context(.${simClass}) .state-active:where([aria-pressed="true"], [data-active]) {`,
+  );
+  hostContextLines.push(`    border: 2px solid var(--${prefix}-selection-border);`);
+  hostContextLines.push("  }");
+
+  hostContextLines.push(
+    `  :host-context(.${simClass}) .state-current:where([aria-current="page"], [aria-current="location"], [aria-current="step"], [aria-current="true"]) {`,
+  );
+  hostContextLines.push(`    border-inline-start: 3px solid var(--${prefix}-focus, currentColor);`);
+  hostContextLines.push("  }");
+
+  hostContextLines.push(
+    `  :host-context(.${simClass}) .state-selected:where([aria-selected="true"], :checked, :has(> input:checked), [data-selected]):where(:focus-visible, :has(> input:focus-visible)),`,
+  );
+  hostContextLines.push(
+    `  :host-context(.${simClass}) .state-active:where([aria-pressed="true"], [data-active]):where(:focus-visible, :has(> input:focus-visible)) {`,
+  );
+  hostContextLines.push("    outline: 2px solid CanvasText;");
+  hostContextLines.push("    outline-offset: 3px;");
+  hostContextLines.push("  }");
+
+  hostContextLines.push(
+    `  :host-context(.${simClass}) .state-invalid:where(:user-invalid, [aria-invalid="true"]) {`,
+  );
+  hostContextLines.push("    border: 2px dashed CanvasText;");
+  hostContextLines.push("  }");
 
   hostContextLines.push(`  :host-context(.${simClass}) [aria-disabled="true"] {`);
   hostContextLines.push("    color: GrayText;");

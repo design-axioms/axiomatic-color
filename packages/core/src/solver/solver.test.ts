@@ -827,6 +827,174 @@ describe("solver", () => {
     }
   });
 
+  // --- Algebraic cross-regime state channels & semantic diff tokens ---
+
+  it("emits solved algebraic state and semantic diff tokens on every surface", () => {
+    const css = generateCSS(output, {
+      ...DEFAULT_CONFIG.options,
+      ...(DEFAULT_CONFIG.keyColors ? { keyColors: DEFAULT_CONFIG.keyColors } : {}),
+      layer: true,
+    });
+    const pageBlock = css.match(/\.surface-page \{[^}]+\}/)?.[0];
+    expect(pageBlock).toBeDefined();
+    for (const token of [
+      "--axm-focus:",
+      "--axm-arrival:",
+      "--axm-selection-surface:",
+      "--axm-selection-text:",
+      "--axm-selection-border:",
+      "--axm-positive:",
+      "--axm-negative:",
+      "--axm-warning:",
+      "--axm-invalid:",
+    ]) {
+      expect(pageBlock).toContain(token);
+    }
+
+    // All 8 algebraic state channels emitted in @layer axm.states with :where()
+    const statesLayer = css.match(/@layer axm\.states \{[\s\S]*?\n\}/)?.[0];
+    expect(statesLayer).toBeDefined();
+    for (const cls of [
+      ".state-focus:where(",
+      ".state-arrival:where(",
+      ".state-selected:where(",
+      ".state-active:where(",
+      ".state-current:where(",
+      ".state-invalid:where(",
+      ".state-disabled:where(",
+      ".state-status {",
+    ]) {
+      expect(statesLayer).toContain(cls);
+    }
+
+    // Semantic text utilities emitted in @layer axm.utilities
+    expect(css).toContain(".text-positive { color: var(--axm-positive, var(--axm-text-strong)); }");
+    expect(css).toContain(".text-negative { color: var(--axm-negative, var(--axm-text-strong)); }");
+    expect(css).toContain(".text-warning { color: var(--axm-warning, var(--axm-text-strong)); }");
+  });
+
+  it("guarantees >= Lc 75 APCA contrast for semantic tokens and selection tint across all default surfaces", () => {
+    const keyCoords = {
+      accent: { hue: 221.7231, chroma: 0.1109 },
+      success: { hue: 149.5793, chroma: 0.192 },
+      warning: { hue: 86.0468, chroma: 0.1617 },
+      error: { hue: 25.3313, chroma: 0.2078 },
+    };
+
+    for (const mode of ["light", "dark"] as const) {
+      for (const surface of output[mode].surfaces) {
+        const keyL = surface.borderValues!.critical;
+        const keyTaper = 1 - Math.abs(2 * keyL - 1);
+        for (const [name, coord] of Object.entries(keyCoords)) {
+          const lc = contrastWithChroma(
+            keyL,
+            coord.chroma * keyTaper,
+            coord.hue,
+            surface.lightness,
+            0,
+            0,
+          );
+          expect(lc, `${mode} ${surface.slug} ${name}`).toBeGreaterThanOrEqual(75);
+        }
+
+        const selL =
+          surface.lightness > 0.5
+            ? Math.max(Math.min(surface.lightness, 0.84), surface.lightness - 0.03)
+            : Math.min(Math.max(surface.lightness, 0.32), surface.lightness + 0.04);
+        const selTaper = 1 - Math.abs(2 * selL - 1);
+        const selLc = contrastWithChroma(
+          surface.textValues.high,
+          0,
+          0,
+          selL,
+          keyCoords.accent.chroma * selTaper,
+          keyCoords.accent.hue,
+        );
+        expect(selLc, `${mode} ${surface.slug} selection text`).toBeGreaterThanOrEqual(75);
+      }
+    }
+  });
+
+  it("keeps compound Focus + Selection and Invalid distinct under real Forced Colors and .fc-simulate", () => {
+    const css = generateCSS(output, {
+      ...DEFAULT_CONFIG.options,
+      forcedColorsSimulationClass: "fc-simulate",
+    });
+    const fcBlock = css.slice(css.indexOf("@media (forced-colors: active)"));
+    expect(fcBlock).toContain("--axm-focus: Highlight;");
+    expect(fcBlock).toContain("--axm-selection-surface: Highlight;");
+    expect(fcBlock).toContain("--axm-selection-text: HighlightText;");
+    expect(fcBlock).toContain("@supports (color: SelectedItem) and (color: SelectedItemText)");
+    expect(fcBlock).toContain("--axm-selection-surface: SelectedItem;");
+    expect(fcBlock).toContain("--axm-selection-text: SelectedItemText;");
+    expect(fcBlock).toContain("--axm-positive: CanvasText;");
+    expect(fcBlock).toContain("--axm-negative: CanvasText;");
+    expect(fcBlock).toContain("outline: 2px solid CanvasText;");
+    expect(fcBlock).toContain("border: 2px dashed CanvasText;");
+
+    // State-owned 2px selected/active border is emitted AFTER inverted surface
+    // distinction fallbacks (such as .surface-spotlight-action) so it is preserved.
+    const fcSpotlightActionIdx = fcBlock.indexOf(".surface-spotlight-action {");
+    const fcSelectedBorderIdx = fcBlock.indexOf("border: 2px solid var(--axm-selection-border);");
+    expect(fcSpotlightActionIdx).toBeGreaterThan(-1);
+    expect(fcSelectedBorderIdx).toBeGreaterThan(fcSpotlightActionIdx);
+
+    // Non-fill state channels (.state-current, .state-invalid) never reset color,
+    // preserving --axm-selection-text when composed with .state-selected / .state-active.
+    const currentRule = css.match(/\.state-current:where\([^{]+\{[^}]+\}/)?.[0];
+    const invalidRule = css.match(/\.state-invalid:where\([^{]+\{[^}]+\}/)?.[0];
+    expect(currentRule).toBeDefined();
+    expect(invalidRule).toBeDefined();
+    expect(currentRule).not.toMatch(/\bcolor:/);
+    expect(invalidRule).not.toMatch(/\bcolor:/);
+
+    // Same compound protection, same-element selectors, and Shadow-DOM :host-context()
+    // rules in .fc-simulate.
+    const fcSim = css.slice(
+      css.indexOf("/* Forced colors simulation"),
+      css.indexOf("@media (forced-colors: active)"),
+    );
+    expect(fcSim).toContain("border: 2px solid var(--axm-selection-border);");
+    expect(fcSim).toContain(".state-selected:where(.fc-simulate):where(");
+    expect(fcSim).toContain(".state-invalid:where(.fc-simulate):where(");
+    expect(fcSim).toContain(":host-context(.fc-simulate) .state-selected:where(");
+    expect(fcSim).toContain(":host-context(.fc-simulate) .state-invalid:where(");
+    expect(fcSim).toContain("outline: 2px solid CanvasText;");
+    expect(fcSim).toContain("border: 2px dashed CanvasText;");
+    expect(fcSim).toContain("--axm-selection-surface: SelectedItem;");
+  });
+
+  it("solves semantic foreground tokens independently of lowered or zero borderTargets.critical", () => {
+    for (const critical of [30, 0]) {
+      const lowBorderOutput = solve({
+        ...DEFAULT_CONFIG,
+        borderTargets: { decorative: 0, interactive: 0, critical },
+      });
+      const css = generateCSS(lowBorderOutput, {
+        ...DEFAULT_CONFIG.options,
+        keyColors: {
+          ...DEFAULT_CONFIG.keyColors,
+          success: "#777777",
+        },
+      });
+      const pageBlock = css.match(/\.surface-page \{[^}]+\}/)?.[0];
+      expect(pageBlock).toBeDefined();
+      const positiveMatch = pageBlock!.match(
+        /--axm-positive: light-dark\(oklch\((0\.\d+) .*?, oklch\((0\.\d+) /,
+      );
+      expect(positiveMatch).not.toBeNull();
+      const lightL = Number(positiveMatch![1]);
+      const darkL = Number(positiveMatch![2]);
+      const lightPage = lowBorderOutput.light.surfaces.find((s) => s.slug === "page")!;
+      const darkPage = lowBorderOutput.dark.surfaces.find((s) => s.slug === "page")!;
+      // Achromatic semantic key color still achieves >= Lc 75 on both modes
+      expect(contrastWithChroma(lightL, 0, 0, lightPage.lightness, 0, 0)).toBeGreaterThanOrEqual(
+        75,
+      );
+      expect(contrastWithChroma(darkL, 0, 0, darkPage.lightness, 0, 0)).toBeGreaterThanOrEqual(75);
+    }
+  });
+
   it("CSS output matches golden master", () => {
     const css = generateCSS(output, DEFAULT_CONFIG.options);
     expect(css).toMatchSnapshot();
