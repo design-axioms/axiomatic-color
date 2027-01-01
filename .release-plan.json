@@ -2,43 +2,55 @@
   "solution": {
     "@design-axioms/color-cli": {
       "impact": "patch",
-      "oldVersion": "0.1.0-beta.0",
-      "newVersion": "0.1.0-beta.1",
+      "oldVersion": "0.1.0-beta.1",
+      "newVersion": "0.1.0-beta.2",
       "tagName": "beta",
       "constraints": [
         {
           "impact": "patch",
           "reason": "Has dependency `workspace:*` on @design-axioms/color"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./packages/cli/package.json"
     },
     "@design-axioms/color": {
       "impact": "minor",
-      "oldVersion": "0.1.0-beta.0",
-      "newVersion": "0.1.0-beta.1",
+      "oldVersion": "0.1.0-beta.1",
+      "newVersion": "0.1.0-beta.2",
       "tagName": "beta",
       "constraints": [
         {
           "impact": "minor",
           "reason": "Appears in changelog section :rocket: Enhancement"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./packages/core/package.json"
     },
     "@design-axioms/color-ui": {
       "impact": "minor",
-      "oldVersion": "0.1.0-beta.0",
-      "newVersion": "0.1.0-beta.1",
+      "oldVersion": "0.1.0-beta.1",
+      "newVersion": "0.1.0-beta.2",
       "tagName": "beta",
       "constraints": [
         {
           "impact": "minor",
           "reason": "Appears in changelog section :rocket: Enhancement"
+        },
+        {
+          "impact": "patch",
+          "reason": "Appears in changelog section :house: Internal"
         }
       ],
       "pkgJSONPath": "./packages/ui/package.json"
     }
   },
-  "description": "## Release (2027-01-01)\n\n* @design-axioms/color-cli 0.1.0-beta.1 (patch)\n* @design-axioms/color 0.1.0-beta.1 (minor)\n* @design-axioms/color-ui 0.1.0-beta.1 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color-ui`\n  * [#52](https://github.com/design-axioms/axiomatic-color/pull/52) refactor(ui): delegate graduated subpaths to @design-axioms/instruments (RFC 0005) ([@wycats](https://github.com/wycats))\n* `@design-axioms/color`\n  * [#51](https://github.com/design-axioms/axiomatic-color/pull/51) feat(core): emit algebraic cross-regime state channels and semantic diff tokens ([@wycats](https://github.com/wycats))\n\n#### :memo: Documentation\n* [#49](https://github.com/design-axioms/axiomatic-color/pull/49) docs: update install instructions from @alpha to @beta ([@wycats](https://github.com/wycats))\n\n#### :house: Internal\n* [#54](https://github.com/design-axioms/axiomatic-color/pull/54) chore(ci): bump design-axioms/.github workflow pin to c02b198 ([@wycats](https://github.com/wycats))\n* [#53](https://github.com/design-axioms/axiomatic-color/pull/53) chore(ci): adopt shared design-axioms/.github release-plan & OIDC workflows ([@wycats](https://github.com/wycats))\n\n#### Committers: 1\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
+  "description": "## Release (2027-01-01)\n\n* @design-axioms/color-cli 0.1.0-beta.2 (patch)\n* @design-axioms/color 0.1.0-beta.2 (minor)\n* @design-axioms/color-ui 0.1.0-beta.2 (minor)\n\n#### :rocket: Enhancement\n* `@design-axioms/color-ui`\n  * [#52](https://github.com/design-axioms/axiomatic-color/pull/52) refactor(ui): delegate graduated subpaths to @design-axioms/instruments (RFC 0005) ([@wycats](https://github.com/wycats))\n* `@design-axioms/color`\n  * [#51](https://github.com/design-axioms/axiomatic-color/pull/51) feat(core): emit algebraic cross-regime state channels and semantic diff tokens ([@wycats](https://github.com/wycats))\n\n#### :memo: Documentation\n* [#49](https://github.com/design-axioms/axiomatic-color/pull/49) docs: update install instructions from @alpha to @beta ([@wycats](https://github.com/wycats))\n\n#### :house: Internal\n* `@design-axioms/color-cli`, `@design-axioms/color`, `@design-axioms/color-ui`\n  * [#50](https://github.com/design-axioms/axiomatic-color/pull/50) Prepare Release (3 packages) ([@github-actions[bot]](https://github.com/apps/github-actions))\n* Other\n  * [#54](https://github.com/design-axioms/axiomatic-color/pull/54) chore(ci): bump design-axioms/.github workflow pin to c02b198 ([@wycats](https://github.com/wycats))\n  * [#53](https://github.com/design-axioms/axiomatic-color/pull/53) chore(ci): adopt shared design-axioms/.github release-plan & OIDC workflows ([@wycats](https://github.com/wycats))\n\n#### Committers: 2\n- GitHub Actions [Bot] ([@github-actions](https://github.com/apps/github-actions))\n- Yehuda Katz ([@wycats](https://github.com/wycats))\n"
 }
