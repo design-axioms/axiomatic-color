@@ -1,50 +1,35 @@
-# For every push to main with .release-plan.json modified, publishes planned releases to npm via Trusted Publishing (OIDC).
+# Publishes releases planned in .release-plan.json to npm via OIDC Trusted
+# Publishing (no npm token secret). npm verifies this caller filename (`publish.yml`).
 
-name: Publish Alpha
+name: Publish
 
 on:
-  workflow_dispatch:
   push:
-    branches:
-      - main
-    paths:
-      - ".release-plan.json"
+    branches: [main]
+    paths: [.release-plan.json]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
-  group: publish-${{ github.head_ref || github.ref }}
-  cancel-in-progress: true
+  group: publish
+  cancel-in-progress: false
 
 jobs:
+  validate:
+    name: Validate
+    uses: ./.github/workflows/ci.yml
+
   publish:
-    name: NPM Publish
-    runs-on: ubuntu-latest
+    name: Publish to npm
+    needs: validate
+    uses: design-axioms/.github/.github/workflows/release-plan-publish.yml@523dda0afd42e09c35f67bf001d8bda5ca692b64
     permissions:
       contents: write
       id-token: write
       attestations: write
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-
-      # Intentionally omit registry-url so setup-node does not write an empty
-      # _authToken placeholder to .npmrc, which would disable npm OIDC Trusted Publishing.
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-
-      - name: Check npm version (OIDC requires >= 11.5.1)
-        run: npm --version
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      - name: Build packages
-        run: pnpm build
-
-      - name: Publish to npm
-        run: NPM_CONFIG_PROVENANCE=true pnpm exec release-plan publish --github-prerelease
-        env:
-          GITHUB_AUTH: ${{ secrets.GITHUB_TOKEN }}
+    with:
+      node-version: "24"
+      build-command: pnpm build
+      github-prerelease: true
