@@ -81,7 +81,7 @@
     "tag": "beta"
   },
   "scripts": {
-    "build": "tsc --build && node -e \"import('node:fs').then((fs) => { for (const f of ['controls.css', 'tokens.css', 'theme-popover.css', 'instruments.css']) fs.copyFileSync('src/' + f, 'dist/' + f); })\"",
+    "build": "tsc --build && node -e \"import('node:fs').then((fs) => import('node:url').then(({ fileURLToPath }) => { fs.copyFileSync('src/instruments.css', 'dist/instruments.css'); for (const [spec, out] of [['@design-axioms/instruments/controls.css', 'dist/controls.css'], ['@design-axioms/instruments/tokens.css', 'dist/tokens.css'], ['@design-axioms/instruments/theme.css', 'dist/theme-popover.css']]) fs.copyFileSync(fileURLToPath(import.meta.resolve(spec)), out); }))\"",
     "clean": "rm -rf dist *.tsbuildinfo",
     "prepublishOnly": "pnpm build"
   },
