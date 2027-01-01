@@ -1,5 +1,27 @@
 # Changelog
 
+## Release (2027-01-01)
+
+* @design-axioms/color-cli 0.1.0-beta.1 (patch)
+* @design-axioms/color 0.1.0-beta.1 (minor)
+* @design-axioms/color-ui 0.1.0-beta.1 (minor)
+
+#### :rocket: Enhancement
+* `@design-axioms/color-ui`
+  * [#52](https://github.com/design-axioms/axiomatic-color/pull/52) refactor(ui): delegate graduated subpaths to @design-axioms/instruments (RFC 0005) ([@wycats](https://github.com/wycats))
+* `@design-axioms/color`
+  * [#51](https://github.com/design-axioms/axiomatic-color/pull/51) feat(core): emit algebraic cross-regime state channels and semantic diff tokens ([@wycats](https://github.com/wycats))
+
+#### :memo: Documentation
+* [#49](https://github.com/design-axioms/axiomatic-color/pull/49) docs: update install instructions from @alpha to @beta ([@wycats](https://github.com/wycats))
+
+#### :house: Internal
+* [#54](https://github.com/design-axioms/axiomatic-color/pull/54) chore(ci): bump design-axioms/.github workflow pin to c02b198 ([@wycats](https://github.com/wycats))
+* [#53](https://github.com/design-axioms/axiomatic-color/pull/53) chore(ci): adopt shared design-axioms/.github release-plan & OIDC workflows ([@wycats](https://github.com/wycats))
+
+#### Committers: 1
+- Yehuda Katz ([@wycats](https://github.com/wycats))
+
 ## Release (2026-12-25)
 
 * @design-axioms/color-cli 0.1.0-beta.0 (minor)
