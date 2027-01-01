@@ -24,7 +24,7 @@ jobs:
   publish:
     name: Publish to npm
     needs: validate
-    uses: design-axioms/.github/.github/workflows/release-plan-publish.yml@523dda0afd42e09c35f67bf001d8bda5ca692b64
+    uses: design-axioms/.github/.github/workflows/release-plan-publish.yml@c02b1986cec423e9f003af427466aee0d2018a8e
     permissions:
       contents: write
       id-token: write
