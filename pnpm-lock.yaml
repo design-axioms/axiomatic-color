@@ -70,6 +70,9 @@ importers:
       '@design-axioms/color':
         specifier: workspace:^
         version: link:../core
+      '@design-axioms/instruments':
+        specifier: ^0.1.0-beta.0
+        version: 0.1.0-beta.0
       apca-w3:
         specifier: ^0.1.9
         version: 0.1.9
@@ -119,6 +122,14 @@ packages:
   '@bcoe/v8-coverage@1.0.2':
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
+
+  '@design-axioms/color@0.1.0-beta.0':
+    resolution: {integrity: sha512-pyuDvhDIgFXKamwhA/5QcPK2P+QphQUr2lZ67xm0D80Vxzi60dOdp4CdMuv+u5XfKp4rOe1epvkn9uRJlktTVg==}
+    engines: {node: '>=24'}
+
+  '@design-axioms/instruments@0.1.0-beta.0':
+    resolution: {integrity: sha512-oUNHlT6hc1zDiCrJrg95sj+VY4hFkQCv9K08SXrVN73NOx+ElQx20hRDS42+nAyKdoGmzzcLuTVSr3le7Mxh0Q==}
+    engines: {node: '>=24'}
 
   '@emnapi/core@1.9.1':
     resolution: {integrity: sha512-mukuNALVsoix/w1BJwFzwXBN/dHeejQtuVzcDsfOEsdpCumXb/E9j8w11h5S54tT1xhifGfbbSm/ICrObRb3KA==}
@@ -1823,6 +1834,16 @@ snapshots:
       '@babel/helper-validator-identifier': 7.28.5
 
   '@bcoe/v8-coverage@1.0.2': {}
+
+  '@design-axioms/color@0.1.0-beta.0':
+    dependencies:
+      apca-w3: 0.1.9
+      culori: 4.0.2
+
+  '@design-axioms/instruments@0.1.0-beta.0':
+    dependencies:
+      '@design-axioms/color': 0.1.0-beta.0
+      lit: 3.3.3
 
   '@emnapi/core@1.9.1':
     dependencies:
